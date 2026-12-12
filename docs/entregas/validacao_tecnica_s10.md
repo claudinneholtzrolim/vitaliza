@@ -26,3 +26,9 @@ Permanecem os limites da matriz de Kiril e da revisão conjunta: causas das dive
 A reprodução da S5 e a análise da S10 foram reexecutadas em uma cópia isolada do PR. Os 54 testes passaram. Os agregados anteriores foram reconciliados com a nova execução. A [comparação com a regra de vencimento](entrega_s10.md#comparação-com-a-regra-de-vencimento) entrou como evidência adicional.
 
 Os documentos da S5, o exportador histórico e o manifesto retornaram à versão da base do PR. Os três artefatos históricos bateram com seus hashes. Em pasta temporária, os dois PDFs regenerados reproduziram o texto de todas as páginas arquivadas. O registro de submissão da S5 deve ser lido com a data da etapa histórica.
+
+## Conferência dos ajustes do PR #13
+
+A reprodução completa da S5 e da S10 foi executada a partir dos dados autorizados em uma cópia isolada. Os 54 testes passaram. Os agregados e os arquivos textuais reproduzidos coincidiram com os publicados. O executivo, o deck e o método reproduziram o texto e a paginação esperados (2, 6 e 2 páginas). A revisão visual das páginas ajustadas verificou a leitura da comparação de risco e dos cenários de oferta.
+
+A conferência independente reconciliou os alertas por persona, os 368 convites simulados por plano e as quatro contas de custo, saldo e ROI. Os resultados anteriores do modelo e da campanha foram preservados. A validação autoral do complemento ao notebook 08 continua solicitada ao Leonardo.

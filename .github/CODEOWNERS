@@ -1,0 +1,59 @@
+# Donos das frentes (ver "Donos das frentes" no AGENTS.md).
+# Cada frente tem o dono e o revisor; a aprovação de qualquer um dos dois basta.
+# Vale a última regra que casar com o arquivo.
+
+# Arquivos coletivos: qualquer integrante aprova.
+*                                           @leonardomoraesmendes @jcabralneto @kbilit-inteli @claudinneholtzrolim
+
+# Qualidade, exploração e clusterização — Leonardo (revisor: Kiril)
+/notebooks/01_pagantes_ativos.ipynb         @leonardomoraesmendes @kbilit-inteli
+/notebooks/02_qualidade_onboarding.ipynb    @leonardomoraesmendes @kbilit-inteli
+/notebooks/03_qualidade_atividades.ipynb    @leonardomoraesmendes @kbilit-inteli
+/notebooks/04_consistencia_atividades.ipynb @leonardomoraesmendes @kbilit-inteli
+/notebooks/05_temporalidade_uso_mensal.ipynb  @leonardomoraesmendes @kbilit-inteli
+/notebooks/06_unicidade_atividades.ipynb    @leonardomoraesmendes @kbilit-inteli
+/notebooks/08_clusterizacao.ipynb           @leonardomoraesmendes @kbilit-inteli
+/src/clusterizacao_s5.py                    @leonardomoraesmendes @kbilit-inteli
+/src/exploracao_assinantes_s5.py            @leonardomoraesmendes @kbilit-inteli
+/docs/entregas/clusterizacao_s5.md          @leonardomoraesmendes @kbilit-inteli
+
+# Personas — Kiril (revisor: Leonardo)
+/src/personas_regras_s5.py                  @kbilit-inteli @leonardomoraesmendes
+/src/levantar_personas_s5.py                @kbilit-inteli @leonardomoraesmendes
+/src/revisar_personas_kiril_s5.py           @kbilit-inteli @leonardomoraesmendes
+/src/complementar_entregas_personas_s5.py   @kbilit-inteli @leonardomoraesmendes
+/src/conferencia_comum_s5.py                @kbilit-inteli @leonardomoraesmendes
+/src/conferir_12_registros_s5.py            @kbilit-inteli @leonardomoraesmendes
+/src/conferir_96_registros_s5.py            @kbilit-inteli @leonardomoraesmendes
+/src/calcular_risco_janela_s5.py            @kbilit-inteli @leonardomoraesmendes
+/tests/test_personas_s5.py                  @kbilit-inteli @leonardomoraesmendes
+/tests/test_revisao_personas_kiril.py       @kbilit-inteli @leonardomoraesmendes
+/tests/test_integracao_personas_s5.py       @kbilit-inteli @leonardomoraesmendes
+/docs/entregas/personas_s5.md               @kbilit-inteli @leonardomoraesmendes
+/docs/entregas/conferencia_personas_kiril_s5.md        @kbilit-inteli @leonardomoraesmendes
+/docs/entregas/revisao_qualidade_personas_kiril_s5.md  @kbilit-inteli @leonardomoraesmendes
+/docs/entregas/integracao_personas_s5.md    @kbilit-inteli @leonardomoraesmendes
+
+# Checagens de qualidade — Claudinne (revisor: John)
+/src/checagens_qualidade_s5.py              @claudinneholtzrolim @jcabralneto
+/tests/test_checagens_qualidade_s5.py       @claudinneholtzrolim @jcabralneto
+/docs/entregas/qualidade_claudinne_s5.md    @claudinneholtzrolim @jcabralneto
+/docs/entregas/qualidade_metodologia_s5.md  @claudinneholtzrolim @jcabralneto
+
+# Preparação, diagnóstico, valor e modelo — John (revisora: Claudinne)
+/src/preparar_diagnostico_s5.py             @jcabralneto @claudinneholtzrolim
+/src/valor_priorizacao_s5.py                @jcabralneto @claudinneholtzrolim
+/src/exportar_valor_s5.swift                @jcabralneto @claudinneholtzrolim
+/src/*_s10.py                               @jcabralneto @claudinneholtzrolim
+/notebooks/07_preparacao_diagnostico_john.ipynb  @jcabralneto @claudinneholtzrolim
+/notebooks/09_entrega_s10.ipynb             @jcabralneto @claudinneholtzrolim
+/app/                                       @jcabralneto @claudinneholtzrolim
+/tests/test_preparacao_s5.py                @jcabralneto @claudinneholtzrolim
+/tests/test_valor_priorizacao_s5.py         @jcabralneto @claudinneholtzrolim
+/tests/test_app_s10.py                      @jcabralneto @claudinneholtzrolim
+/docs/entregas/valor_priorizacao_s5.md      @jcabralneto @claudinneholtzrolim
+/docs/entregas/*_s10.md                     @jcabralneto @claudinneholtzrolim
+/saidas/s10/anexos/                         @jcabralneto @claudinneholtzrolim
+
+# Exploração versionada — Leonardo (depois da regra de saidas/s10/anexos/ para prevalecer)
+/saidas/s10/anexos/exploracao/              @leonardomoraesmendes @kbilit-inteli

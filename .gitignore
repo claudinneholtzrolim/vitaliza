@@ -1,6 +1,11 @@
 # Dados ficam fora do repositório
 /dados/
 
+# Compactados (exportações de conversa, data room etc.)
+*.zip
+*.rar
+*.7z
+
 # Segredos
 .env
 .env.*

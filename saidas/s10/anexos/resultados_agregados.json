@@ -110,5 +110,64 @@
     "precisao": 0.2057247602932882,
     "recall": 0.9931926480599047,
     "auc": 0.7724062420431658
+  },
+  "comparacao_ofertas": {
+    "tratados": 368,
+    "tratados_por_plano": {
+      "mensal": 365,
+      "anual": 3
+    },
+    "desconto_por_plano": {
+      "mensal": 35.91,
+      "anual": 25.0
+    },
+    "preparo": 400.0,
+    "email_por_tratado": 0.01,
+    "ia_por_tratado": 0.02,
+    "custo_base": 411.04,
+    "contribuicao_mensal": 31.304706604393104,
+    "meses_adicionais": 3,
+    "cenarios": [
+      {
+        "oferta": "desafio",
+        "taxa_resgate": 0.0,
+        "efeito_30d": 0.0029908940130848605,
+        "beneficio": 103.36648175916099,
+        "desconto": 0.0,
+        "custo": 411.04,
+        "saldo": -307.67351824083903,
+        "roi": -0.7485245188809824
+      },
+      {
+        "oferta": "cupom",
+        "taxa_resgate": 0.0,
+        "efeito_30d": 0.008401543566349014,
+        "beneficio": 290.36067343091497,
+        "desconto": 0.0,
+        "custo": 411.04,
+        "saldo": -120.67932656908505,
+        "roi": -0.2935950918866413
+      },
+      {
+        "oferta": "cupom",
+        "taxa_resgate": 0.1,
+        "efeito_30d": 0.008401543566349014,
+        "beneficio": 290.36067343091497,
+        "desconto": 1318.2150000000001,
+        "custo": 1729.255,
+        "saldo": -1438.894326569085,
+        "roi": -0.8320891520158016
+      },
+      {
+        "oferta": "cupom",
+        "taxa_resgate": 1.0,
+        "efeito_30d": 0.008401543566349014,
+        "beneficio": 290.36067343091497,
+        "desconto": 13182.15,
+        "custo": 13593.19,
+        "saldo": -13302.829326569086,
+        "roi": -0.9786392544037923
+      }
+    ]
   }
 }

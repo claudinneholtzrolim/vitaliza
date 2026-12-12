@@ -122,16 +122,20 @@ fechar('Fonte: notebook 09 e src/analise_s10.py. Teste histórico: precisão 31,
 
 frame(5,'Economia do piloto','O cenário central ainda tem saldo negativo');aviso()
 headline('O cenário central ainda tem saldo negativo')
-n=d['elegiveis']//2; margin=d['contrib'];cost=400+.03*n;a=d['campanha']['desafio']
-wrap(58,198,f'{n} tratados × ganho absoluto de retenção × R$ {br(margin,2)}/mês × 3 meses adicionais. Custo de R$ {br(cost,2)}. Horizonte, custos e transporte do efeito são hipóteses pendentes.',1150,22,30)
+ofertas = d['comparacao_ofertas']
+n = ofertas['tratados']
+margin = ofertas['contribuicao_mensal']
+wrap(58,198,f'{n} tratados × efeito de 30 dias por oferta × R$ {br(margin,2)}/mês × três meses adicionais. O cupom inclui o desconto por plano. O resgate é simulado.',1150,22,30)
 rows=[]
-for tag,rate in [('Inferior',a['lo']),('Central',a['efeito']),('Superior',a['hi'])]:
-    benefit=n*rate*margin*3
-    rows.append((tag,br(rate*100,2)+' p.p.',br(n*rate,2),'R$ '+br(benefit-cost,2),br(100*(benefit-cost)/cost,1)+'%'))
-table(['Sensibilidade¹','Efeito','Retidos extras','Saldo','ROI'],rows,[260,202,236,276,185],310,58)
-wrap(58,550,'Equilíbrio: 1,19 p.p. de ganho. O efeito geral de agosto não foi demonstrado nesta coorte. Uma decisão de aprendizado precisa ser aprovada como tal.',1145,23,31)
-fechar('Fonte: ROI_Vitaliza.xlsx, abas Agosto, Premissas e Cenarios. ¹ Intervalo exploratório de agosto; não previsão da coorte.',
- 'R$ 400 preparação/revisão + 368 × (R$ 0,01 e-mail + R$ 0,02 IA). Receita e contribuição são distintas. A planilha da revisão local foi preservada byte a byte. Não inclui custos completos de tecnologia. Custos e horizonte pendentes; não se tratam os limites do intervalo de agosto como certeza para a nova população.')
+for s in ofertas['cenarios']:
+    oferta = s['oferta'].capitalize()
+    resgate = 'Sem desconto' if s['oferta'] == 'desafio' else br(100 * s['taxa_resgate']) + '%'
+    rows.append((oferta, resgate, 'R$ ' + br(s['custo'],2),
+                 'R$ ' + br(s['saldo'],2), br(100 * s['roi'],1) + '%'))
+table(['Oferta','Resgate','Custo','Saldo central','ROI'],rows,[245,220,230,260,210],283,53)
+wrap(58,557,'Desafio: equilíbrio em 1,19 p.p. Cupom: com 10% de resgate simulado, o custo do desconto supera o ganho pontual de retenção.',1145,22,29)
+fechar('Fontes: enunciado V1 §3; resultados_agregados.json; ROI_Vitaliza.xlsx (cenário desafio).',
+ 'O ganho em 30 dias veio da campanha de agosto. Os intervalos dos braços tratados cruzam zero e o transporte para esta coorte é uma hipótese. Para o cupom, 365 convites são mensais (R$ 35,91 por resgate) e três anuais (R$ 25,00). As taxas de resgate variam apenas o custo. O cenário 0% mostra o menor custo no efeito mantido. O custo de tecnologia completo permanece pendente.')
 
 frame(6,'Riscos e confirmações','Fechar as evidências antes de ampliar',True);aviso(True)
 text(58,156,'Fechar as evidências antes de ampliar',46,'h',white)

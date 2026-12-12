@@ -6,7 +6,7 @@ A proposta parte da main oficial 24bb9f6, preservando a preparação de John, a 
 
 - [Executivo de duas páginas](../../saidas/s10/Executivo_Vitaliza.pdf): achados sobre os assinantes e implicações condicionais.
 - [Deck de seis slides](../../saidas/s10/Board_Vitaliza.pdf) e [HTML com notas](../../saidas/s10/Board_Vitaliza.html).
-- [Método e evidências](../../saidas/s10/anexos/Metodo_e_evidencias.pdf), [ROI](../../saidas/s10/anexos/ROI_Vitaliza.xlsx) e [agregados](../../saidas/s10/anexos/resultados_agregados.json).
+- [Método e comparação de ofertas](../../saidas/s10/anexos/Metodo_e_evidencias.pdf), [planilha de ROI do desafio](../../saidas/s10/anexos/ROI_Vitaliza.xlsx) e [agregados](../../saidas/s10/anexos/resultados_agregados.json).
 - [Histogramas](../../saidas/s10/anexos/exploracao/Exploracao_visual.html), [cotovelo](../../saidas/s10/anexos/exploracao/cotovelo.svg), [silhueta](../../saidas/s10/anexos/exploracao/silhueta.svg) e [centros](../../saidas/s10/anexos/exploracao/centros.svg).
 - [Conferência das sugestões de Kiril](conferencia_sugestoes_kiril_s10.md), [revisão conjunta](revisao_conjunta_s10.md), [Anexo A](anexo_a_decisoes_s10.md) e [Anexo B](anexo_b_ia_s10.md).
 
@@ -35,6 +35,6 @@ Os 736 alertas em Adormecidos e os 736 em Novatos são uma coincidência de cont
 
 A silhueta baixa impede tratar os segmentos como tipos naturais de pessoas. Dos 736 elegíveis herdados, 75 já têm pelo menos 90 dias. Previsão de saída, resposta ao contato e valor financeiro são medidas distintas. Efeito de agosto em outra coorte, custos e horizonte de três meses continuam hipóteses. Comparações adicionais de modelos, calibração e ganho de texto/imagem não estão demonstrados por este complemento.
 
-O desafio é o cenário de uma ação sem desconto. O cupom teve a maior estimativa pontual sobre expiração em 30 dias e tem custo de oferta próprio. Os intervalos dos braços tratados incluem zero. O efeito observado em 30 dias baliza a sensibilidade do ROI, que supõe três meses adicionais de contribuição.
+O método compara desafio e cupom nos mesmos 368 convites simulados. Para o cupom, o desconto do V1 entra conforme o plano. Variamos a taxa de resgate em 0%, 10% e 100% mantendo o efeito pontual de agosto fixo. A taxa real de resgate não foi observada, e os intervalos dos braços tratados incluem zero. As contas supõem três meses adicionais de contribuição. [Método e cenários](../../saidas/s10/anexos/Metodo_e_evidencias.md)
 
 Cada pessoa deve registrar sua própria contribuição e sua conferência real no PR. A automação não preenche revisão humana, decisões coletivas ou confirmação do professor. Não foi feito merge nem envio de contatos.

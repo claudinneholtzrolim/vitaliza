@@ -41,9 +41,20 @@ Campanha de agosto: denominador mantém todos os 14.120 alocados. Expirações e
 
 Coorte demonstrativa: Novatos com score acima do threshold, 736 elegíveis, 75 com ao menos 90 dias. Sorteio reproduzível 368/368, sem envio. Esse público, o threshold e a oferta continuam propostas. Não presumir que todo elegível está em onboarding.
 
-Hipóteses do ROI: R$400 de preparação, R$0,01 de e-mail e R$0,02 de IA por tratado; contribuição média R$31,3047/mês; três meses adicionais. Custo R$411,04. Aplicar o efeito geral de agosto resulta em saldo central de -R$307,67 e ROI -74,85%; equilíbrio em 1,189 p.p. O intervalo transportado é sensibilidade, não previsão desta coorte. Tecnologia completa, transporte do efeito e horizonte não estão validados. Planilha ROI preservada da revisão local e sujeita a revisão humana.
+Premissas comuns: R$ 400 de preparo, R$ 0,01 de e-mail e R$ 0,02 de IA por tratado. Benefício = tratados × efeito de agosto em 30 dias × contribuição média (R$ 31,3047/mês) × três meses adicionais. Saldo = benefício menos custo, e ROI = saldo dividido pelo custo. No desafio, o equilíbrio exige 1,189 p.p. de ganho.
 
-Fontes: anexos/ROI_Vitaliza.xlsx; notebook 09. CAC V1 R$118 e teto CRM R$40 mil/mês não são custos medidos deste piloto.
+O cupom teve 0,840 p.p. de ganho pontual em agosto (160/3.472 expirações). No convite simulado há 365 planos mensais e 3 anuais. Somamos o desconto nominal de R$ 35,91 por mensal e R$ 25,00 por anual que resgatar a oferta. O resgate efetivo não foi medido. A mesma taxa se aplica aos dois planos, com efeito histórico fixo nesta sensibilidade de custo.
+
+| Cenário | Custo | Saldo central | ROI |
+|---|---|---|---|
+| Desafio, sem desconto | R$ 411,04 | R$ -307,67 | -74,85% |
+| Cupom, 0% de resgate | R$ 411,04 | R$ -120,68 | -29,36% |
+| Cupom, 10% de resgate | R$ 1.729,26 | R$ -1.438,89 | -83,21% |
+| Cupom, 100% de resgate | R$ 13.593,19 | R$ -13.302,83 | -97,86% |
+
+Mesmo a hipótese de custo zero de desconto deixa o cupom com saldo negativo no efeito pontual. O modelo transporta o efeito de 30 dias e pressupõe três meses de contribuição. O custo integral de tecnologia permanece pendente.
+
+Fontes: enunciado V1, seção 03; resultados_agregados.json; ROI_Vitaliza.xlsx (desafio); notebook 09.
 
 ## 5. Decisões e revisão humana
 

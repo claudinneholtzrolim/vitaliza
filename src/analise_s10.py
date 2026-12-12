@@ -66,6 +66,35 @@ def evaluate_logistic(f):
     scores = score(f)
     return evaluate(f, scores, scores >= cut)
 
+def comparar_ofertas(convites, contribuicao_mensal, campanha):
+    desconto_por_plano = {'mensal': 35.91, 'anual': 25.00}  # Enunciado V1, seção 03.
+    por_plano = {plano: int(convites.plano.eq(plano).sum()) for plano in desconto_por_plano}
+    tratados = len(convites)
+    if sum(por_plano.values()) != tratados:
+        raise ValueError('Cada convite precisa ter um plano com custo de desconto definido')
+
+    preparacao = 400.00
+    email = 0.01
+    ia = 0.02
+    meses = 3
+    custo_base = preparacao + tratados * (email + ia)
+    desconto_integral = sum(por_plano[plano] * valor for plano, valor in desconto_por_plano.items())
+    cenarios = []
+    for oferta, taxas in [('desafio', (0.0,)), ('cupom', (0.0, 0.1, 1.0))]:
+        efeito = campanha[oferta]['efeito']
+        beneficio = tratados * efeito * contribuicao_mensal * meses
+        for taxa in taxas:
+            # Varia apenas o custo; resgate e resposta na coorte futura não foram observados.
+            desconto = taxa * desconto_integral
+            custo = custo_base + desconto
+            saldo = beneficio - custo
+            cenarios.append(dict(oferta=oferta, taxa_resgate=taxa, efeito_30d=efeito,
+                                 beneficio=beneficio, desconto=desconto, custo=custo,
+                                 saldo=saldo, roi=saldo / custo))
+    return dict(tratados=tratados, tratados_por_plano=por_plano, desconto_por_plano=desconto_por_plano,
+                preparo=preparacao, email_por_tratado=email, ia_por_tratado=ia, custo_base=custo_base,
+                contribuicao_mensal=contribuicao_mensal, meses_adicionais=meses, cenarios=cenarios)
+
 test_population = snapshot('2026-08-01')
 test = evaluate_logistic(test_population)
 # Referência binária com as mesmas informações disponíveis no início do teste.
@@ -111,7 +140,6 @@ report['teste_regra_vencimento'] = dict(
     regra='Plano mensal ou plano anual a até 60 dias do aniversário aproximado',
     **renewal_test,
 )
-(out/'resultados.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
 # Chaves de demonstração sem identificação comercial.
 f=f.sort_values('user_id').reset_index(drop=True)
 f['perfil_id']=['V%05d'%i for i in range(1,len(f)+1)]
@@ -120,6 +148,8 @@ f['grupo']='Fora do piloto'
 idx=f.index[f.elegivel].to_numpy()
 f.loc[idx,'grupo']='Controle'
 f.loc[np.random.default_rng(20260930).permutation(idx)[:len(idx)//2],'grupo']='Convite'
+report['comparacao_ofertas'] = comparar_ofertas(f.loc[f.grupo.eq('Convite')], report['contrib'], arms)
+(out/'resultados.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
 f[['grupo','perfil_id','persona','plano','score','atividades','tempo_assinatura_dias','elegivel']].to_csv(perfis_out/'perfis.csv',index=False,float_format='%.9f')
 (perfis_out/'mapeamento_ids_RESTRITO.csv').write_text(f[['perfil_id','user_id']].to_csv(index=False))
 print(json.dumps(report,ensure_ascii=False,indent=2))

@@ -35,6 +35,9 @@ def p(s,style='BodyText'):
     s=s.replace('`','')
     return Paragraph(s,styles[style])
 
+def numero_br(valor, casas=2):
+    return f'{valor:,.{casas}f}'.replace(',', '_').replace('.', ',').replace('_', '.')
+
 def markdown_pdf(text,path):
     story=[]; lines=text.splitlines();i=0
     while i<len(lines):
@@ -93,7 +96,16 @@ def main():
     header=''.join(f'<text x="{165+j*105}" y="45" text-anchor="middle">{j+1}</text>' for j in range(len(z.columns)))
     (dest/'centros.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" role="img" aria-label="Centros nas oito dimensões padronizadas"><rect width="980" height="500" fill="#faf9f0"/><g font-family="Arial,sans-serif" font-size="16" fill="#15382f">'+header+''.join(cells)+legend+'</g></svg>')
     r=json.loads((ROOT/'dados/saidas/s10/resultados.json').read_text());(ANEXOS/'resultados_agregados.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
-    method='''# Método e evidências — Vitaliza V1
+    ofertas = r['comparacao_ofertas']
+    desafio, cupom_zero, cupom_dez, _ = ofertas['cenarios']
+    linhas_ofertas = '\n'.join(
+        f"| {nome} | R$ {numero_br(cenario['custo'])} | R$ {numero_br(cenario['saldo'])} | {numero_br(100 * cenario['roi'])}% |"
+        for nome, cenario in zip(
+            ['Desafio, sem desconto', 'Cupom, 0% de resgate', 'Cupom, 10% de resgate', 'Cupom, 100% de resgate'],
+            ofertas['cenarios'], strict=True,
+        )
+    )
+    method=f'''# Método e evidências — Vitaliza V1
 
 Proposta para revisão conjunta, 10/12/2026. Referência: main oficial 24bb9f6. O case V1 foi confirmado por John; não há troca de referência pendente.
 
@@ -136,9 +148,17 @@ Campanha de agosto: denominador mantém todos os 14.120 alocados. Expirações e
 
 Coorte demonstrativa: Novatos com score acima do threshold, 736 elegíveis, 75 com ao menos 90 dias. Sorteio reproduzível 368/368, sem envio. Esse público, o threshold e a oferta continuam propostas. Não presumir que todo elegível está em onboarding.
 
-Hipóteses do ROI: R$400 de preparação, R$0,01 de e-mail e R$0,02 de IA por tratado; contribuição média R$31,3047/mês; três meses adicionais. Custo R$411,04. Aplicar o efeito geral de agosto resulta em saldo central de -R$307,67 e ROI -74,85%; equilíbrio em 1,189 p.p. O intervalo transportado é sensibilidade, não previsão desta coorte. Tecnologia completa, transporte do efeito e horizonte não estão validados. Planilha ROI preservada da revisão local e sujeita a revisão humana.
+Premissas comuns: R$ 400 de preparo, R$ 0,01 de e-mail e R$ 0,02 de IA por tratado. Benefício = tratados × efeito de agosto em 30 dias × contribuição média (R$ 31,3047/mês) × três meses adicionais. Saldo = benefício menos custo, e ROI = saldo dividido pelo custo. No desafio, o equilíbrio exige 1,189 p.p. de ganho.
 
-Fontes: anexos/ROI_Vitaliza.xlsx; notebook 09. CAC V1 R$118 e teto CRM R$40 mil/mês não são custos medidos deste piloto.
+O cupom teve {numero_br(100 * cupom_zero['efeito_30d'], 3)} p.p. de ganho pontual em agosto (160/3.472 expirações). No convite simulado há {ofertas['tratados_por_plano']['mensal']} planos mensais e {ofertas['tratados_por_plano']['anual']} anuais. Somamos o desconto nominal de R$ {numero_br(ofertas['desconto_por_plano']['mensal'])} por mensal e R$ {numero_br(ofertas['desconto_por_plano']['anual'])} por anual que resgatar a oferta. O resgate efetivo não foi medido. A mesma taxa se aplica aos dois planos, com efeito histórico fixo nesta sensibilidade de custo.
+
+| Cenário | Custo | Saldo central | ROI |
+|---|---|---|---|
+{linhas_ofertas}
+
+Mesmo a hipótese de custo zero de desconto deixa o cupom com saldo negativo no efeito pontual. O modelo transporta o efeito de 30 dias e pressupõe três meses de contribuição. O custo integral de tecnologia permanece pendente.
+
+Fontes: enunciado V1, seção 03; resultados_agregados.json; ROI_Vitaliza.xlsx (desafio); notebook 09.
 
 ## 5. Decisões e revisão humana
 
@@ -148,7 +168,7 @@ Permanecem: nomes/subdivisões, interpretação final, público, threshold, ofer
 '''
     (ANEXOS/'Metodo_e_evidencias.md').write_text(method)
     markdown_pdf(method,ANEXOS/'Metodo_e_evidencias.pdf')
-    executivo='''# Vitaliza — executivo para revisão
+    executivo=f'''# Vitaliza — executivo para revisão
 
 Case V1 | 10/12/2026 | Proposta sujeita a revisão do grupo
 
@@ -189,7 +209,7 @@ O recorte demonstrativo reúne 736 pessoas da persona Novatos, incluindo 75 com 
 
 Na campanha de agosto, desafio teve 5,15% de expirações contra 5,45% no controle em 30 dias: diferença de 0,299 p.p., intervalo exploratório de -0,743 a 1,342 p.p. A incerteza inclui dano. O efeito sobre uso e seu transporte para a nova coorte não foram demonstrados.
 
-Com as hipóteses herdadas de R$411,04 de custo e três meses adicionais de contribuição, o saldo central é -R$307,67; o equilíbrio exige 1,189 p.p. de ganho. Esse custo não cobre toda a tecnologia. A escolha de testar para aprender, apesar do saldo central negativo, exigiria decisão explícita do grupo.
+No desafio, o saldo central é R$ {numero_br(desafio['saldo'])}. No cupom, com 10% de resgate simulado e o desconto do V1, o saldo é R$ {numero_br(cupom_dez['saldo'])} (ROI de {numero_br(100 * cupom_dez['roi'])}%). Mesmo com custo de desconto zero, o cupom ficaria em R$ {numero_br(cupom_zero['saldo'])}. A conta transporta o efeito de 30 dias e supõe três meses adicionais de contribuição. Resgate efetivo e custos completos de tecnologia seguem pendentes.
 
 ## O que levar à discussão conjunta
 

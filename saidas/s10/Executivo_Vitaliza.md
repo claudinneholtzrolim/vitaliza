@@ -39,7 +39,7 @@ O recorte demonstrativo reúne 736 pessoas da persona Novatos, incluindo 75 com 
 
 Na campanha de agosto, desafio teve 5,15% de expirações contra 5,45% no controle em 30 dias: diferença de 0,299 p.p., intervalo exploratório de -0,743 a 1,342 p.p. A incerteza inclui dano. O efeito sobre uso e seu transporte para a nova coorte não foram demonstrados.
 
-Com as hipóteses herdadas de R$411,04 de custo e três meses adicionais de contribuição, o saldo central é -R$307,67; o equilíbrio exige 1,189 p.p. de ganho. Esse custo não cobre toda a tecnologia. A escolha de testar para aprender, apesar do saldo central negativo, exigiria decisão explícita do grupo.
+No desafio, o saldo central é R$ -307,67. No cupom, com 10% de resgate simulado e o desconto do V1, o saldo é R$ -1.438,89 (ROI de -83,21%). Mesmo com custo de desconto zero, o cupom ficaria em R$ -120,68. A conta transporta o efeito de 30 dias e supõe três meses adicionais de contribuição. Resgate efetivo e custos completos de tecnologia seguem pendentes.
 
 ## O que levar à discussão conjunta
 

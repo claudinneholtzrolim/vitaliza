@@ -126,6 +126,8 @@ A regressão usa sete cortes de março/2025 a março/2026 (84.633 observações 
 
 O desfecho é expiração em 60 dias; o threshold herdado é o percentil 80 da validação (20,667%). No teste: 14.032 pessoas, 1.469 saídas, 3.112 alertas e 971 acertos; precisão 31,20%, recall 66,10% e AUC 0,8718. Isso mede previsão, não resposta ao contato. Calibração, custo dos erros e deterioração temporal exigem revisão antes de uso operacional.
 
+A regra de vencimento (mensal ou anual a até 60 dias do aniversário aproximado) cobre 99,3% das expirações no teste, com AUC 0,7724. Limitada ao mesmo volume por sorteio entre seus alertas, a regra capturaria cerca de 640 expirações em média. Os 971 acertos da regressão mostram o ganho de ordenar o risco. A janela do teste de agosto se sobrepõe à campanha de 10/08.
+
 Fonte executável: src/analise_s10.py; notebook 09; anexos/resultados_agregados.json.
 
 ## 4. Intervenção e economia condicionais
@@ -179,7 +181,7 @@ Fontes: notebook 08; src/clusterizacao_s5.py; anexos/exploracao/personas_comport
 
 Em setembro, 714 dos 14.319 pagantes iniciais expiraram: churn de 4,99% no mês. As últimas cobranças líquidas mensalizadas associadas somam R$20,8 mil, sem equivaler a perda futura garantida. Renovação desligada é outro indicador.
 
-O modelo temporal identifica expiração em 60 dias. No teste de agosto, precisão de 31,2%, recall de 66,1% e AUC de 0,872. O threshold de 20,67% vem do percentil 80 da validação; custo dos erros e escolha operacional ainda precisam de debate.
+O modelo estima risco de expiração em 60 dias. A regra de vencimento cobriu 99,3% das expirações no teste. Ao ordenar o risco, a regressão identificou 971 expirações em 3.112 alertas, ante cerca de 640 esperadas num sorteio de mesmo tamanho entre os alertas da regra. AUC de 0,872 ante 0,772. O limiar de 20,67% ainda precisa de validação econômica.
 
 ## O piloto precisa justificar público e investimento
 

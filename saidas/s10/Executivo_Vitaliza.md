@@ -31,7 +31,7 @@ Fontes: notebook 08; src/clusterizacao_s5.py; anexos/exploracao/personas_comport
 
 Em setembro, 714 dos 14.319 pagantes iniciais expiraram: churn de 4,99% no mês. As últimas cobranças líquidas mensalizadas associadas somam R$20,8 mil, sem equivaler a perda futura garantida. Renovação desligada é outro indicador.
 
-O modelo temporal identifica expiração em 60 dias. No teste de agosto, precisão de 31,2%, recall de 66,1% e AUC de 0,872. O threshold de 20,67% vem do percentil 80 da validação; custo dos erros e escolha operacional ainda precisam de debate.
+O modelo estima risco de expiração em 60 dias. A regra de vencimento cobriu 99,3% das expirações no teste. Ao ordenar o risco, a regressão identificou 971 expirações em 3.112 alertas, ante cerca de 640 esperadas num sorteio de mesmo tamanho entre os alertas da regra. AUC de 0,872 ante 0,772. O limiar de 20,67% ainda precisa de validação econômica.
 
 ## O piloto precisa justificar público e investimento
 

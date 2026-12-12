@@ -27,6 +27,10 @@ No teste de 01/08/2026, foram avaliadas as mesmas 14.032 pessoas, com 1.469 expi
 
 A regressão ordenou melhor o risco pela AUC. No limiar atual, concentrou mais expirações por alerta e cobriu uma parcela menor das 1.469 expirações. Para igualar o volume, um sorteio uniforme de 3.112 entre os 7.092 alertas empatados da regra capturaria em média cerca de 640 expirações (3.112 × 1.459 ÷ 7.092), ante as 971 da regressão. Essa comparação mede previsão. A escolha de contato ainda exige avaliar o valor esperado da intervenção. A janela de desfecho se sobrepõe à campanha de 10/08, então as métricas descrevem a população sob as condições observadas no período. [Resultados agregados](../../saidas/s10/anexos/resultados_agregados.json)
 
+A regra de vencimento abrangeu 99,3% das expirações. Nesse teste, o valor adicional do modelo está em ordenar o risco dentro de um calendário que já concentra quase todas as saídas. Para os anuais, o aniversário continua uma aproximação.
+
+Os 736 alertas em Adormecidos e os 736 em Novatos são uma coincidência de contagem. A recontagem dos 14.753 perfis distintos, pelo mesmo limiar, produziu 736 de 2.783 Adormecidos (26,4%) e 736 de 2.862 Novatos (25,7%). A regra do piloto aplica o filtro de persona Novatos depois do limiar.
+
 ## Limites materiais
 
 A silhueta baixa impede tratar os segmentos como tipos naturais de pessoas. Dos 736 elegíveis herdados, 75 já têm pelo menos 90 dias. Previsão de saída, resposta ao contato e valor financeiro são medidas distintas. Efeito de agosto em outra coorte, custos e horizonte de três meses continuam hipóteses. Comparações adicionais de modelos, calibração e ganho de texto/imagem não estão demonstrados por este complemento.

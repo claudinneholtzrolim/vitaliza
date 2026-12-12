@@ -116,6 +116,7 @@ table(['Etapa proposta','Critério de avanço'],[
  ('Semanas 1 a 6','Atualizar ativos e consentimentos. Rever briefing; sortear 1:1 apenas após validar a coorte. 368/368 é simulação, sem envio.'),
  ('Semanas 7 a 10','Observar 30 dias completos por pessoa; relatar efeito e incerteza. Um teste pequeno pode não resolver a decisão de escala.')
  ],[280,880],345,75)
+wrap(58,618,'A regra de vencimento cobre 99,3% das expirações. Para 3.112 alertas, a regressão acerta 971 ante cerca de 640 por sorteio na regra.',1150,17,22,'b',green)
 fechar('Fonte: notebook 09 e src/analise_s10.py. Teste histórico: precisão 31,2%; recall 66,1%; AUC 0,872. Público e threshold pendentes.',
  'Score prevê expiração em 60 dias; o experimento mede expiração em 30 dias. Não confundir os horizontes. O antes/depois do threshold nas aulas de 24 e 26/11 não foi localizado; não é reconstruído artificialmente. Manter os 736 preserva comparabilidade; filtrar os 75 exige refazer conta, exemplos e sorteio.')
 

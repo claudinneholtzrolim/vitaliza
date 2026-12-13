@@ -104,9 +104,33 @@ def pendencia_chargeback(a, u, p, e):
     return d, res
 
 
+def pendencia_antes_cadastro(a, u, p, e):
+    x = a.merge(u[["user_id", "data_cadastro", "teste", "canal_aquisicao"]], on="user_id")
+    x["cad"] = pd.to_datetime(x.data_cadastro, format="mixed")
+    f = x[pd.to_datetime(x.inicio) < x.cad.dt.normalize()].copy()
+    f["dias_antes"] = (f.cad.dt.normalize() - pd.to_datetime(f.inicio)).dt.days
+    teste = x[x.teste]
+    res = {
+        "assinaturas_antes_cadastro": int(len(f)),
+        "das_quais_conta_teste": int(f.teste.sum()),
+        "das_quais_plano_cortesia_canal_interno": int(((f.plano_atual == "cortesia") & (f.canal_cobranca == "interno")).sum()),
+        "inicio_unico": sorted(f.inicio.unique().tolist()),
+        "contas_teste_total": int(len(teste)),
+        "contas_teste_inicio": sorted(teste.inicio.unique().tolist()),
+        "contas_teste_cadastradas_depois_do_lote": int((teste.cad.dt.normalize() > pd.Timestamp("2025-01-10")).sum()),
+        "dias_antes_min": int(f.dias_antes.min()), "dias_antes_max": int(f.dias_antes.max()),
+        "pagamentos_dessas_contas": int(p.user_id.isin(f.user_id).sum()),
+        "eventos_dessas_contas": int(e.user_id.isin(f.user_id).sum()),
+        "efeito_pagantes": 0, "efeito_receita_reais": 0.0,
+    }
+    cols = ["assinatura_id", "user_id", "plano_atual", "canal_cobranca", "inicio", "data_cadastro", "dias_antes", "teste"]
+    return f[cols], res
+
+
 PENDENCIAS = [
     # (chave no resumo, função, arquivo de saída)
     ("chargebacks", pendencia_chargeback, "chargebacks_divergentes.csv"),
+    ("antes_do_cadastro", pendencia_antes_cadastro, "assinaturas_antes_cadastro.csv"),
 ]
 
 

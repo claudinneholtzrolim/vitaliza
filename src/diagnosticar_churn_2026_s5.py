@@ -7,13 +7,18 @@ from pathlib import Path
 import pandas as pd
 
 from preparar_diagnostico_s5 import (
-    CUT, active_at, build_intervals, historical_panel, money_cents, rates, svg_plot, timestamps,
+    CUT, TYPE_MAP, active_at, build_intervals, clean_activities, historical_panel,
+    money_cents, rates, svg_plot, timestamps,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
 USO = ["user_id", "mes", "atividades", "minutos", "sessoes_app"]
 CHAVE_MENSAL = ["mes", "user_id"]
 CAMPOS_PAINEL = CHAVE_MENSAL + ["plano", "canal_cobranca", "inicio_ts", "fim_ts", "saiu_mes"]
+APP_REFERENCIA = pd.Timestamp("2026-04-15")
+APP_INICIO_COORTE = pd.Timestamp("2026-03-01")
+APP_JANELAS = pd.to_datetime([f"2026-{mes}-{dia}" for mes in ("03", "04", "05") for dia in ("01", "15")])
+APP_GRUPOS = ["app", "relogio"]
 
 
 def reconstruir_painel(brutos: Path) -> tuple[pd.DataFrame, pd.DataFrame, set, pd.DataFrame]:
@@ -194,6 +199,111 @@ A diferença compara a alta de {numero(mudanca.mensal)} p.p. no mensal com a alt
 """, encoding="utf-8")
 
 
+def coorte_app(
+    painel: pd.DataFrame, brutos: Path, contas_teste: set
+) -> tuple[pd.DataFrame, dict, int]:
+    atividades = pd.read_parquet(brutos / "atividades.parquet", columns=[
+        "atividade_id", "user_id", "inicio", "origem", "tipo", "duracao_min", "ritmo_min_km", "distancia_km"
+    ])
+    obrigatorios = ["atividade_id", "user_id", "inicio", "origem", "tipo"]
+    if atividades[obrigatorios].isna().any().any() or not atividades.atividade_id.is_unique:
+        raise ValueError("Há treinos com campos obrigatórios ausentes ou ID repetido.")
+    if not atividades.origem.isin(["app", "garmin", "apple_health"]).all():
+        raise ValueError("Há treinos com origem desconhecida.")
+
+    limpas, filtros = clean_activities(atividades)
+    marcador = limpas.loc[limpas.tipo_original.isin(TYPE_MAP)]
+    if not marcador.origem.eq("app").all() or marcador.ts.min().normalize() != APP_REFERENCIA:
+        raise ValueError("A referência de 15/04 não coincide com a mudança nos nomes dos treinos.")
+    validas = limpas.loc[~limpas.user_id.isin(contas_teste) & ~limpas.duracao_invalida]
+    filtros["validas_sem_testes"] = len(validas)
+    previas = validas.loc[validas.ts.lt(APP_INICIO_COORTE)]
+    filtros["validas_ate_fevereiro"] = len(previas)
+    por_origem = pd.crosstab(previas.user_id, previas.origem).gt(0)
+    por_origem["treino_relogio"] = por_origem.garmin | por_origem.apple_health
+    por_origem["grupo"] = por_origem.app.map({True: "app", False: "relogio"})
+
+    ativos_marco = painel.loc[painel.mes.eq("2026-03"), ["user_id", "plano", "sessoes_mes_anterior"]]
+    coorte = ativos_marco.merge(por_origem[["grupo", "treino_relogio"]],
+                                left_on="user_id", right_index=True, validate="one_to_one")
+    return coorte, filtros, len(ativos_marco)
+
+
+def series_app(intervalos: pd.DataFrame, coorte: pd.DataFrame) -> pd.DataFrame:
+    janelas = []
+    for inicio in APP_JANELAS:
+        fim = inicio + pd.Timedelta(days=14)
+        expostos = active_at(intervalos, inicio).merge(
+            coorte[["user_id", "grupo"]], on="user_id", validate="one_to_one"
+        )
+        expostos["saiu_mes"] = expostos.fim_ts.ge(inicio) & expostos.fim_ts.lt(fim)
+        expostos["janela"] = inicio
+        janelas.append(expostos)
+    return pd.concat(janelas, ignore_index=True)
+
+
+def analisar_app(
+    painel: pd.DataFrame, intervalos: pd.DataFrame, brutos: Path, contas_teste: set, saida: Path
+) -> None:
+    coorte, filtros, base_marco = coorte_app(painel, brutos, contas_teste)
+    janelas = series_app(intervalos, coorte)
+    serie = rates(janelas, ["janela", "grupo"])
+    taxas = serie.pivot(index="janela", columns="grupo", values="churn_pct").reindex(columns=APP_GRUPOS)
+    gap = taxas.app - taxas.relogio
+    pares = gap.groupby(gap.index.month).agg(lambda meses: meses.iloc[1] - meses.iloc[0])
+    anterior = APP_REFERENCIA.replace(day=1)
+    delta = taxas.loc[APP_REFERENCIA] - taxas.loc[anterior]
+
+    por_plano = rates(janelas, ["janela", "grupo", "plano"])
+    planos = por_plano.pivot(index=["janela", "plano"], columns="grupo", values="churn_pct")
+    gap_plano = planos.app - planos.relogio
+    delta_plano = gap_plano.loc[APP_REFERENCIA] - gap_plano.loc[anterior]
+    ponderado = delta_plano.dot(coorte.plano.value_counts(normalize=True))
+
+    relogio = coorte.loc[coorte.grupo.eq("relogio")]
+    abriu_app = relogio.sessoes_mes_anterior.gt(0).sum()
+    misto = (coorte.grupo.eq("app") & coorte.treino_relogio).sum()
+    perdas_abril = painel.loc[painel.mes.eq("2026-04") & painel.saiu_mes]
+    perdas_antes = perdas_abril.fim_ts.lt(APP_REFERENCIA).sum()
+
+    linhas = []
+    rotulos = []
+    for inicio in taxas.index:
+        ultimo = inicio + pd.Timedelta(days=13)
+        rotulo = f"{inicio:%d}–{ultimo:%d/%m}"
+        rotulos.append(rotulo)
+        dados = serie.loc[serie.janela.eq(inicio)].set_index("grupo")
+        celulas = [
+            f"{numero(dados.loc[g, 'churn_pct'])}% "
+            f"({numero(dados.loc[g, 'perdas'], 0)} / {numero(dados.loc[g, 'expostos'], 0)})"
+            for g in APP_GRUPOS
+        ]
+        linhas.append(f"| {rotulo} | {' | '.join(celulas)} | {numero(gap.loc[inicio])} p.p. |")
+    tabela = "\n".join(linhas)
+    svg_plot(
+        saida / "atualizacao_app.svg", "Churn por origem dos treinos em torno de 15/04",
+        rotulos, {"Treinos pelo app": taxas.app.tolist(), "Treinos só pelo relógio": taxas.relogio.tolist()},
+        line=True, subtitle="Perdas por 100 ativos no início de cada janela de 14 dias",
+    )
+
+    (saida / "atualizacao_app.md").write_text(f"""# A atualização de abril e o churn
+
+**Inconclusivo.** Depois de 15/04, o churn por 14 dias subiu **{numero(delta.app)} p.p.** entre quem registrava treinos pelo app e **{numero(delta.relogio)} p.p.** entre quem só sincronizava treinos de relógio. A mudança relativa foi **{numero(pares.loc[4])} p.p.**. O dado disponível compara a origem dos treinos e traz pouca separação no uso do app: {numero(abriu_app, 0)} dos {numero(len(relogio), 0)} assinantes do grupo relógio também abriram o app em fevereiro.
+
+| Janela de 14 dias | Treinos pelo app (perdas / ativos) | Só relógio (perdas / ativos) | Diferença app − relógio |
+| --- | ---: | ---: | ---: |
+{tabela}
+
+![Churn em janelas de 14 dias, por origem dos treinos](atualizacao_app.svg)
+
+A mudança relativa entre as duas janelas de março foi {numero(pares.loc[3])} p.p., antes da referência de abril. Em abril, a mudança foi de {numero(delta_plano.loc["mensal"])} p.p. no plano mensal e de {numero(delta_plano.loc["anual"])} p.p. no anual. Aplicando aos dois grupos a mesma composição de planos da coorte, a mudança relativa foi {numero(ponderado)} p.p. Na base total, {numero(perdas_antes, 0)} das {numero(len(perdas_abril), 0)} perdas de abril ({numero(perdas_antes / len(perdas_abril) * 100, 1)}%) ocorreram antes de 15/04.
+
+**Como a exposição foi definida.** Entre os {numero(base_marco, 0)} ativos em 1º de março, {numero(len(coorte), 0)} tinham treino válido em janeiro ou fevereiro e entraram na comparação. O grupo app inclui {numero(misto, 0)} pessoas que também registraram pelo relógio. Os grupos são fixos e cada janela considera quem estava ativo na abertura. A referência de 15/04 vem do primeiro treino do app com tipo em inglês. O histórico disponível registra a origem do treino e as aberturas mensais do app, sem identificar a versão instalada na data da perda.
+
+**Conferência dos treinos.** Das {numero(filtros["linhas_brutas"], 0)} linhas originais, {numero(filtros["copias_app_removidas"], 0)} cópias do relógio registradas no app foram removidas após alinhar os fusos. Restaram {numero(filtros["linhas_sem_copias_no_corte"], 0)} treinos dentro da cobertura, {numero(filtros["validas_sem_testes"], 0)} após exigir duração positiva e excluir testes, e {numero(filtros["validas_ate_fevereiro"], 0)} na janela usada para formar os grupos.
+""", encoding="utf-8")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dados-brutos", type=Path, default=ROOT / "dados/brutos")
@@ -202,13 +312,14 @@ def main() -> None:
     parser.add_argument("--saida", type=Path, default=ROOT / "saidas/s5/churn_2026")
     args = parser.parse_args()
 
-    painel, _, contas_teste, filtros = reconstruir_painel(args.dados_brutos)
+    painel, intervalos, contas_teste, filtros = reconstruir_painel(args.dados_brutos)
     conferir_painel(painel, args.painel_referencia)
     mensal = serie_mensal(painel)
     args.saida.mkdir(parents=True, exist_ok=True)
     mensal.to_csv(args.saida / "churn_mensal.csv", index=False, float_format="%.6f")
     filtros.to_csv(args.saida / "filtros_base.csv", index=False)
     analisar_reajuste(painel, args.dados_brutos, contas_teste, args.saida)
+    analisar_app(painel, intervalos, args.dados_brutos, contas_teste, args.saida)
     print(mensal.groupby(mensal.mes.str[:4]).churn_pct.mean().to_string())
 
 

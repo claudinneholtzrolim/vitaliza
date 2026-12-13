@@ -127,10 +127,47 @@ def pendencia_antes_cadastro(a, u, p, e):
     return f[cols], res
 
 
+def pendencia_influenciador(a, u, p, e):
+    ap = aprovados(p)
+    anual = ap[ap.v > 100].copy()  # cobranças anuais (239,90 ou 299,90)
+    anual["n"] = anual.groupby("user_id").cumcount() + 1
+    anual = anual.merge(u[["user_id", "canal_aquisicao"]], on="user_id")
+    inf = anual[anual.canal_aquisicao == "influenciador"]
+    # transição da 1ª para a 2ª cobrança anual de quem entrou pelo cupom
+    primeira = inf[(inf.n == 1) & (inf.v.round(2) == PRECO_CUPOM)].user_id
+    segunda = inf[(inf.n == 2) & inf.user_id.isin(primeira)]
+    pag = pagantes(a, u)
+    an = pag[pag.plano_atual == "anual"].set_index("user_id")
+    ult = anual.groupby("user_id").tail(1).set_index("user_id")
+    an = an.join(ult[["v", "t", "n"]])
+    an["tempo_assinatura_dias"] = (pd.Timestamp("2026-09-30") - pd.to_datetime(an.inicio)).dt.days
+    sel = an[(an.v.round(2) == PRECO_CUPOM) & (an.tempo_assinatura_dias > 365)].copy()
+    sel["taxa"] = sel.canal_cobranca.map(TAXA)
+    dif_bruta = PRECO_CHEIO - PRECO_CUPOM
+    sel["diferenca_liquida_ano"] = dif_bruta * (1 - sel.taxa)
+    res = {
+        "selecionados": int(len(sel)),
+        "canal_aquisicao": sel.canal_aquisicao.value_counts().to_dict(),
+        "ordem_da_ultima_cobranca": {int(k): int(v) for k, v in sel.n.value_counts().items()},
+        "cobrancas_239_fora_influenciador": int(((anual.v.round(2) == PRECO_CUPOM) & (anual.canal_aquisicao != "influenciador")).sum()),
+        "influenciador_cupom_com_2a_cobranca": int(len(segunda)),
+        "2a_cobranca_239_90": int((segunda.v.round(2) == PRECO_CUPOM).sum()),
+        "2a_cobranca_299_90": int((segunda.v.round(2) == PRECO_CHEIO).sum()),
+        "3a_cobranca_239_90": int(((inf.n >= 3) & (inf.v.round(2) == PRECO_CUPOM)).sum()),
+        "3a_cobranca_299_90": int(((inf.n >= 3) & (inf.v.round(2) == PRECO_CHEIO)).sum()),
+        "diferenca_bruta_ano_reais": round(len(sel) * dif_bruta, 2),
+        "diferenca_liquida_ano_reais": round(float(sel.diferenca_liquida_ano.sum()), 2),
+        "por_canal_cobranca": sel.canal_cobranca.value_counts().to_dict(),
+    }
+    cols = ["assinatura_id", "canal_cobranca", "inicio", "tempo_assinatura_dias", "v", "t", "n", "diferenca_liquida_ano"]
+    return sel[cols].reset_index().rename(columns={"v": "ultima_cobranca", "t": "data_ultima_cobranca", "n": "ordem_cobranca_anual"}), res
+
+
 PENDENCIAS = [
     # (chave no resumo, função, arquivo de saída)
     ("chargebacks", pendencia_chargeback, "chargebacks_divergentes.csv"),
     ("antes_do_cadastro", pendencia_antes_cadastro, "assinaturas_antes_cadastro.csv"),
+    ("anual_influenciador", pendencia_influenciador, "anual_influenciador_239.csv"),
 ]
 
 

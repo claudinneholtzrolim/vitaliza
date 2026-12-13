@@ -1,6 +1,6 @@
 """Conferência de 12 registros (3 por persona, seed 42), recalculando do bruto com lógica independente.
 
-Uso (na raiz):  .venv/bin/python src/conferir_12_registros_s5.py [--saida PASTA]
+Uso (na raiz):  python src/conferir_12_registros_s5.py [--saida PASTA]
 Entrada: dados/processados/s5_leo/segmentos.csv (gerado por src/clusterizacao_s5.py --k 4) e dados/brutos/.
 Saída (padrão dados/saidas/s5_kiril/): conferencia_tres_registros.md e conferencia_registros/<user_id>_atividades.csv.
 Não altera dados/brutos. Regras e sorteio: ver src/conferencia_comum_s5.py.

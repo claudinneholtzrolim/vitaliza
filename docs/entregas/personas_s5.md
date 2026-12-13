@@ -5,6 +5,12 @@
 Retrato dos 14.753 pagantes ativos em 30/09/2026; limite exclusivo 01/10/2026, Brasília.
 Os quatro perfis descrevem comportamento observado. Nomes e interpretações são provisórios.
 
+| Etapa | Restam |
+|---|---:|
+| Assinaturas no arquivo bruto | 32.643 |
+| Sem contas de teste | 32.583 |
+| Pagantes ativos no corte, sem contas de teste | 14.753 |
+
 ## Quatro personas
 
 | Indicador | Adormecidos | Rotina em casa | Rua e ritmo | Novatos |

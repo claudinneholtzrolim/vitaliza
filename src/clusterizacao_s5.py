@@ -7,7 +7,7 @@ Saídas (fora do Git, em dados/):
 - dados/processados/s5_leo/segmentos.csv: user_id, segmento e variáveis transformadas
 - dados/saidas/s5_leo/*.csv: varredura de k, estabilidade, perfil e ponte de linhas
 
-Uso: .venv/bin/python src/clusterizacao_s5.py [--k 4]
+Uso: python src/clusterizacao_s5.py [--k 4]
 """
 from __future__ import annotations
 
@@ -222,7 +222,7 @@ def main():
     detalhado.to_csv(PROCESSADOS / "segmentos.csv", index=False)
     resumo = {"k": args.k, "ari_kmeans_vs_ward": round(ward, 3),
               **varredura.set_index("k").loc[args.k].round(3).to_dict()}
-    (SAIDAS / "resumo.json").write_text(json.dumps(resumo, indent=2, ensure_ascii=False))
+    (SAIDAS / "resumo.json").write_text(json.dumps(resumo, indent=2, ensure_ascii=False), encoding="utf-8")
     pd.set_option("display.width", 250)
     print("\n", pd.DataFrame(ponte).to_string(index=False))
     print("\ncentros (z):\n", centros_z.round(2).to_string())

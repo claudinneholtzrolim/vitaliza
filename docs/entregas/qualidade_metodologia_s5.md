@@ -239,10 +239,10 @@ Pronto quando: os 3 registros batem, ou cada diferença tem explicação registr
 ## Reprodução
 
 ```sh
-.venv/bin/python src/preparar_diagnostico_s5.py   # gera as bases de John
-.venv/bin/python src/checagens_qualidade_s5.py    # reproduz todos os números desta frente
-.venv/bin/python src/pendencias_qualidade_s5.py   # pendências da #19
-.venv/bin/python -m unittest discover -s tests -v
+python src/preparar_diagnostico_s5.py   # gera as bases de John
+python src/checagens_qualidade_s5.py    # reproduz todos os números desta frente
+python src/pendencias_qualidade_s5.py   # pendências da #19
+python -m unittest discover -s tests -v
 ```
 
 Saídas fora do Git: `dados/processados/s5_claudinne/qualidade_flags.csv` (uma linha por assinante) e `resumo_qualidade.json`.

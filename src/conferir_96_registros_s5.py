@@ -1,6 +1,6 @@
 """Conferência de 96 registros (24 por persona, seed 96), independente da conferência de 12.
 
-Uso (na raiz):  .venv/bin/python src/conferir_96_registros_s5.py [--saida PASTA]
+Uso (na raiz):  python src/conferir_96_registros_s5.py [--saida PASTA]
 Os 12 registros da conferência de 12 (seed 42) são reproduzidos por seed e EXCLUÍDOS do sorteio.
 Saída (padrão dados/saidas/s5_kiril/conferencia_96/): comparacoes_96x17.csv, resumo_por_registro.csv,
 resumo_por_metrica.csv, falhas.csv, estatisticas.json. Não altera dados/brutos.

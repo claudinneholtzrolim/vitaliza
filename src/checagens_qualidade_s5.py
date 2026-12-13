@@ -3,7 +3,7 @@
 Lê as bases geradas por src/preparar_diagnostico_s5.py e não altera nada em dados/brutos/.
 
 Uso, na raiz do repositório:
-    .venv/bin/python src/checagens_qualidade_s5.py
+    python src/checagens_qualidade_s5.py
 
 Entradas:  dados/processados/s5_john/base_clusterizacao.csv
            dados/processados/s5_john/base_assinantes_corte.csv
@@ -186,7 +186,7 @@ def main():
     SAIDA.mkdir(parents=True, exist_ok=True)
     flags.to_csv(SAIDA / "qualidade_flags.csv", index=False)
     (SAIDA / "resumo_qualidade.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2, default=lambda v: v.item()) + "\n")
+        json.dumps(summary, ensure_ascii=False, indent=2, default=lambda v: v.item()) + "\n", encoding="utf-8")
     imprimir("Regras da clusterização (esperado 0)", regras)
     imprimir("Fórmulas complementares (esperado 0)", formulas)
     imprimir("Características e achados para investigação", summary["achados_descritivos"])

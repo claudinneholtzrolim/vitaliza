@@ -28,7 +28,7 @@ STYLES.add(ParagraphStyle(name='CellS5',fontName='Helvetica',fontSize=8,leading=
 
 
 def rows(name):
-    with (OUT/f'{name}.csv').open() as handle:
+    with (OUT/f'{name}.csv').open(encoding="utf-8") as handle:
         return list(csv.DictReader(handle))
 
 

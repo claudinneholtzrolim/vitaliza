@@ -114,10 +114,10 @@ Após montar o ambiente conforme [conferência técnica](conferencia_personas_ki
 regenerar a base e executar a revisão de Kiril com os dois PDFs locais. Em seguida:
 
 ```sh
-.venv/bin/python src/valor_priorizacao_s5.py
-.venv/bin/python src/complementar_entregas_personas_s5.py
-.venv/bin/python -m unittest discover -s tests -v
-swift src/exportar_valor_s5.swift  # PDF local opcional, após o complemento
+python src/valor_priorizacao_s5.py
+python src/complementar_entregas_personas_s5.py
+python -m unittest discover -s tests -v
+python src/exportar_valor_s5.py  # PDF, após o complemento
 ```
 
 O complemento verifica SHA do artefato de segmentos, do contexto e a compatibilidade das fontes

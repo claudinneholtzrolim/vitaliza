@@ -1,0 +1,43 @@
+name: portabilidade
+
+# Confere que o código instala, compila e passa nos testes em macOS, Linux e
+# Windows. Não usa dados/: os testes rodam sem os dados brutos do case.
+# Não defina PYTHONUTF8 nem PYTHONIOENCODING aqui: eles esconderiam justamente
+# o erro de codificação do Windows que este job existe para pegar.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: testes (${{ matrix.os }}, Python ${{ matrix.python }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.14"]
+        include:
+          # Menor versão suportada, só no Linux, para manter a faixa 3.12–3.14 honesta.
+          - os: ubuntu-latest
+            python: "3.12"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Instalar o requirements.txt
+        run: python -m pip install -r requirements.txt
+      - name: Compilar o código
+        run: python -m compileall -q src app tests .github/scripts
+      - name: Verificar encoding em leitura e escrita de texto
+        run: python .github/scripts/verificar_codificacao.py
+      - name: Rodar os testes (texto sem encoding vira erro)
+        run: python -X warn_default_encoding -W error::EncodingWarning -m unittest discover -s tests -v

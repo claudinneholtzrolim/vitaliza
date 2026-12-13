@@ -12,5 +12,19 @@
       "etapa": "sem segmento (deixaram de pagar até o corte)",
       "linhas": 1258
     }
-  ]
+  ],
+  "filtros_atividades": {
+    "linhas_brutas": 1254475,
+    "garmin_fuso_corrigido": 207954,
+    "tipos_padronizados": 376930,
+    "duracao_invalida": 3649,
+    "distancia_incompativel_ritmo": 999,
+    "distancia_alta_nao_avaliavel_ritmo": 3,
+    "distancia_invalida": 1002,
+    "fora_corte": 0,
+    "copias_app_removidas": 9383,
+    "linhas_sem_copias_no_corte": 1245092,
+    "linhas_duracao_valida": 1241461,
+    "treinos_validos_sorteados_na_janela": 354911
+  }
 }

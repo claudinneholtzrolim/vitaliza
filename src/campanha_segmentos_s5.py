@@ -56,7 +56,67 @@ def carregar_campanha() -> tuple[pd.DataFrame, list[dict]]:
     return camp, ponte
 
 
-def main(passos=("ponte",)):
+def bootstrap_did(dif: pd.DataFrame, coluna: str, rng: np.random.Generator) -> pd.DataFrame:
+    """Diferença em diferença (grupo − controle) com IC 95% por bootstrap dentro de cada grupo."""
+    valores = {g: dif.loc[dif.grupo.eq(g), coluna].dropna().to_numpy() for g in GRUPOS}
+    linhas = []
+    for g in TRATADOS:
+        est = valores[g].mean() - valores["controle"].mean()
+        boot = np.empty(N_BOOT)
+        for i in range(N_BOOT):
+            a = rng.choice(valores[g], len(valores[g]))
+            c = rng.choice(valores["controle"], len(valores["controle"]))
+            boot[i] = a.mean() - c.mean()
+        lo, hi = np.percentile(boot, [2.5, 97.5])
+        linhas.append({"variavel": coluna, "grupo": g, "efeito_vs_controle": est, "ic95_inf": lo, "ic95_sup": hi})
+    return pd.DataFrame(linhas)
+
+
+def uso_por_grupo(camp: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    ativ = pd.read_parquet(BRUTOS / "atividades.parquet", columns=[
+        "atividade_id", "user_id", "inicio", "origem", "tipo", "duracao_min", "ritmo_min_km", "distancia_km"])
+    limpas, filtros = clean_activities(ativ)
+    limpas = limpas.loc[~limpas.duracao_invalida & limpas.user_id.isin(camp.user_id)]
+    limpas = limpas.loc[limpas.ts.ge(INICIO_JANELA) & limpas.ts.lt(CUT)].copy()
+    filtros["treinos_validos_sorteados_na_janela"] = len(limpas)
+    limpas["periodo"] = np.where(limpas.ts.lt(CAMPANHA), "antes", "depois")
+    limpas["dia"] = limpas.ts.dt.normalize()
+    agg = limpas.groupby(["user_id", "periodo"]).agg(
+        treinos=("atividade_id", "size"), minutos=("duracao_min", "sum"),
+        dias_ativos=("dia", "nunique"), video=("video", "sum")).unstack("periodo", fill_value=0)
+    base = camp[["user_id", "grupo"]].set_index("user_id")
+    por_30 = {"antes": 30 / DIAS_ANTES, "depois": 30 / DIAS_DEPOIS}
+    for var in ["treinos", "minutos", "dias_ativos"]:
+        for per in ["antes", "depois"]:
+            col = agg[(var, per)] if (var, per) in agg.columns else 0
+            base[f"{var}_{per}"] = pd.Series(col).reindex(base.index).fillna(0) * por_30[per]
+    for per in ["antes", "depois"]:
+        t = agg[("treinos", per)].reindex(base.index)
+        base[f"proporcao_video_{per}"] = agg[("video", per)].reindex(base.index).div(t.where(t > 0))
+
+    uso = pd.read_csv(BRUTOS / "uso_mensal.csv", usecols=["user_id", "mes", "sessoes_app"])
+    uso = uso.loc[uso.user_id.isin(base.index) & uso.mes.isin(["2026-07", "2026-09"])]
+    sess = uso.pivot_table(index="user_id", columns="mes", values="sessoes_app", aggfunc="sum")
+    base["sessoes_app_antes"] = sess.get("2026-07").reindex(base.index).fillna(0)
+    base["sessoes_app_depois"] = sess.get("2026-09").reindex(base.index).fillna(0)
+
+    variaveis = ["treinos", "minutos", "dias_ativos", "proporcao_video", "sessoes_app"]
+    for v in variaveis:
+        base[f"{v}_dif"] = base[f"{v}_depois"] - base[f"{v}_antes"]
+    base = base.reset_index()
+
+    medias = base.groupby("grupo")[[f"{v}_{p}" for v in variaveis for p in ("antes", "depois")]].mean()
+    medias = medias.reindex(GRUPOS)
+    medias.insert(0, "sorteados", base.groupby("grupo").size().reindex(GRUPOS))
+    rng = np.random.default_rng(SEMENTE)
+    efeitos = pd.concat([bootstrap_did(base, f"{v}_dif", rng) for v in variaveis], ignore_index=True)
+    efeitos["variavel"] = efeitos.variavel.str.removesuffix("_dif")
+    PROCESSADOS.mkdir(parents=True, exist_ok=True)
+    base.to_csv(PROCESSADOS / "uso_por_assinante.csv", index=False, float_format="%.4f")
+    return medias, efeitos, filtros
+
+
+def main(passos=("ponte", "uso")):
     SAIDA.mkdir(parents=True, exist_ok=True)
     camp, ponte = carregar_campanha()
     resumo = {"ponte": ponte}

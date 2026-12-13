@@ -116,7 +116,31 @@ def uso_por_grupo(camp: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]
     return medias, efeitos, filtros
 
 
-def main(passos=("ponte", "uso")):
+def segmentos_por_grupo(camp: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    camp = camp.copy()
+    camp["situacao"] = camp.segmento.map(lambda s: f"segmento {int(s)}" if pd.notna(s) else "sem segmento")
+    contagem = pd.crosstab(camp.grupo, camp.situacao).reindex(GRUPOS)
+    contagem["total"] = contagem.sum(axis=1)
+    so_seg = contagem.drop(columns=["sem segmento", "total"])
+    chi_seg = chi2_contingency(so_seg.to_numpy())
+    chi_tudo = chi2_contingency(contagem.drop(columns="total").to_numpy())
+    linhas = []
+    for col in contagem.columns.drop("total"):
+        pc = contagem.loc["controle", col] / contagem.loc["controle", "total"]
+        nc = contagem.loc["controle", "total"]
+        for g in TRATADOS:
+            n = contagem.loc[g, "total"]
+            pg = contagem.loc[g, col] / n
+            se = np.sqrt(pg * (1 - pg) / n + pc * (1 - pc) / nc)
+            d = (pg - pc) * 100
+            linhas.append({"situacao": col, "grupo": g, "pct_grupo": pg * 100, "pct_controle": pc * 100,
+                           "dif_pp": d, "ic95_inf": d - 196 * se, "ic95_sup": d + 196 * se})
+    testes = {"qui2_segmentos_entre_pagantes": {"estatistica": chi_seg.statistic, "gl": chi_seg.dof, "p": chi_seg.pvalue},
+              "qui2_incluindo_sem_segmento": {"estatistica": chi_tudo.statistic, "gl": chi_tudo.dof, "p": chi_tudo.pvalue}}
+    return contagem, pd.DataFrame(linhas), testes
+
+
+def main(passos=("ponte", "uso", "segmentos")):
     SAIDA.mkdir(parents=True, exist_ok=True)
     camp, ponte = carregar_campanha()
     resumo = {"ponte": ponte}

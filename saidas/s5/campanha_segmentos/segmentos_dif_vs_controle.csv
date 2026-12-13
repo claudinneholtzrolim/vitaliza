@@ -1,0 +1,16 @@
+situacao,grupo,pct_grupo,pct_controle,dif_pp,ic95_inf,ic95_sup
+segmento 0,desafio,18.2930,20.7600,-2.4670,-4.3107,-0.6232
+segmento 0,cupom,20.1037,20.7600,-0.6563,-2.5386,1.2260
+segmento 0,conteudo,18.9927,20.7600,-1.7673,-3.6190,0.0844
+segmento 1,desafio,31.2945,29.6452,1.6493,-0.4928,3.7914
+segmento 1,cupom,29.3779,29.6452,-0.2673,-2.3967,1.8621
+segmento 1,conteudo,30.1351,29.6452,0.4899,-1.6348,2.6146
+segmento 2,desafio,33.8834,32.7186,1.1647,-1.0287,3.3582
+segmento 2,cupom,34.9942,32.7186,2.2756,0.0666,4.4846
+segmento 2,conteudo,33.1458,32.7186,0.4271,-1.7542,2.6084
+segmento 3,desafio,7.8236,7.0411,0.7825,-0.4384,2.0035
+segmento 3,cupom,7.6037,7.0411,0.5626,-0.6539,1.7791
+segmento 3,conteudo,8.5819,7.0411,1.5408,0.2956,2.7860
+sem segmento,desafio,8.7055,9.8351,-1.1296,-2.4788,0.2196
+sem segmento,cupom,7.9205,9.8351,-1.9146,-3.2408,-0.5884
+sem segmento,conteudo,9.1446,9.8351,-0.6905,-2.0506,0.6696

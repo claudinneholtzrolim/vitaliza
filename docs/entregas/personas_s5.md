@@ -41,6 +41,15 @@ perda futura garantida nem valor incremental de contato.
 Proporção de vídeo e recência usam apenas valores observados nas medianas; ausências não viram zero.
 Exposição = mínimo entre 90 e dias inteiros desde o cadastro + 1.
 
+### O que sustenta cada nome
+
+| Persona | O que sustenta o nome | O que o nome não autoriza |
+|---|---|---|
+| Adormecidos | Menor mediana de dias ativos: 2 em 90; 27,3% sem treino na janela | Falar em ausência total de uso: 72,7% registraram ao menos um treino |
+| Rotina em casa | Maior proporção mediana de vídeo: 85,7%; 24 dias ativos na mediana | Afirmar que o treino acontece em casa |
+| Rua e ritmo | Maior grupo, 4.793; vídeo mediano de 19,2%; maior duração mediana, 47,9 min | Inferir endereço, rota ou objetivo individual |
+| Novatos | Menor assinatura mediana, 38 dias; maior frequência mediana relativa, 0,324; menor rede, 0,2 seguidores | Substituir a antiguidade real: 492 pessoas (17,2%) assinam há 90 dias ou mais |
+
 ### Adormecidos — “pagou e parou”
 
 **Medido:** mediana de 2 dias com treino em 90; 27,3% sem nenhum treino nessa janela.
@@ -159,6 +168,56 @@ da campanha impedem usar esta tabela como estimativa causal de retenção. Para 
 é necessário avaliar a população originalmente sorteada, incluir o controle, reconstruir o desfecho
 e usar características anteriores ao tratamento.
 
+## Valor e renovação por persona
+
+| Persona | Pagantes | Proxy líquida/mês | Custo de servir/mês | Contribuição equivalente/mês |
+|---|---:|---:|---:|---:|
+| Adormecidos | 2.783 | R$ 63.337,65 | R$ 11.688,60 | R$ 51.649,05 |
+| Rotina em casa | 4.315 | R$ 122.295,46 | R$ 18.123,00 | R$ 104.172,46 |
+| Rua e ritmo | 4.793 | R$ 134.466,95 | R$ 20.130,60 | R$ 114.336,35 |
+| Novatos | 2.862 | R$ 85.439,26 | R$ 12.020,40 | R$ 73.418,86 |
+| **Total** | **14.753** | **R$ 405.539,32** | **R$ 61.962,60** | **R$ 343.576,72** |
+
+Custo de servir: R$ 4,20 por pessoa por mês. A contribuição é uma aproximação descritiva, com o
+anual dividido por 12, sem estornos, chargebacks, LTV ou receita futura garantida.
+
+| Persona | Renovação desligada, retrato de 01/10 | Contribuição mensal equivalente desse grupo |
+|---|---:|---:|
+| Adormecidos | 1.599 | R$ 28.121,36 |
+| Rotina em casa | 329 | R$ 6.553,22 |
+| Rua e ritmo | 228 | R$ 4.445,20 |
+| Novatos | 94 | R$ 2.346,92 |
+
+Rua e ritmo concentra o maior valor total; Adormecidos concentra a renovação desligada. Isso abre
+perguntas de investigação e não ordena pessoas para contato. Renovação desligada não é expiração
+nem probabilidade de saída.
+
+**Efeito mínimo para o contato se pagar**, em pontos percentuais de retenção, supondo 3 meses pagos
+adicionais, sem oferta e sem custo de IA. Cálculo: custo do contato ÷ (contribuição média mensal × 3).
+
+| Persona | Push + e-mail, R$ 0,01 | WhatsApp, R$ 0,40 | CS, R$ 18 |
+|---|---:|---:|---:|
+| Adormecidos | 0,02 p.p. | 0,72 p.p. | 32,33 p.p. |
+| Rotina em casa | 0,01 p.p. | 0,55 p.p. | 24,85 p.p. |
+| Rua e ritmo | 0,01 p.p. | 0,56 p.p. | 25,15 p.p. |
+| Novatos | 0,01 p.p. | 0,52 p.p. | 23,39 p.p. |
+
+Não são efeitos estimados. Qualquer contato precisa de valor incremental positivo depois de contato,
+oferta e IA, elegibilidade verificada e respeito aos limites: R$ 40 mil, 1.500 WhatsApps e 300
+atendimentos de CS por mês, e um push por pessoa por semana. Não contatar continua sendo uma opção.
+
+## Briefings de comunicação
+
+Rascunhos para usar depois da decisão de contato. A mensagem não usa o nome da persona, não afirma
+motivo pessoal inferido, não cita saúde e não anuncia oferta sem elegibilidade confirmada.
+
+| Persona | Tema | Exemplo de mensagem a revisar | Condição |
+|---|---|---|---|
+| Adormecidos | Retomada sem pressão | “Quer ajustar sua rotina de treinos? Explore as opções do app e escolha um próximo passo que faça sentido para você.” | Não constranger pelo pouco uso; pausa só com elegibilidade validada e efeitos explicados |
+| Rotina em casa | Sessões guiadas e continuidade | “Que tal escolher uma sessão guiada para esta semana? Veja as opções de força, funcional e ioga no app.” | Não presumir local, objetivo de saúde ou frequência diária |
+| Rua e ritmo | Meta de treino ao ar livre | “Escolha uma meta para o próximo treino de caminhada, corrida ou pedal e acompanhe seu registro no app.” | Não inferir localização nem prometer melhora de desempenho |
+| Novatos | Descoberta do app e primeiro objetivo | “Explore os recursos do app e escolha um objetivo de treino para começar sua rotina.” | Linguagem de entrada só com antiguidade verificada; não usar para os 492 assinantes antigos |
+
 ## Limites e decisões pendentes
 
 - Segmentos exploratórios no retrato do corte. Silhueta 0,169 indica baixa separação;
@@ -172,8 +231,6 @@ e usar características anteriores ao tratamento.
 - A classificação temática é por palavras-chave e foi reexecutada pelo mesmo código do rascunho; uma revisão
   das categorias semânticas não é afirmada. Os percentuais são uma descrição do classificador, fora das conclusões executivas.
 - A próxima renovação não deve ser inferida apenas do aniversário de início da assinatura.
-- [Complemento às entregas dependentes](integracao_personas_s5.md): compatibilidade conferida,
-  contribuição por persona, integração financeira e briefings condicionais de comunicação.
 
 ## Proveniência
 

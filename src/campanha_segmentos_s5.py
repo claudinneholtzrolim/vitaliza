@@ -159,7 +159,7 @@ def main(passos=("ponte", "uso", "segmentos")):
         difs.to_csv(SAIDA / "segmentos_dif_vs_controle.csv", index=False, float_format="%.4f")
         resumo["testes"] = testes
         print(contagem.to_string()); print(difs.round(2).to_string(index=False)); print(testes)
-    (SAIDA / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2, default=float))
+    (SAIDA / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2, default=float), encoding="utf-8")
 
 
 if __name__ == "__main__":

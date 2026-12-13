@@ -145,6 +145,8 @@ def pendencia_influenciador(a, u, p, e):
     # transição da 1ª para a 2ª cobrança anual de quem entrou pelo cupom
     primeira = inf[(inf.n == 1) & (inf.v.round(2) == PRECO_CUPOM)].user_id
     segunda = inf[(inf.n == 2) & inf.user_id.isin(primeira)]
+    cupom_2a = segunda.loc[segunda.v.round(2) == PRECO_CUPOM, "user_id"]
+    terceira = inf[(inf.n == 3) & inf.user_id.isin(primeira)]
     pag = pagantes(a, u)
     an = pag[pag.plano_atual == "anual"].set_index("user_id")
     ult = anual.groupby("user_id").tail(1).set_index("user_id")
@@ -162,8 +164,16 @@ def pendencia_influenciador(a, u, p, e):
         "influenciador_cupom_com_2a_cobranca": int(len(segunda)),
         "2a_cobranca_239_90": int((segunda.v.round(2) == PRECO_CUPOM).sum()),
         "2a_cobranca_299_90": int((segunda.v.round(2) == PRECO_CHEIO).sum()),
-        "3a_cobranca_239_90": int(((inf.n >= 3) & (inf.v.round(2) == PRECO_CUPOM)).sum()),
-        "3a_cobranca_299_90": int(((inf.n >= 3) & (inf.v.round(2) == PRECO_CHEIO)).sum()),
+        # 3ª cobrança: todas as contas de influenciador (inclui quem começou a preço cheio)
+        "3a_cobranca_todas_239_90": int(((inf.n == 3) & (inf.v.round(2) == PRECO_CUPOM)).sum()),
+        "3a_cobranca_todas_299_90": int(((inf.n == 3) & (inf.v.round(2) == PRECO_CHEIO)).sum()),
+        "3a_cobranca_comecou_preco_cheio": int(((inf.n == 3) & ~inf.user_id.isin(primeira)).sum()),
+        # Recorte que sustenta a projeção: começou com cupom e chegou à 3ª cobrança
+        "comecou_cupom_com_3a_cobranca": int(len(terceira)),
+        "comecou_cupom_cupom_na_2a": int(terceira.user_id.isin(cupom_2a).sum()),
+        "comecou_cupom_3a_239_90": int((terceira.v.round(2) == PRECO_CUPOM).sum()),
+        "comecou_cupom_3a_299_90": int((terceira.v.round(2) == PRECO_CHEIO).sum()),
+        "cupom_na_2a_e_3a_299_90": int((terceira.user_id.isin(cupom_2a) & (terceira.v.round(2) == PRECO_CHEIO)).sum()),
         "diferenca_bruta_ano_reais": round(len(sel) * dif_bruta, 2),
         "diferenca_liquida_ano_reais": round(float(sel.diferenca_liquida_ano.sum()), 2),
         "por_canal_cobranca": sel.canal_cobranca.value_counts().to_dict(),

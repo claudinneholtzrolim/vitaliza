@@ -1,0 +1,16 @@
+{
+  "ponte": [
+    {
+      "etapa": "sorteados em campanha_ago26.csv",
+      "linhas": 14120
+    },
+    {
+      "etapa": "com segmento (pagantes no corte)",
+      "linhas": 12862
+    },
+    {
+      "etapa": "sem segmento (deixaram de pagar até o corte)",
+      "linhas": 1258
+    }
+  ]
+}

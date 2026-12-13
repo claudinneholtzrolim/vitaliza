@@ -43,7 +43,7 @@
 # Preparação, diagnóstico, valor e modelo — John (revisora: Claudinne)
 /src/preparar_diagnostico_s5.py             @jcabralneto @claudinneholtzrolim
 /src/valor_priorizacao_s5.py                @jcabralneto @claudinneholtzrolim
-/src/exportar_valor_s5.swift                @jcabralneto @claudinneholtzrolim
+/src/exportar_valor_s5.py                  @jcabralneto @claudinneholtzrolim
 /src/*_s10.py                               @jcabralneto @claudinneholtzrolim
 /notebooks/07_preparacao_diagnostico_john.ipynb  @jcabralneto @claudinneholtzrolim
 /notebooks/09_entrega_s10.ipynb             @jcabralneto @claudinneholtzrolim

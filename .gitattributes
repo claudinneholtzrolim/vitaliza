@@ -1,2 +1,12 @@
-# PDFs gerados são documentos binários; preservar os bytes e evitar diffs textuais.
+# Texto com fim de linha LF em todos os sistemas; o Git converte na entrada.
+* text=auto eol=lf
+
+# Binários: preservar os bytes e não tentar diff textual.
 *.pdf binary
+*.png binary
+*.jpg binary
+*.xlsx binary
+*.pptx binary
+*.docx binary
+*.parquet binary
+*.zip binary

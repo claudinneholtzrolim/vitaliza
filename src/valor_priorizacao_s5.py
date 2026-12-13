@@ -1,6 +1,6 @@
 """Frente financeira assumida por John em 03/11/2026. Não estima uplift ou LTV.
 
-Executar da raiz: .venv/bin/python src/valor_priorizacao_s5.py
+Executar da raiz: python src/valor_priorizacao_s5.py
 Bases individuais e saídas permanecem em dados/, fora do repositório público.
 """
 from __future__ import annotations
@@ -177,7 +177,7 @@ def main():
                "corte":"30/09/2026","responsavel":"John","data_transferencia":"03/11/2026",
                "clusters_disponiveis":False,"risco_individual_disponivel":False,"uplift_estimado":False,
                "arquivos_brutos_preservados":True,"conferencias_independentes":3}
-    (PROC / "manifesto_validacao.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False)+"\n")
+    (PROC / "manifesto_validacao.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False)+"\n", encoding="utf-8")
     make_report(b, cells, cuts, scenarios, budget, summary, filters, audit)
     print(json.dumps({k:v for k,v in summary.items() if k!="hashes_entradas"},indent=2,ensure_ascii=False))
 
@@ -287,7 +287,7 @@ O CRM dispõe de R$ 40.000/mês, 1.500 WhatsApps e 300 atendimentos de CS. Usar 
 A etapa básica prepara a base financeira; o complemento src/complementar_entregas_personas_s5.py integra, em arquivo separado, os clusters reproduzidos de Leonardo e as personas propostas por Kiril. Após executar esse complemento, os resultados por persona acompanham esta síntese. A decisão final depende de elegibilidade, efeito incremental, horizonte de valor e custos reais de IA. A campanha existente testa push e e-mail; seus efeitos não podem ser transferidos automaticamente a CS ou WhatsApp. Até essas etapas serem estimadas, as tabelas dimensionam valor e critérios econômicos, sem classificar pessoas como persuadíveis ou prometer ROI.
 """
     (OUT / "sintese_para_relatorio.md").write_text(synthesis,encoding="utf-8")
-    (OUT / "LEIA-ME.md").write_text("# Entrega financeira de John\n\nLeia John_Valor_Priorizacao_S5.md ou seu PDF. Use sintese_para_relatorio.md para integração ao texto coletivo. CSVs preservam os valores sem arredondamento de apresentação.\n\nReprodução: `.venv/bin/python src/valor_priorizacao_s5.py`. Bases individuais e manifesto em dados/processados/s5_valor_priorizacao/. Não publicar os dados no Git.\n",encoding="utf-8")
+    (OUT / "LEIA-ME.md").write_text("# Entrega financeira de John\n\nLeia John_Valor_Priorizacao_S5.md ou seu PDF. Use sintese_para_relatorio.md para integração ao texto coletivo. CSVs preservam os valores sem arredondamento de apresentação.\n\nReprodução: `python src/valor_priorizacao_s5.py`. Bases individuais e manifesto em dados/processados/s5_valor_priorizacao/. Não publicar os dados no Git.\n",encoding="utf-8")
 
 
 if __name__ == "__main__":

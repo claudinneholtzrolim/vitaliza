@@ -149,7 +149,7 @@ idx=f.index[f.elegivel].to_numpy()
 f.loc[idx,'grupo']='Controle'
 f.loc[np.random.default_rng(20260930).permutation(idx)[:len(idx)//2],'grupo']='Convite'
 report['comparacao_ofertas'] = comparar_ofertas(f.loc[f.grupo.eq('Convite')], report['contrib'], arms)
-(out/'resultados.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
+(out/'resultados.json').write_text(json.dumps(report,indent=2,ensure_ascii=False), encoding="utf-8")
 f[['grupo','perfil_id','persona','plano','score','atividades','tempo_assinatura_dias','elegivel']].to_csv(perfis_out/'perfis.csv',index=False,float_format='%.9f')
-(perfis_out/'mapeamento_ids_RESTRITO.csv').write_text(f[['perfil_id','user_id']].to_csv(index=False))
+(perfis_out/'mapeamento_ids_RESTRITO.csv').write_text(f[['perfil_id','user_id']].to_csv(index=False), encoding="utf-8")
 print(json.dumps(report,ensure_ascii=False,indent=2))

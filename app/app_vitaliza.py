@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 PERFIS=ROOT/'dados/processados/s10/perfis.csv'
 INTERFACE=Path(__file__).with_name('interface.html')
 def customer(customer_id):
-    with PERFIS.open() as stream:
+    with PERFIS.open(encoding="utf-8") as stream:
         for row in csv.DictReader(stream):
             if row['perfil_id']==customer_id:
                 return {key:row[key] for key in ['persona','grupo','score','atividades','tempo_assinatura_dias']}

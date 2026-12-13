@@ -201,14 +201,13 @@ conferir a versão vigente, informe em `--pdf-12` e `--pdf-96` os arquivos
 as mesmas 12 e 96 pessoas. Em um ambiente isolado, com as bases originais montadas conforme o README:
 
 ```sh
-python3 -m venv .venv
-.venv/bin/pip install -r requirements-revisao-kiril.txt
+python -m pip install -r requirements.txt
 git fetch https://github.com/leonardomoraesmendes/vitaliza.git leo/clusterizacao-s5
-.venv/bin/python src/preparar_diagnostico_s5.py
-.venv/bin/python src/revisar_personas_kiril_s5.py \
+python src/preparar_diagnostico_s5.py
+python src/revisar_personas_kiril_s5.py \
   --pdf-12 /caminho/local/sumario_executivo_conferencia.pdf \
   --pdf-96 /caminho/local/sumario_executivo_amostra_96_registros.pdf
-.venv/bin/python -m unittest discover -s tests -v
+python -m unittest discover -s tests -v
 ```
 
 O script recupera o código de Leonardo pelo SHA, sem copiá-lo para o PR e sem rodar seu `main`.
@@ -218,10 +217,10 @@ os conferidores de `src/` sorteiam as mesmas amostras por seed e não dependem d
 Levantamento descritivo, cenário de aniversários e conferências por seed (só pandas e pyarrow; gravam em `dados/saidas/s5_kiril/`):
 
 ```sh
-.venv/bin/python src/levantar_personas_s5.py
-.venv/bin/python src/calcular_risco_janela_s5.py
-.venv/bin/python src/conferir_12_registros_s5.py
-.venv/bin/python src/conferir_96_registros_s5.py
+python src/levantar_personas_s5.py
+python src/calcular_risco_janela_s5.py
+python src/conferir_12_registros_s5.py
+python src/conferir_96_registros_s5.py
 ```
 
 Todos os resultados detalhados, inclusive comparações individuais, ficam em

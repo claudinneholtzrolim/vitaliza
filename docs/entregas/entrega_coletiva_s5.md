@@ -47,17 +47,16 @@ Proxy: última cobrança aprovada, anual /12, após taxa do método. Contribuiç
 
 ## Reprodução
 
-Preparar o data room conforme o README, em `dados/brutos/`, sem versioná-lo. As dependências de análise estão em `requirements-revisao-kiril.txt`.
+Preparar o data room conforme o README, em `dados/brutos/`, sem versioná-lo. As dependências estão em `requirements.txt`, e o ambiente segue a seção "Ambiente" do README.
 
 ```sh
-python3 -m venv .venv
-.venv/bin/pip install -r requirements-revisao-kiril.txt
-.venv/bin/python src/reproduzir_entrega_s5.py
+python -m pip install -r requirements.txt
+python src/reproduzir_entrega_s5.py
 ```
 
 O comando executa preparação, checagens, finanças, segmentação, levantamentos, conferências, integração e testes. As amostras de 12 e 96 são reproduzidas por seeds 42/96, sem necessidade dos PDFs originais. `git clone` comum preserva o commit histórico de referência usado na revisão; clone raso pode não contê-lo.
 
-PDFs podem ser regenerados com `python src/exportar_pacote_s5.py` em ambiente com `reportlab` (dependências opcionais em `requirements-pacote-s5.txt`). O PPTX é editável e acompanha a entrega. A correção visual e a rastreabilidade são registradas na revisão final.
+PDFs podem ser regenerados com `python src/exportar_pacote_s5.py` (o `reportlab` já está em `requirements.txt`). O PPTX é editável e acompanha a entrega. A correção visual e a rastreabilidade são registradas na revisão final.
 
 As bases individuais, amostras, textos de cadastro e relatórios de comparação ficam em `dados/`, ignorado no Git. O pacote público contém apenas documentos agregados, código e testes. Não se publica a lista de pessoas de cada segmento.
 

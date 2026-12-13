@@ -6,6 +6,7 @@ não se atribui uma nota estatística de qualidade a uma contagem de palavras.
 from collections import Counter
 import csv
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -17,15 +18,16 @@ OUT=ROOT/'dados/saidas/s5_john'
 
 
 def main():
-    completed=subprocess.run([sys.executable,'-m','unittest','discover','-s','tests','-v'],cwd=ROOT,capture_output=True,text=True,check=True)
+    completed=subprocess.run([sys.executable,'-m','unittest','discover','-s','tests','-v'],cwd=ROOT,capture_output=True,text=True,encoding='utf-8',check=True,
+                             env={**os.environ,'PYTHONIOENCODING':'utf-8'})
     test_count=int(re.search(r'Ran (\d+) tests?',completed.stderr).group(1))
-    manifest=json.loads((ROOT/'dados/processados/s5_john/manifesto_validacao.json').read_text())
+    manifest=json.loads((ROOT/'dados/processados/s5_john/manifesto_validacao.json').read_text(encoding="utf-8"))
     assert manifest['assinantes_corte']==14753
     assert len(manifest['sha256_brutos'])==11
     docs=['sintese_para_relatorio.md','diagnostico.md','dicionario_base_analitica.md','LEIA-ME.md']
     paragraph_counts=Counter()
     for name in docs:
-        text=(OUT/name).read_text()
+        text=(OUT/name).read_text(encoding="utf-8")
         assert not re.search(r'\b(TODO|TBD|FIXME)\b',text)
         for block in text.split('\n\n'):
             if len(block)>100 and not block.startswith(('#','|','```')):
@@ -34,21 +36,21 @@ def main():
     assert not duplicates,'Parágrafos repetidos: revisar redundância'
     for path in OUT.iterdir():
         if path.suffix in {'.md','.csv','.svg'}:
-            assert not re.search(r'\bu_[0-9a-f]{8}\b',path.read_text()),f'Identificador individual em {path}'
+            assert not re.search(r'\bu_[0-9a-f]{8}\b',path.read_text(encoding="utf-8")),f'Identificador individual em {path}'
     figures=sorted(OUT.glob('*.svg'))
     assert len(figures)==4
     for path in figures:
         root=ET.parse(path).getroot()
         assert root.attrib.get('aria-label')
     for path in (ROOT/'notebooks').glob('*.ipynb'):
-        for cell in json.loads(path.read_text())['cells']:
+        for cell in json.loads(path.read_text(encoding="utf-8"))['cells']:
             if cell['cell_type']=='code':
                 assert not cell.get('outputs'),f'Notebook com saídas: {path}'
     pdf=OUT/'John_Preparacao_Diagnostico_S5.pdf'
     assert pdf.exists() and pdf.stat().st_size>10000
-    contents=(OUT/'diagnostico.md').read_text()
+    contents=(OUT/'diagnostico.md').read_text(encoding="utf-8")
     for necessary in ['Hipóteses','Fontes']:
-        assert necessary.lower() in (OUT/'sintese_para_relatorio.md').read_text().lower()
+        assert necessary.lower() in (OUT/'sintese_para_relatorio.md').read_text(encoding="utf-8").lower()
     assert 'mês anterior' in contents and 'exposições' in contents
     review=f'''# Revisão de qualidade e análise de entropia — entrega de John
 
@@ -81,7 +83,7 @@ Continuam abertas a conciliação de fontes de uso, as divergências de renovaç
 
 O PDF deve receber conferência visual após cada nova exportação. As verificações automáticas acima não substituem essa leitura.
 '''
-    (OUT/'revisao_qualidade_entropia.md').write_text(review)
+    (OUT/'revisao_qualidade_entropia.md').write_text(review, encoding="utf-8")
     print('Arquivos, identificadores, gráficos, notebooks e entropia editorial: verificados.')
 
 

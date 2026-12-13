@@ -75,7 +75,60 @@ Quem opera o Git é o agente; quem aprova cada passo é o integrante. A `main` �
 
 ### Revisar o PR de um colega
 
-O agente pode baixar a branch (`gh pr checkout <n>`), rodar o código e listar o que conferir. A revisão é do integrante: ele escreve o comentário com os números que conferiu e decide entre aprovar e pedir mudanças. O agente não roda `gh pr review --approve`.
+O integrante pede `/revisar-pr <n>` no Claude Code, ou, em outro agente, "Revise o PR #<n> seguindo a seção 'Revisar o PR de um colega' do AGENTS.md". O agente roda o código do PR com os dados brutos locais, compara os resultados com a `main` e escreve um rascunho de comentário. A revisão é do integrante: ele lê o rascunho, completa com o que conferiu e decide entre aprovar e pedir mudanças, no GitHub. O agente nunca roda `gh pr review --approve` nem `--request-changes`, e só publica o comentário depois que o integrante aprovar o texto.
+
+Convenções do roteiro:
+
+- `P` é a pasta da revisão, `dados/revisao/pr-<n>-<sha curto do PR>/`, fora do Git. Uma nova rodada, depois de correções do autor, tem outro sha e, portanto, outra pasta.
+- `python` é o Python do ambiente virtual. O agente abre um shell novo a cada comando, onde a ativação não vale: use o caminho, `.venv/bin/python` no macOS e Linux ou `.venv\Scripts\python.exe` no Windows.
+- Todos os comandos rodam na raiz do repositório.
+
+1. **Ler antes de rodar.** `gh pr view <n>`, `gh pr diff <n>` e a issue do `Closes #`, com o "Pronto quando". Mostre ao integrante, em tópicos curtos: o que o PR muda; o que você vai rodar; e alertas, se houver (apaga arquivos, escreve fora de `dados/processados/`, `dados/saidas/` e `saidas/`, mexe em `dados/brutos/`, acessa a rede, instala pacote novo, depende de arquivo gerado por outro script, ou a tabela de números do PR está vazia). Espere o ok.
+2. **Preparar.** `git status --short --untracked-files=no` precisa sair vazio; se não sair, mostre e pergunte. Anote a branch atual para voltar a ela. Rode `git switch main`, `git pull` e `python .github/scripts/conferir_saidas.py preparar P`. Esse comando copia o script para `P`, onde ele continua disponível depois de trocar de branch, e grava os hashes de `dados/brutos/`.
+3. **Referência na `main`.** `python -m pip install -r requirements.txt` e `python src/reproduzir_entrega_s10.py` (cerca de um minuto). Depois, `python P/conferir_saidas.py fotografar P/main` e `git restore saidas/`, para descartar os arquivos versionados que a reprodução regenera. PR só de documentação pula este passo e o 5.
+4. **Checagens do PR.**
+   - Rode `gh pr checkout <n>`, `python -m pip install -r requirements.txt`, `python .github/scripts/verificar_higiene.py`, `python -m compileall -q src app tests`, `python -m unittest discover -s tests` e `gh pr checks <n>`.
+   - Confira se o PR parte da `main` atual: `git merge-base --is-ancestor origin/main HEAD`. Se não partir, a comparação mistura o efeito do PR com o atraso da branch. Diga isso no comentário e sugira ao autor `git merge origin/main`.
+5. **Rodar o PR e comparar.**
+   - Rode a mesma reprodução do passo 3.
+   - Rode também os scripts de `src/` que o PR cria ou altera e que a reprodução não chama (compare `gh pr diff <n> --name-only` com a lista de `src/reproduzir_entrega_s5.py` e `src/reproduzir_entrega_s10.py`). Eles rodam depois da reprodução, que gera os arquivos de `dados/processados/` de que costumam depender.
+   - Logo depois, rode `git status --short saidas/`. Arquivo versionado que o PR traz e que sai diferente do que está no PR é achado: o resultado publicado não é o que o código gera.
+   - Notebooks alterados rodam com `jupyter nbconvert --to notebook --execute --output-dir P/notebooks <notebook>`, para o arquivo versionado continuar sem saída.
+   - Por fim, `python P/conferir_saidas.py fotografar P/pr` e `python P/conferir_saidas.py comparar P/main P/pr --saida P/comparacao.md`. O comando termina com código 1 quando há diferença ou arquivo novo; isso não é erro de execução.
+   - Leia o relatório da comparação assim. Toda diferença precisa estar explicada no PR, na issue ou em `decisoes.md`; diferença sem explicação é achado. "Equivalente" é formato, metadado de PDF ou ruído na sétima casa, não mudança. "Só em pr" são as saídas novas do PR.
+6. **Conferir o conteúdo.**
+   - **Números conferidos à mão.** Recalcule os três números da tabela do PR a partir de `dados/brutos/`, com código seu, independente do código do PR, e diga se batem. Tabela vazia é achado, porque esses números são do autor. Nesse caso, recalcule três números centrais da conclusão e diga quais escolheu.
+   - **Independência.** Ela vale também para as armadilhas. Se o PR usa uma regra que é armadilha conhecida, como o plano tirado de `assinaturas.csv`, que é um retrato de 01/10/2026, confira a regra por outro caminho.
+   - **Armadilhas** deste arquivo que valem para o que o PR toca: status, fuso, formato de valor, duplicadas, contas de teste, corte de 30/09/2026.
+   - **Registro e escrita.** Decisões de tratamento estão em `decisoes.md`? Os arquivos são só da frente do autor (`CODEOWNERS`)? Os textos seguem "Escrita dos documentos"?
+   - **Pronto quando** da issue, item por item.
+7. **Fechar.**
+   - Rode `python P/conferir_saidas.py brutos --conferir P/brutos.json`. Se `dados/brutos/` mudou, é achado bloqueante.
+   - Rode `git restore saidas/` e volte à `main`. Rode a reprodução de novo, para `dados/processados/` e `dados/saidas/` voltarem ao estado da `main` e não ficarem com o resultado do PR. Depois volte à branch anotada no passo 2.
+   - Avise o integrante que a branch local criada pelo `gh pr checkout` ficou e que ele pode apagá-la. Não apague sem o ok dele.
+8. **Rascunho do comentário** em `P/comentario.md`. Use só números agregados: nunca `user_id`, e-mail ou lista de pessoas, porque o repositório é público.
+
+   ```markdown
+   ## Revisão local do PR #<n> (commit <sha curto>)
+
+   Ambiente: <sistema>, Python <versão>, dados brutos intactos antes e depois. PR atualizado com a `main`: <sim/não>.
+
+   | Checagem | Resultado |
+   |---|---|
+   | Higiene, compilação e testes | ... |
+   | Reprodução e scripts do PR | ... |
+   | Saídas versionadas do PR reproduzidas | ... |
+   | Comparação com a `main` | <n> idênticos, <n> equivalentes, <n> com diferença, <n> novos |
+   | CI | ... |
+
+   **Diferenças em relação à `main`:** cada uma, com a explicação encontrada ou "sem explicação".
+   **Números conferidos à mão:** os três, recalculados, e se batem.
+   **Armadilhas, decisões, frente e escrita:** o que foi conferido e o que falta.
+   **Achados:** bloqueantes primeiro, depois sugestões, com `arquivo:linha`.
+   **Pronto quando:** item por item, atendido ou não.
+   ```
+
+   Mostre o rascunho ao integrante. Com o ok ao texto, publique com `gh pr comment <n> --body-file P/comentario.md`. Aprovar ou pedir mudanças é com ele, na aba "Files changed" do PR.
 
 ### Repositório público
 

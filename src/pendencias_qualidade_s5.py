@@ -73,6 +73,7 @@ def pendencia_chargeback(a, u, p, e):
         inicio = pd.Timestamp(ass.inicio)
         mesmo_dia = cob[cob.t.dt.normalize() == r.t.normalize()]
         depois = cob[cob.t > r.t]
+        depois_mesmo_dia = depois[depois.t.dt.normalize() == r.t.normalize()]
         ev = e[e.user_id == r.user_id]
         linhas.append({
             "user_id": r.user_id, "pagamento_id": r.pagamento_id, "data_chargeback": r.t,
@@ -81,9 +82,13 @@ def pendencia_chargeback(a, u, p, e):
             "canal_assinatura": ass.canal_cobranca, "inicio": ass.inicio,
             "status_atual": ass.status_atual,
             "dias_inicio_ate_chargeback": (r.t.normalize() - inicio).days,
-            "cobranca_mesmo_dia": float(mesmo_dia.v.sum()),
+            # Aprovadas no mesmo dia do chargeback, antes ou depois dele. A ligação com a
+            # contestação é hipótese: os dados não dizem qual cobrança foi contestada.
+            "aprovado_mesmo_dia_do_chargeback": float(mesmo_dia.v.sum()),
             "cobrancas_aprovadas_depois": int(len(depois)),
             "valor_aprovado_depois": float(depois.v.sum()),
+            "valor_aprovado_depois_mesmo_dia": float(depois_mesmo_dia.v.sum()),
+            "valor_aprovado_depois_dias_seguintes": float(depois.v.sum() - depois_mesmo_dia.v.sum()),
             "renovacoes_depois": int(((ev.evento == "renovacao") & (ev.t > r.t)).sum()),
             "teste": bool(u.loc[u.user_id == r.user_id, "teste"].iloc[0]),
         })
@@ -96,8 +101,12 @@ def pendencia_chargeback(a, u, p, e):
         "divergentes": int(len(d)),
         "divergentes_ativos_pagantes": int(d.user_id.isin(pag.user_id).sum()),
         "valor_chargeback_divergentes": round(float(-d.valor_chargeback.sum()), 2),
-        "valor_cobranca_contestada_mesmo_dia": round(float(d.cobranca_mesmo_dia.sum()), 2),
+        "valor_aprovado_mesmo_dia_do_chargeback": round(float(d.aprovado_mesmo_dia_do_chargeback.sum()), 2),
+        # Regra para ajuste de receita recorrente, se adotado: cobranças aprovadas depois do
+        # horário do chargeback até 30/09/2026. O faturamento histórico não muda.
         "valor_aprovado_depois_divergentes": round(float(d.valor_aprovado_depois.sum()), 2),
+        "valor_aprovado_depois_mesmo_dia": round(float(d.valor_aprovado_depois_mesmo_dia.sum()), 2),
+        "valor_aprovado_depois_dias_seguintes": round(float(d.valor_aprovado_depois_dias_seguintes.sum()), 2),
         "pagantes_alternativa_A_manter": int(len(pag)),
         "pagantes_alternativa_B_encerrar": int(len(pag) - d.user_id.isin(pag.user_id).sum()),
     }

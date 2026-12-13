@@ -53,9 +53,9 @@ Os dois anexos recebidos eram byte a byte iguais; foi mantido um único script c
 Na raiz, com o ambiente e os dados conforme README:
 
 ```sh
-.venv/bin/python src/preparar_diagnostico_s5.py
-.venv/bin/python src/checagens_qualidade_s5.py
-.venv/bin/python -m unittest discover -s tests -v
+python src/preparar_diagnostico_s5.py
+python src/checagens_qualidade_s5.py
+python -m unittest discover -s tests -v
 ```
 
 Saídas ignoradas: `dados/processados/s5_claudinne/qualidade_flags.csv` e `resumo_qualidade.json`. O segundo contém contagens, fórmulas, ponte financeira e hashes das duas entradas.

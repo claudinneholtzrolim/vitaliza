@@ -46,7 +46,7 @@ Pronto quando: a soma por plano e por canal bate com o total.
 
 ## Ambiente
 
-`python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`. Notebooks leem de `../dados/brutos/`.
+Python 3.12 a 3.14, ambiente virtual em `.venv`, criado e ativado conforme a seção "Ambiente" do README (os comandos de criar e ativar diferem entre macOS/Linux e Windows). Na documentação, escreva os comandos como `python ...`, supondo o ambiente ativado, para valerem em qualquer sistema; nunca `.venv/bin/...`. O agente, que abre um shell novo a cada comando, chama o Python do ambiente pelo caminho (`.venv/bin/python` no macOS e Linux, `.venv\Scripts\python.exe` no Windows). Instalação: `python -m pip install -r requirements.txt`; reprodução completa: `python src/reproduzir_entrega_s10.py`. Notebooks leem de `../dados/brutos/`. Todo arquivo de texto é lido e gravado com `encoding="utf-8"` (o padrão do Windows é cp1252); `python .github/scripts/verificar_codificacao.py` confere.
 
 ## Fluxo no Git
 
@@ -132,7 +132,7 @@ Convenções do roteiro:
 
 ### Repositório público
 
-O repositório é **público** (a proteção da `main` só funciona em repositório público no plano gratuito). Por isso, notebooks sobem **sem saídas** (`.venv/bin/jupyter nbconvert --clear-output --inplace notebooks/*.ipynb`) e nada de `dados/` entra no Git. A verificação de higiene, que roda no PR e localmente, recusa notebook com saída, arquivo em `dados/`, `.zip` e arquivo acima de 5 MB.
+O repositório é **público** (a proteção da `main` só funciona em repositório público no plano gratuito). Por isso, notebooks sobem **sem saídas** (`jupyter nbconvert --clear-output --inplace notebooks/*.ipynb`) e nada de `dados/` entra no Git. A verificação de higiene, que roda no PR e localmente, recusa notebook com saída, arquivo em `dados/`, `.zip` e arquivo acima de 5 MB.
 
 ## Donos das frentes
 

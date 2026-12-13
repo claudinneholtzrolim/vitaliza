@@ -126,9 +126,9 @@ Num agrupamento hierárquico de Ward, sobre uma amostra de 6.000 pessoas, a conc
 ## Reprodução
 
 ```sh
-.venv/bin/python src/preparar_diagnostico_s5.py   # base de John, a partir do bruto
-.venv/bin/python src/clusterizacao_s5.py           # varredura de k
-.venv/bin/python src/clusterizacao_s5.py --k 4     # segmentos, perfil e conferências
+python src/preparar_diagnostico_s5.py   # base de John, a partir do bruto
+python src/clusterizacao_s5.py           # varredura de k
+python src/clusterizacao_s5.py --k 4     # segmentos, perfil e conferências
 ```
 
 Roteiro de estudo: `notebooks/08_clusterizacao.ipynb`.

@@ -26,7 +26,7 @@ class TestContratos(unittest.TestCase):
     def test_perfil_inexistente(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
-            p=Path(d)/'perfis.csv';p.write_text('perfil_id,persona,grupo,score,atividades,tempo_assinatura_dias\n')
+            p=Path(d)/'perfis.csv';p.write_text('perfil_id,persona,grupo,score,atividades,tempo_assinatura_dias\n', encoding="utf-8")
             with patch.object(app,'PERFIS',p):
                 with self.assertRaisesRegex(ValueError,'inexistente'):app.customer('V99999')
 

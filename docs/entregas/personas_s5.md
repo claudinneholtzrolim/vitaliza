@@ -8,8 +8,10 @@ Os quatro perfis descrevem comportamento observado. Nomes e interpretações sã
 | Etapa | Restam |
 |---|---:|
 | Assinaturas no arquivo bruto | 32.643 |
-| Sem contas de teste | 32.583 |
-| Pagantes ativos no corte, sem contas de teste | 14.753 |
+| Ativas no retrato de 01/10/2026 | 14.813 |
+| Pagantes ativos no corte, sem as 60 contas de teste | 14.753 |
+
+Os 14.753 foram reconstruídos pelos eventos de assinatura no corte e conciliados ao retrato: são as mesmas pessoas.
 
 ## Quatro personas
 

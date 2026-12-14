@@ -219,14 +219,13 @@ As tabelas locais preservam H=1/3/6; descontos seguem os cenários originais por
 
 Concluídos: vínculo segmento–persona; valor por persona e por plano/canal; contribuição do
 subconjunto com renovação desligada; limiares econômicos descritivos; complemento à síntese.
-Briefings condicionais por persona constam do documento público de integração.
+Briefings condicionais por persona constam de docs/entregas/personas_s5.md.
 Ainda necessários para priorização final: risco e elegibilidade de renovação, efeito incremental,
 horizonte de valor e custo real de IA. Nenhuma pessoa foi classificada como persuadível.
 Para churn histórico por segmento, reconstruir características nos cortes anteriores; agrupar
 somente sobreviventes de setembro não descreve quem já saiu.
 
-Referências: docs/entregas/personas_s5.md; docs/entregas/conferencia_personas_kiril_s5.md;
-docs/entregas/integracao_personas_s5.md. Fontes e hashes no manifesto local da integração.
+Referências: docs/entregas/personas_s5.md. Fontes e hashes no manifesto local da integração.
 """
 
 

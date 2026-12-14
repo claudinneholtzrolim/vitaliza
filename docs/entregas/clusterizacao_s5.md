@@ -1,12 +1,12 @@
 # Clusterização dos pagantes — Semana 5 (objetivo 3)
 
-Frente de Leonardo na divisão de 27/10/2026: construir e validar os agrupamentos, selecionar as variáveis, gerar a tabela comparativa dos segmentos e explicar o método. Os nomes abaixo são provisórios; nomes finais e personas são da frente de Kiril.
+Frente de Leonardo na divisão de 27/10/2026: construir e validar os agrupamentos, selecionar as variáveis, gerar a tabela comparativa dos segmentos e explicar o método. Os nomes dos segmentos foram decididos pelo grupo na issue #15; as personas são da frente de Kiril.
 
 ## Resultado
 
 Os 14.753 pagantes ativos em 30/09/2026 se dividem em quatro segmentos de comportamento. Nenhuma linha foi removida: 14.753 entram e 14.753 saem com segmento.
 
-| | Distantes | Engajados em casa | Engajados ao ar livre | Recém-chegados |
+| | Distantes | Engajados em vídeo | Engajados ao ar livre | Recém-chegados |
 |---|---:|---:|---:|---:|
 | Segmento no código | 0 | 1 | 2 | 3 |
 | Assinantes | 2.783 | 4.315 | 4.793 | 2.862 |
@@ -33,7 +33,7 @@ A receita somada dos quatro segmentos (R$ 405,5 mil) bate com o valor após taxa
 **Leitura em uma linha por segmento** (fatos medidos; interpretação e personas ficam com Kiril):
 
 - **Distantes:** quase não treinam (mediana de 2 dias ativos em 90 dias; 27% sem nenhum treino), são majoritariamente anuais, e 57,5% já desligaram a renovação automática.
-- **Engajados em casa:** frequência alta, treinos majoritariamente em vídeo (força, funcional, HIIT, ioga), sessões um pouco mais curtas.
+- **Engajados em vídeo:** frequência alta, treinos majoritariamente em vídeo (força, funcional, HIIT, ioga), sessões um pouco mais curtas.
 - **Engajados ao ar livre:** frequência alta, treinos majoritariamente ao ar livre (corrida, caminhada, pedal), sessões mais longas e o maior tempo de casa.
 - **Recém-chegados:** mediana de 38 dias de assinatura, a maior frequência relativa da base, ainda sem rede social no app (0,2 seguidores em média), e o dobro de tickets dos demais.
 
@@ -107,15 +107,44 @@ Escolhemos k = 4 por quatro motivos:
 - está dentro do intervalo de 3 a 4 grupos da entrega;
 - separa os engajados entre vídeo e ar livre, o que muda a mensagem no objetivo 6.
 
-Num agrupamento hierárquico de Ward, sobre uma amostra de 6.000 pessoas, a concordância com o K-means é ARI 0,63.
-
 **Limitação.** A silhueta fica perto de 0,17 em todos os k. Os assinantes não formam grupos naturalmente isolados; o comportamento varia de forma contínua. Os segmentos são cortes estáveis e interpretáveis desse contínuo, úteis para escolher mensagens, e não tipos naturais. Pessoas perto da fronteira entre dois segmentos se parecem com ambos.
 
-### 6. Conferências
+### 6. Onde o Ward e o K-means divergem
+
+Um agrupamento hierárquico de Ward, com as mesmas oito variáveis e o mesmo k = 4, foi rodado sobre uma amostra de 6.000 pessoas (semente 42). A concordância com o K-means é ARI 0,63. Cada grupo do Ward recebeu o nome do segmento do K-means com que mais coincide.
+
+| K-means ↓ · Ward → | Distantes | Engajados em vídeo | Engajados ao ar livre | Recém-chegados | Total |
+|---|---:|---:|---:|---:|---:|
+| Distantes | **859** | 32 | 208 | 8 | 1.107 |
+| Engajados em vídeo | 120 | **1.432** | 18 | 209 | 1.779 |
+| Engajados ao ar livre | 36 | 1 | **1.879** | 12 | 1.928 |
+| Recém-chegados | 34 | 71 | 253 | **828** | 1.186 |
+| Total | 1.049 | 1.536 | 2.358 | 1.057 | 6.000 |
+
+Os dois métodos põem 4.998 pessoas (83,3%) no mesmo segmento. As 1.002 que mudam estão perto da fronteira. 87% delas vão para o segmento cujo centro é o segundo mais próximo no próprio K-means. A razão entre a distância ao próprio centro e a distância ao segundo centro, que vale 1 no meio do caminho, tem mediana de 0,87 entre quem muda e de 0,71 entre quem fica.
+
+Quatro trocas somam 790 das 1.002 mudanças (78,8%). Em cada uma, uma variável separa quem muda de quem fica no segmento:
+
+| De (K-means) | Para (Ward) | Pessoas | % do segmento | Quem muda × quem fica (medianas) |
+|---|---|---:|---:|---|
+| Recém-chegados | Engajados ao ar livre | 253 | 21,3% | 82 × 27 dias de assinatura; 19% × 33% de treinos em vídeo |
+| Engajados em vídeo | Recém-chegados | 209 | 11,7% | 120 × 363 dias de assinatura; treinos em vídeo iguais (86% × 85%) |
+| Distantes | Engajados ao ar livre | 208 | 18,8% | 0,067 × 0,011 de dias ativos por dia de conta; último treino há 16 × 46 dias |
+| Engajados em vídeo | Distantes | 120 | 6,7% | 0,056 × 0,278 de dias ativos por dia de conta |
+
+**O que a divergência revela.** O corte por modalidade é o mais firme: vídeo e ar livre trocam 19 pessoas em 6.000. As divergências se concentram em duas fronteiras contínuas.
+
+- **Tempo de casa.** Não há um dia em que alguém deixa de ser recém-chegado, e cada método põe o corte num lugar. O Ward trata como recém-chegado um grupo com mediana de 120 dias de assinatura e como engajado outro com mediana de 82.
+- **Frequência baixa.** Separa os Distantes que ainda treinam um pouco dos engajados que estão esfriando. O Ward forma um grupo ao ar livre maior (2.358 contra 1.928), que absorve Distantes ainda ativos ao ar livre e recém-chegados mais antigos.
+
+O segmento é, portanto, confiável para separar vídeo de ar livre. Perto dos cortes de tempo de casa e de frequência, a pessoa se parece com os dois lados. Uma regra de contato que dependa desses cortes deve olhar também a variável (dias de assinatura, dias desde o último treino), e não só o rótulo.
+
+### 7. Conferências
 
 - A ponte de linhas fecha: 14.753 → 14.753 → 14.753.
 - Quatro assinantes foram recalculados direto de `dados/brutos/`, com lógica independente do pipeline. São três de segmentos diferentes com relógio conectado (incluindo a correção de fuso do garmin e a remoção de cópias) e um de conta recente, para exercitar a exposição. As 20 métricas bateram (notebook, seção 6).
 - A receita total dos segmentos bate com a frente financeira (R$ 405,5 mil).
+- A tabela cruzada com o Ward soma 6.000, e o ARI calculado só a partir dela (0,6295) é igual ao publicado. O Ward foi refeito com outra biblioteca (`scipy`, em vez de `scikit-learn`) e deu a mesma tabela, célula por célula.
 
 ## Limitações e próximos passos
 
@@ -129,6 +158,7 @@ Num agrupamento hierárquico de Ward, sobre uma amostra de 6.000 pessoas, a conc
 python src/preparar_diagnostico_s5.py   # base de John, a partir do bruto
 python src/clusterizacao_s5.py           # varredura de k
 python src/clusterizacao_s5.py --k 4     # segmentos, perfil e conferências
+python src/divergencia_ward_kmeans_s5.py # tabela cruzada com o Ward e quem muda de grupo
 ```
 
 Roteiro de estudo: `notebooks/08_clusterizacao.ipynb`.
@@ -136,4 +166,4 @@ Roteiro de estudo: `notebooks/08_clusterizacao.ipynb`.
 Saídas fora do Git:
 
 - `dados/processados/s5_leo/segmentos.csv`: `user_id` → segmento, para integração com as frentes de Kiril e John;
-- `dados/saidas/s5_leo/`: perfil, varredura, tratamentos, ponte de linhas e resumo.
+- `dados/saidas/s5_leo/`: perfil, varredura, tratamentos, ponte de linhas e resumo; `ward_kmeans_*`: tabela cruzada, trocas e perfil de quem muda.

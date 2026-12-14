@@ -201,7 +201,7 @@ def _x_antes_do_corte(f):
     return p
 
 
-def graficos_variaveis(f, x, decisoes, destino):
+def graficos_variaveis(f, x, decisoes, destino, chamados_svg=None):
     """Um SVG por variável do K-Means, tratamentos_evidencia.csv e a página Exploracao_visual.html."""
     from clusterizacao_s5 import LOG, RECENCIA_SEM_TREINO_2026, VARIAVEIS
     destino = Path(destino)
@@ -400,13 +400,144 @@ def graficos_variaveis(f, x, decisoes, destino):
 
     for c, svg in svgs.items():
         (destino / f"variavel_{c}.svg").write_text(svg, encoding="utf-8")
-    _escrever_pagina(destino, svgs)
+    _escrever_pagina(destino, svgs, chamados_svg)
     return linhas
 
 
-def _escrever_pagina(destino, svgs):
+# ---------------------------------------------------------------------------
+# Chamados de suporte (tickets_90d): evidência de por que ficam fora do K-Means.
+# Diagnóstico: o modelo atual não muda; o cenário com chamados só mede a sensibilidade.
+# ---------------------------------------------------------------------------
+K_CHAMADOS, AMOSTRA_SILHUETA = 4, 6000
+
+
+def _rotular(x, f, k):
+    """padronizar + ajustar; grupos numerados pela taxa média de dias ativos (como em clusterizacao_s5.main)."""
+    from clusterizacao_s5 import padronizar, ajustar
+    z = padronizar(x)
+    r = ajustar(z, k)
+    ordem = pd.Series(f.taxa_dias_ativos_90d.values).groupby(r).mean().sort_values().index
+    return z, pd.Series(r).map({a: b for b, a in enumerate(ordem)}).to_numpy()
+
+
+def _barras_pct(x0, y0, titulo, notas, rotulos, valores, cor, rot_x, rot_y="% das pessoas", larg=326,
+                anotacoes=(), referencia=None):
+    """Barras de 0 a 100%. rotulos: lista de linhas por barra; anotacoes: texto acima do valor; referencia = (valor, texto)."""
+    px0, topo = x0 + 54, y0 + 77
+    base, xb = topo + ALT_PAINEL, x0 + larg - 6
+    out = [_texto(x0, y0 + 14, titulo, 13, peso="bold")]
+    out += [_texto(x0, y0 + 30 + 13 * i, t) for i, t in enumerate(notas)]
+    out.append(f'<line x1="{px0}" y1="{topo}" x2="{px0}" y2="{base}" stroke="#888" stroke-width="1"/>')
+    out.append(f'<line x1="{px0}" y1="{base}" x2="{xb}" y2="{base}" stroke="#888" stroke-width="1"/>')
+    for v in (0, 50, 100):
+        y = base - v / 100 * ALT_PAINEL
+        out.append(_texto(px0 - 4, y + 4, f"{v}%", 10, "end"))
+    mid = (topo + base) / 2
+    out.append(_texto(x0 + 8, mid, rot_y, 10, "middle", extra=f' transform="rotate(-90 {x0 + 8:.1f} {mid:.1f})"'))
+    passo = (xb - px0) / len(valores)
+    for i, v in enumerate(valores):
+        cx, h = px0 + (i + .5) * passo, v / 100 * ALT_PAINEL
+        out.append(f'<rect x="{cx - passo * .3:.1f}" y="{base - h:.1f}" width="{passo * .6:.1f}" height="{h:.1f}" fill="{cor}"/>')
+        topo_rot = max(h, referencia[0] / 100 * ALT_PAINEL) if referencia else h  # rótulo acima da linha de referência
+        out.append(_texto(cx, base - topo_rot - (14 if anotacoes else 3), _num(v, 2 if v < 10 else 1) + "%", 10, "middle", peso="bold"))
+        if anotacoes:
+            out.append(_texto(cx, base - h - 3, anotacoes[i], 9.5, "middle", cor=CINZA))
+        for j, linha in enumerate(rotulos[i]):
+            out.append(_texto(cx, base + 14 + 11 * j, linha, 9.5, "middle"))
+    if referencia:
+        y = base - referencia[0] / 100 * ALT_PAINEL
+        out.append(f'<line x1="{px0}" y1="{y:.1f}" x2="{xb}" y2="{y:.1f}" stroke="{LIMITE}" stroke-width="1.5" stroke-dasharray="4 3"/>')
+    out.append(_texto((px0 + xb) / 2, base + 14 + 11 * 2 + 14, rot_x, 10, "middle", cor="#444"))
+    return "\n".join(out)
+
+
+def evidencia_chamados(base, x, destino, f=None):
+    """chamados_evidencia.csv (bloco, chave, valor) e chamados_tickets_90d.svg; devolve o SVG para a página."""
+    from sklearn.metrics import adjusted_rand_score, silhouette_score
+    from clusterizacao_s5 import SEMENTE
+    destino = Path(destino)
+    t = base.tickets_90d
+    assert t.notna().all() and len(t) == len(x) and (t >= 0).all()
+    n_total = len(t)
+    linhas = []
+    def add(bloco, chave, valor):
+        linhas.append(dict(bloco=bloco, chave=chave, valor=round(valor, 6) if isinstance(valor, float) else valor))
+
+    # a) distribuição
+    valores = sorted(t.unique())
+    for v in valores:
+        n = int((t == v).sum())
+        add("distribuicao", f"tickets={v}|pessoas", n)
+        add("distribuicao", f"tickets={v}|pct", n / n_total * 100)
+    # b) z-score: padronização simples (StandardScaler, como padronizar) e após o corte p1/p99 de preparar()
+    lo, hi = t.quantile([.01, .99])
+    tc = t.clip(lo, hi)
+    add("corte_p1_p99", "p1", float(lo))
+    add("corte_p1_p99", "p99", float(hi))
+    add("corte_p1_p99", "pessoas_alteradas", int((tc != t).sum()))
+    z_sem, z_com = (t - t.mean()) / t.std(ddof=0), (tc - tc.mean()) / tc.std(ddof=0)
+    for v in valores:
+        add("z_score", f"tickets={v}|sem_corte", float(z_sem[t == v].iloc[0]))
+        add("z_score", f"tickets={v}|apos_corte_p1_p99", float(z_com[t == v].iloc[0]))
+    # c) Spearman com as oito variáveis tratadas
+    rho = {c: float(t.corr(x[c], method="spearman")) for c in x}
+    for c, v in rho.items():
+        add("spearman", c, v)
+    add("spearman", "maior_absoluto", max(abs(v) for v in rho.values()))
+    # d) sensibilidade: K-Means atual × com tickets_90d como nona coluna (corte p1/p99, padronização, sem log)
+    z0, r0 = _rotular(x, f, K_CHAMADOS)
+    x1 = x.assign(tickets_90d=tc.to_numpy())
+    z1, r1 = _rotular(x1, f, K_CHAMADOS)
+    amostra = np.random.default_rng(SEMENTE).choice(n_total, size=AMOSTRA_SILHUETA, replace=False)
+    add("sensibilidade", "k", K_CHAMADOS)
+    add("sensibilidade", "ari_entre_cenarios", float(adjusted_rand_score(r0, r1)))
+    com = (t > 0).to_numpy()
+    pct_com = []
+    for nome, z, r in [("base", z0, r0), ("com_chamados", z1, r1)]:
+        add("sensibilidade", f"{nome}|silhueta_amostra_{AMOSTRA_SILHUETA}", float(silhouette_score(z[amostra], r[amostra])))
+        for g in range(K_CHAMADOS):
+            m = r == g
+            add("sensibilidade", f"{nome}|grupo{g}|pessoas", int(m.sum()))
+            add("sensibilidade", f"{nome}|grupo{g}|pct_base", float(m.mean() * 100))
+            add("sensibilidade", f"{nome}|grupo{g}|pct_com_chamado", float(com[m].mean() * 100))
+    pd.DataFrame(linhas, dtype=object).to_csv(destino / "chamados_evidencia.csv", index=False)
+
+    # figura
+    v = {(l["bloco"], l["chave"]): l["valor"] for l in linhas}
+    pct = [v["distribuicao", f"tickets={a}|pct"] for a in valores]
+    zs = [f"z = {_num(v['z_score', f'tickets={a}|sem_corte'])}" for a in valores]
+    ari, sil0, sil1 = v["sensibilidade", "ari_entre_cenarios"], v["sensibilidade", f"base|silhueta_amostra_{AMOSTRA_SILHUETA}"], v["sensibilidade", f"com_chamados|silhueta_amostra_{AMOSTRA_SILHUETA}"]
+    pg = [v["sensibilidade", f"com_chamados|grupo{g}|pct_com_chamado"] for g in range(K_CHAMADOS)]
+    ng = [v["sensibilidade", f"com_chamados|grupo{g}|pessoas"] for g in range(K_CHAMADOS)]
+    nb = " · ".join(_num(v["sensibilidade", f"base|grupo{g}|pessoas"], 0) for g in range(K_CHAMADOS))
+    geral = float(com.mean() * 100)
+    maior = v["spearman", "maior_absoluto"]
+    aria = (f"Dois painéis sobre tickets_90d. Esquerda: distribuição, com " + "; ".join(f"{a} chamados em {_num(p, 2)}% (z = {_num(v['z_score', f'tickets={a}|sem_corte'])})" for a, p in zip(valores, pct))
+            + f". Direita: com tickets_90d como nona variável do K-Means, a porcentagem de pessoas com ao menos um chamado em cada um dos {K_CHAMADOS} grupos é "
+            + ", ".join(_num(p, 1) + "%" for p in pg) + f"; índice de Rand ajustado entre os cenários {_num(ari, 2)}.")
+    def paineis(top):
+        esq = _barras_pct(20, top, "Distribuição de tickets_90d",
+                          [f"{_num(n_total, 0)} pessoas · Spearman máximo com as 8 variáveis: {_num(maior, 2)}",
+                           f"corte p1/p99: p1 = {_num(lo)}, p99 = {_num(hi)}; {_num(v['corte_p1_p99', 'pessoas_alteradas'], 0)} pessoas alteradas"],
+                          [[f"{a} chamado" + ("" if a == 1 else "s")] + [f"n = {_num(v['distribuicao', f'tickets={a}|pessoas'], 0)}"] for a in valores],
+                          pct, VERDE, "chamados de suporte em 90 dias", anotacoes=zs)
+        dir_ = _barras_pct(372, top, "Com chamados como 9ª variável (k = 4)",
+                           [f"ARI entre os cenários = {_num(ari, 2)} · silhueta {_num(sil0, 3)} (base) e {_num(sil1, 3)} (com)",
+                            f"tracejado = base toda: {_num(geral, 1)}% com chamado", f"tamanhos do cenário base: {nb}"],
+                           [[f"grupo {g}", f"n = {_num(ng[g], 0)}"] for g in range(K_CHAMADOS)], pg, LARANJA,
+                           "grupos do cenário com chamados", rot_y="% com ao menos 1 chamado",
+                           referencia=(geral, ""))
+        return [esq, dir_]
+    svg = _figura("tickets_90d · chamados de suporte: distribuição e efeito no K-Means", aria, paineis, 1)
+    (destino / "chamados_tickets_90d.svg").write_text(svg, encoding="utf-8")
+    return svg
+
+
+def _escrever_pagina(destino, svgs, chamados_svg=None):
     from clusterizacao_s5 import VARIAVEIS
     secoes = "".join(f"<section><h2>{html.escape(c)} ({html.escape(d)})</h2>{svgs[c]}</section>" for c, d in VARIAVEIS.items())
+    if chamados_svg:
+        secoes += f"<section><h2>Chamados: por que ficam fora</h2>{chamados_svg}</section>"
     pagina = ('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Exploração antes do K-Means</title>'
               '<style>body{font:17px/1.5 system-ui;max-width:780px;margin:40px auto;padding:20px;color:#15382f}'
               'main{display:grid;gap:25px}section{border:1px solid #bacabc;padding:16px}h2{font-size:19px;margin-top:0}svg{width:100%;height:auto}</style>'
@@ -427,7 +558,8 @@ def main():
     destino = ROOT / 'dados/saidas/s5_exploracao'
     resultado = explorar(base, contexto, f, destino)
     pd.DataFrame(tratamentos).to_csv(destino/'tratamentos.csv',index=False)
-    graficos_variaveis(f, x, tratamentos, destino)
+    chamados_svg = evidencia_chamados(base, x, destino, f)
+    graficos_variaveis(f, x, tratamentos, destino, chamados_svg)
     x.corr(method='spearman').to_csv(destino/'correlacoes_apos_tratamento.csv')
     print(json.dumps(resultado,ensure_ascii=False,indent=2))
     return resultado

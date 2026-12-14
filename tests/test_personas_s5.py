@@ -9,6 +9,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from calcular_risco_janela_s5 import aniversario_2026, aniversario_na_janela, tabela_risco
 from conferencia_comum_s5 import atividades_do_usuario, bate, when
+from levantar_personas_s5 import EMPATE, habitos
 from personas_regras_s5 import NAO_CLASSIFICADO, estado_objetivo, meta_com_data, norm, tema_principal
 
 
@@ -123,6 +124,22 @@ class RecalculoIndependenteTests(unittest.TestCase):
         self.assertFalse(bate(99, 97, 1))
         self.assertTrue(bate("anual", "anual", None))
         self.assertFalse(bate("anual", "mensal", None))
+
+
+class HabitosTest(unittest.TestCase):
+    def test_periodo_predominante_empate_fim_de_semana_e_tipos(self):
+        v = pd.DataFrame(
+            [("x", "2026-09-28 05:00", "corrida"), ("x", "2026-09-29 09:59", "corrida"), ("x", "2026-09-27 17:00", "forca"),
+             ("y", "2026-09-28 11:00", "yoga"), ("y", "2026-09-28 21:59", "yoga")],
+            columns=["user_id", "ts", "tipo"])
+        v["ts"] = pd.to_datetime(v["ts"])
+        h = habitos(v)
+        self.assertEqual(h.loc["x", "periodo"], "manhã (5h–10h)")
+        self.assertEqual(h.loc["y", "periodo"], EMPATE)
+        self.assertAlmostEqual(h.loc["x", "fim_de_semana"], 1 / 3)
+        self.assertEqual(h.loc["y", "fim_de_semana"], 0)
+        self.assertAlmostEqual(h.loc["x", "tipo_corrida"], 2 / 3)
+        self.assertEqual(h.loc["y", "tipo_yoga"], 1)
 
 
 if __name__ == "__main__":

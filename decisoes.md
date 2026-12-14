@@ -34,6 +34,7 @@ Todo problema de qualidade ou regra de cálculo entra na tabela: uma linha por d
 | 2026-11-04 | `base_clusterizacao.csv` | Completude | Recência ausente para quem não treinou em 2026 | Preencher com 273 dias, limite inferior (sem treino desde 01/01) | Ausências = exatamente os 177 com `sem_treino_observado_2026 = 1` | 177 | Leo + Claude |
 | 2026-11-04 | `base_clusterizacao.csv` | Completude | Proporção de vídeo e minutos por treino indefinidos sem treino em 90 dias (divisão por zero) | Mediana (valor neutro): a ausência não puxa a pessoa para nenhuma modalidade | Ausências = exatamente os 759 com `treinos_90d = 0` | 759 | Leo + Claude |
 | 2026-11-04 | `base_clusterizacao.csv` | Regra | Escala decide quais grupos aparecem | `log1p` nas de cauda longa; corte nos percentis 1 e 99; padronização. K-means k = 4 | Ver [Clusterização](#clusterização-s5) | 14.753 (nenhuma removida) | Leo + Claude |
+| 2026-12-14 | `atividades.parquet` (`inicio`) | Regra | Retratos dos segmentos: em que período do dia cada pessoa treina | Manhã (5h–10h), almoço (11h–14h) e fim do dia (17h–22h); vale o período mais frequente da pessoa em 90 dias, com empate à parte | Horário de início. Os treinos dos pagantes começam em três blocos (5h–9h, 11h–13h e 17h–21h) e os cortes ficam nos intervalos vazios | 368.746 treinos de 13.994 pessoas | Kiril + Claude |
 
 ---
 

@@ -200,7 +200,7 @@ def main():
         resumo[chave] = res
         print(f"\n== {chave}")
         print(json.dumps(res, ensure_ascii=False, indent=2, default=str))
-    (SAIDA / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2, default=str))
+    (SAIDA / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
 
 
 if __name__ == "__main__":

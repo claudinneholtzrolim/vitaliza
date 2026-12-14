@@ -18,7 +18,9 @@ Quem não treinou no mês anterior saiu mais: 11,2% contra 4,0% entre quem fez o
 
 **Antes de agrupar, foi preciso limpar o uso registrado.** 9.383 treinos apareciam duas vezes (relógio e cópia no app) e 1.941 cobranças aprovadas estavam duplicadas. Entre os 14.753 pagantes, 759 não treinaram nos 90 dias anteriores ao corte e 2.784 assinavam havia menos de 90 dias; por isso a frequência é medida em relação ao tempo de assinatura dentro da janela.
 
-> **Pendente (#16):** distribuição das oito variáveis do agrupamento e o motivo de cada tratamento (log, corte nos extremos, ajuste pela exposição).
+**Cada ajuste nas variáveis corrige uma distorção que mudaria os grupos.** Contadas em dias, as contas novas parecem menos ativas (mediana de 13 contra 22 dias ativos); medidas pelo tempo que tiveram, são mais ativas (0,32 contra 0,24 do período). Pelo mesmo motivo, a tendência de quem tem menos de 60 dias fica neutra: 88% delas sairiam positivas, contra 43% das demais. As variáveis de cauda longa passam por logaritmo (a assimetria de minutos por treino cai de 8,8 para 2,3), e os extremos são limitados nos percentis 1 e 99, sem remover ninguém.
+
+Os chamados de suporte ficam fora do agrupamento: 96,1% dos pagantes não abriram nenhum em 90 dias. Incluídos, eles criariam um grupo só de quem abriu chamado (579 pessoas) e desmontariam os segmentos (concordância de 0,43 com os atuais). Chamado continua servindo para descrever os segmentos.
 
 ## 3. Quatro segmentos
 

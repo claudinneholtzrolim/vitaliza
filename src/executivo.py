@@ -33,6 +33,7 @@ VALOR = ROOT / "dados" / "saidas" / "s5_valor_priorizacao"
 PENDENCIAS = ROOT / "dados" / "processados" / "s5_pendencias" / "resumo.json"
 CAMPANHA = ROOT / "saidas" / "s5" / "campanha_segmentos"
 S10 = ROOT / "saidas" / "s10" / "anexos" / "resultados_agregados.json"
+EVIDENCIA = ROOT / "saidas" / "s10" / "anexos" / "exploracao"
 GRAFICOS = SAIDA / "graficos"
 rl_config.invariant = 1  # PDF igual a cada execução, sem data de criação
 
@@ -104,6 +105,13 @@ def carregar():
     d["cluster"] = ler_json(LEO / "resumo.json")
     d["perfil"] = pd.read_csv(LEO / "perfil_segmentos.csv", encoding="utf-8").set_index("segmento")
     d["s10"] = ler_json(S10)
+    trat = pd.read_csv(EVIDENCIA / "tratamentos_evidencia.csv", encoding="utf-8")
+    d["tratamentos"] = {
+        (linha.variavel, linha.tratamento): dict(par.split("=") for par in linha.numero_chave.split("; "))
+        for linha in trat.itertuples()
+    }
+    cham = pd.read_csv(EVIDENCIA / "chamados_evidencia.csv", encoding="utf-8")
+    d["chamados"] = {(linha.bloco, linha.chave): float(linha.valor) for linha in cham.itertuples()}
 
     d["campanha"] = None
     if (CAMPANHA / "efeito_uso_vs_controle.csv").exists():
@@ -143,14 +151,37 @@ def secao_base(d):
 
 def secao_exploracao(d):
     e = d["exploracao"]
-    return [
+    linhas = [
         "## 2. O que a exploração mostrou",
         f"**Antes de agrupar, foi preciso limpar o uso registrado.** {br(d['treinos_duplicados'])} treinos apareciam duas vezes (relógio e cópia no app) "
         f"e {br(d['cobrancas_duplicadas'])} cobranças aprovadas estavam duplicadas. "
         f"Entre os {br(e['pessoas'])} pagantes, {br(e['sem_treino_90d'])} não treinaram nos 90 dias anteriores ao corte e "
         f"{br(e['exposicao_menor_90'])} assinavam havia menos de 90 dias; por isso a frequência é medida em relação ao tempo de assinatura dentro da janela.",
-        pendente(16, "distribuição das oito variáveis do agrupamento e o motivo de cada tratamento (log, corte nos extremos, ajuste pela exposição)."),
     ]
+    t, c = d["tratamentos"], d["chamados"]
+    taxa = t[("taxa_dias_ativos_90d", "taxa pela exposição")]
+    minutos = t[("min_por_treino_90d", "log1p")]
+    tendencia = t[("variacao_treinos_30d", "tendência neutra (0) com menos de 60 dias")]
+    grupo_chamado = next(
+        int(c[("sensibilidade", f"com_chamados|grupo{g}|pessoas")]) for g in range(4)
+        if c[("sensibilidade", f"com_chamados|grupo{g}|pct_com_chamado")] == 100.0
+    )
+    linhas.append(
+        "**Cada ajuste nas variáveis corrige uma distorção que mudaria os grupos.** "
+        f"Contadas em dias, as contas novas parecem menos ativas (mediana de {br(float(taxa['mediana_bruta_exposicao_menor_90']))} "
+        f"contra {br(float(taxa['mediana_bruta_exposicao_90']))} dias ativos); medidas pelo tempo que tiveram, são mais ativas "
+        f"({br(float(taxa['mediana_taxa_exposicao_menor_90']), 2)} contra {br(float(taxa['mediana_taxa_exposicao_90']), 2)} do período). "
+        f"Pelo mesmo motivo, a tendência de quem tem menos de 60 dias fica neutra: {pct(float(tendencia['positivas_incompletas_pct']), 0)} "
+        f"delas sairiam positivas, contra {pct(float(tendencia['positivas_demais_pct']), 0)} das demais. "
+        f"As variáveis de cauda longa passam por logaritmo (a assimetria de minutos por treino cai de {br(float(minutos['skew_antes']), 1)} "
+        f"para {br(float(minutos['skew_depois']), 1)}), e os extremos são limitados nos percentis 1 e 99, sem remover ninguém."
+    )
+    linhas.append(
+        f"Os chamados de suporte ficam fora do agrupamento: {pct(c[('distribuicao', 'tickets=0|pct')])} dos pagantes não abriram nenhum em 90 dias. "
+        f"Incluídos, eles criariam um grupo só de quem abriu chamado ({br(grupo_chamado)} pessoas) e desmontariam os segmentos "
+        f"(concordância de {br(c[('sensibilidade', 'ari_entre_cenarios')], 2)} com os atuais). Chamado continua servindo para descrever os segmentos."
+    )
+    return linhas
 
 
 def secao_segmentos(d):

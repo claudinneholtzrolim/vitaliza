@@ -240,3 +240,18 @@ Preparado por Codex a pedido de John, a partir da main oficial. Não é ata de d
 | 10/12/2026 | Revisão | Sugestão compartilhada por John | Kiril sugeriu discussão conjunta no sábado para evitar fragmentação | Proposta de formato; não registra reunião ou aceite realizados |
 
 Pendências e evidências: docs/entregas/revisao_conjunta_s10.md.
+
+## Nomes dos segmentos (#15) — 13/12/2026
+
+Decisão dos quatro integrantes na [issue 15](https://github.com/leonardomoraesmendes/vitaliza/issues/15), para os segmentos do K-Means (k = 4, corte de 30/09/2026). Substitui os rótulos de trabalho. As chaves do código não mudam.
+
+| Chave no código | Nome final | Descrição | Substitui | Data | Quem decidiu |
+|---|---|---|---|---|---|
+| 0 | Distantes | Treinam pouco ou nada | Adormecidos; Baixa atividade | 13/12/2026 | Kiril, Claudinne, John e Leonardo |
+| 1 | Engajados em vídeo | Treinam cerca de duas vezes por semana, principalmente por vídeo | Engajados em casa; Rotina em casa; Predomínio de vídeo | 13/12/2026 | Kiril, Claudinne, John e Leonardo |
+| 2 | Engajados ao ar livre | Treinam cerca de duas vezes por semana, principalmente ao ar livre | Rua e ritmo; Predomínio ao ar livre | 13/12/2026 | Kiril, Claudinne, John e Leonardo |
+| 3 | Recém-chegados | Assinantes recentes, metade há até 38 dias | Novatos; Menor tempo de assinatura | 13/12/2026 | Kiril, Claudinne, John e Leonardo |
+
+O nome vai em títulos, tabelas, app e texto. A descrição aparece na primeira menção e no cartão do segmento, sem substituir o nome.
+
+**Subdivisão:** os Distantes não são subdivididos. A separação entre quem não treinou em 90 dias (759) e quem treinou pouco não vem do agrupamento; a diferença de uso entra nas implicações do segmento (#24).

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="500" height="200" preserveAspectRatio="xMinYMin meet" viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="500" height="200"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-200)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="10" y="182" style="font-family: Vera; font-size: 10px;fill: rgb(8%,21%,18%); stroke:none;" transform="translate(0,364) scale(1,-1)">Pagantes e dias ativos em 90 dias (mediana), por segmento</text>
+			<g transform="">
+				<g transform="">
+					<rect x="110.0" y="25.833333333333336" width="89.56812017525559" height="23.333333333333336" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(60%,66%,62%); fill-rule: evenodd;"/>
+					<rect x="110.0" y="60.833333333333336" width="150.0" height="23.333333333333336" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(60%,66%,62%); fill-rule: evenodd;"/>
+					<rect x="110.0" y="95.83333333333333" width="135.0406843313165" height="23.33333333333333" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(60%,66%,62%); fill-rule: evenodd;"/>
+					<rect x="110.0" y="130.83333333333334" width="87.09576465679118" height="23.333333333333343" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(60%,66%,62%); fill-rule: evenodd;"/>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,202.56812,37.5)">
+							<text x="0.0" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">2.862</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,263,72.5)">
+							<text x="0.0" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">4.793</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,248.040684,107.5)">
+							<text x="0.0" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">4.315</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,200.095765,142.5)">
+							<text x="0.0" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">2.783</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 110,20 L 110,160 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 110,20 L 105,20 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 110,55 L 105,55 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 110,90 L 105,90 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 110,125 L 105,125 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 110,160 L 105,160 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,105,37.5)">
+							<text x="-68.9921875" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">Recém-chegados</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,105,72.5)">
+							<text x="-84.37890625" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">Engajados ao ar livre</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,105,107.5)">
+							<text x="-81.0234375" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">Engajados em vídeo</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,105,142.5)">
+							<text x="-37.88671875" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">Distantes</text>
+						</g>
+					</g>
+				</g>
+				<g transform=""/>
+			</g>
+			<text x="110" y="165" style="font-family: Vera; font-size: 8px;fill: rgb(8%,21%,18%); stroke:none;" transform="translate(0,330) scale(1,-1)">Pagantes</text>
+			<g transform="">
+				<g transform="">
+					<rect x="330.0" y="25.833333333333336" width="80.76923076923077" height="23.333333333333336" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,40%,30%); fill-rule: evenodd;"/>
+					<rect x="330.0" y="60.833333333333336" width="150.0" height="23.333333333333336" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,40%,30%); fill-rule: evenodd;"/>
+					<rect x="330.0" y="95.83333333333333" width="138.46153846153845" height="23.33333333333333" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,40%,30%); fill-rule: evenodd;"/>
+					<rect x="330.0" y="130.83333333333334" width="11.538461538461547" height="23.333333333333343" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,40%,30%); fill-rule: evenodd;"/>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,413.769231,37.5)">
+							<text x="0.0" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">14</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,483,72.5)">
+							<text x="0.0" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">26</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,471.461538,107.5)">
+							<text x="0.0" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">24</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,344.538462,142.5)">
+							<text x="0.0" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">2</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 330,20 L 330,160 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 330,20 L 325,20 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 330,55 L 325,55 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 330,90 L 325,90 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 330,125 L 325,125 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 330,160 L 325,160 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,325,37.5)">
+							<text x="0.0" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)"></text>
+						</g>
+						<g transform=" matrix(1,0,0,1,325,72.5)">
+							<text x="0.0" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)"></text>
+						</g>
+						<g transform=" matrix(1,0,0,1,325,107.5)">
+							<text x="0.0" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)"></text>
+						</g>
+						<g transform=" matrix(1,0,0,1,325,142.5)">
+							<text x="0.0" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)"></text>
+						</g>
+					</g>
+				</g>
+				<g transform=""/>
+			</g>
+			<text x="330" y="165" style="font-family: Vera; font-size: 8px;fill: rgb(8%,21%,18%); stroke:none;" transform="translate(0,330) scale(1,-1)">Dias ativos em 90</text>
+		</g>
+	</g>
+</svg>

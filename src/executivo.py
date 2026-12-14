@@ -1,13 +1,28 @@
 """Gera o relatório executivo do grupo a partir das saídas agregadas das frentes.
 
 Uso: python src/executivo.py (depois de python src/reproduzir_entrega_s10.py).
-Saída: saidas/executivo/Executivo_Vitaliza.md.
+Saída: saidas/executivo/Executivo_Vitaliza.md, o PDF e os gráficos em saidas/executivo/graficos/.
 Todo número vem de um arquivo de origem; nenhum é digitado no texto.
 """
 from pathlib import Path
 import json
 
+import re
+from xml.sax.saxutils import escape
+
 import pandas as pd
+import reportlab
+from reportlab import rl_config
+from reportlab.graphics import renderSVG
+from reportlab.graphics.charts.barcharts import HorizontalBarChart, VerticalBarChart
+from reportlab.graphics.charts.linecharts import HorizontalLineChart
+from reportlab.graphics.shapes import Drawing, String
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 ROOT = Path(__file__).resolve().parents[1]
 SAIDA = ROOT / "saidas" / "executivo"
@@ -18,6 +33,15 @@ VALOR = ROOT / "dados" / "saidas" / "s5_valor_priorizacao"
 PENDENCIAS = ROOT / "dados" / "processados" / "s5_pendencias" / "resumo.json"
 CAMPANHA = ROOT / "saidas" / "s5" / "campanha_segmentos"
 S10 = ROOT / "saidas" / "s10" / "anexos" / "resultados_agregados.json"
+GRAFICOS = SAIDA / "graficos"
+rl_config.invariant = 1  # PDF igual a cada execução, sem data de criação
+
+VERDE = colors.HexColor("#14684f")
+CINZA = colors.HexColor("#9aa9a0")
+TEXTO = colors.HexColor("#15382f")
+for nome, arquivo in [("Vera", "Vera.ttf"), ("VeraBold", "VeraBd.ttf")]:
+    pdfmetrics.registerFont(TTFont(nome, str(Path(reportlab.__file__).parent / "fonts" / arquivo)))
+pdfmetrics.registerFontFamily("Vera", normal="Vera", bold="VeraBold", italic="Vera", boldItalic="VeraBold")
 
 # Nomes decididos pelo grupo na issue 15 (tabela em decisoes.md). As chaves do código não mudam.
 SEGMENTOS = {
@@ -29,8 +53,8 @@ SEGMENTOS = {
 
 
 def br(valor, casas=0):
-    texto = f"{valor:,.{casas}f}"
-    return texto.replace(",", "_").replace(".", ",").replace("_", ".")
+    texto = f"{abs(valor):,.{casas}f}".replace(",", "_").replace(".", ",").replace("_", ".")
+    return ("−" if round(valor, casas) < 0 else "") + texto
 
 
 def pct(valor, casas=1):
@@ -103,8 +127,10 @@ def secao_base(d):
         f"O churn mensal médio passou de {pct(d['churn_2025'], 2)} em 2025 para {pct(d['churn_2026'], 2)} de janeiro a setembro de 2026. "
         f"O pico foi {pico_nome}: {br(m.loc[pico, 'perdas'])} saídas entre {br(m.loc[pico, 'expostos'])} pagantes ({pct(m.loc[pico, 'churn_pct'], 2)}). "
         f"Em setembro, saíram {br(m.loc['2026-09', 'perdas'])} de {br(m.loc['2026-09', 'expostos'])} ({pct(m.loc['2026-09', 'churn_pct'], 2)}).",
+        "![Churn mensal, jan/2025 a set/2026](graficos/01_churn_mensal.svg)",
         f"Quem não treinou no mês anterior saiu mais: {pct(d['churn_sem_treino'])} contra {pct(d['churn_8_treinos'])} entre quem fez oito treinos ou mais (2026). "
         "É uma associação, não a causa da saída; mesmo assim, uso em queda é o sinal mais claro disponível para agir cedo.",
+        "![Churn em 2026 pelo uso no mês anterior](graficos/02_churn_uso_anterior.svg)",
         "**Os números resistem às três dúvidas de qualidade em aberto.** "
         f"Há {br(cb['chargebacks_pagamentos'])} chargebacks e {br(cb['assinaturas_fim_chargeback'])} assinaturas encerradas por chargeback: "
         f"{br(cb['divergentes_ativos_pagantes'])} pessoas seguem pagando depois da contestação. Encerrá-las levaria a base a {br(cb['pagantes_alternativa_B_encerrar'])}, sem mudar o faturamento histórico. "
@@ -144,6 +170,7 @@ def secao_segmentos(d):
             f"| {br(s.tempo_assinatura_dias_mediana)} dias | {pct(s.sem_treino_90d_pct)} |"
         )
     linhas.append("\n".join(tabela))
+    linhas.append("![Pagantes e dias ativos por segmento](graficos/03_segmentos.svg)")
     linhas.append(
         f"Os grupos se repetem quase iguais quando os dados são reamostrados (concordância média de {br(c['ari_medio'], 2)} em 1), "
         f"mas as fronteiras entre eles são suaves (silhueta de {br(c['silhueta'], 2)}). "
@@ -202,6 +229,146 @@ def secao_acao(d):
     ]
 
 
+def grafico_churn_mensal(d):
+    m = d["churn_mensal"].reset_index()
+    desenho = Drawing(500, 210)
+    desenho.add(String(10, 192, "Churn mensal (%), jan/2025 a set/2026", fontName="Vera", fontSize=11, fillColor=TEXTO))
+    linha = HorizontalLineChart()
+    linha.x, linha.y, linha.width, linha.height = 40, 35, 440, 140
+    linha.data = [list(m.churn_pct)]
+    linha.lines[0].strokeColor = VERDE
+    linha.lines[0].strokeWidth = 2
+    linha.categoryAxis.categoryNames = [mes[2:4] + "/" + mes[5:] if mes.endswith(("01", "04", "07", "10")) else "" for mes in m.mes]
+    linha.categoryAxis.labels.fontName = linha.valueAxis.labels.fontName = "Vera"
+    linha.categoryAxis.labels.fontSize = linha.valueAxis.labels.fontSize = 8
+    linha.valueAxis.valueMin = 0
+    linha.valueAxis.labelTextFormat = lambda v: br(v, 0)
+    desenho.add(linha)
+    return desenho
+
+
+def grafico_uso_anterior(d):
+    uso = pd.read_csv(JOHN / "churn_uso_anterior.csv", encoding="utf-8").query("ano == 2026")
+    desenho = Drawing(500, 190)
+    desenho.add(String(10, 172, "Churn em 2026 (%) pelo número de treinos no mês anterior", fontName="Vera", fontSize=11, fillColor=TEXTO))
+    barras = VerticalBarChart()
+    barras.x, barras.y, barras.width, barras.height = 40, 30, 440, 125
+    barras.data = [list(uso.churn_pct)]
+    barras.bars[0].fillColor = VERDE
+    barras.categoryAxis.categoryNames = list(uso.faixa_uso_anterior)
+    barras.categoryAxis.labels.fontName = barras.valueAxis.labels.fontName = "Vera"
+    barras.categoryAxis.labels.fontSize = barras.valueAxis.labels.fontSize = 8
+    barras.valueAxis.valueMin = 0
+    barras.valueAxis.labelTextFormat = lambda v: br(v, 0)
+    barras.barLabelFormat = lambda v: br(v, 1)
+    barras.barLabels.fontName = "Vera"
+    barras.barLabels.fontSize = 8
+    barras.barLabels.nudge = 7
+    desenho.add(barras)
+    return desenho
+
+
+def grafico_segmentos(d):
+    perfil = d["perfil"]
+    nomes = [SEGMENTOS[k][0] for k in SEGMENTOS]
+    desenho = Drawing(500, 200)
+    desenho.add(String(10, 182, "Pagantes e dias ativos em 90 dias (mediana), por segmento", fontName="Vera", fontSize=10, fillColor=TEXTO))
+    for i, (coluna, cor, x, titulo, casas) in enumerate([
+        ("assinantes", CINZA, 110, "Pagantes", 0),
+        ("dias_ativos_90d_mediana", VERDE, 330, "Dias ativos em 90", 0),
+    ]):
+        barras = HorizontalBarChart()
+        barras.x, barras.y, barras.width, barras.height = x, 20, 150, 140
+        barras.data = [[float(perfil.loc[k, coluna]) for k in reversed(list(SEGMENTOS))]]
+        barras.bars[0].fillColor = cor
+        barras.categoryAxis.categoryNames = list(reversed(nomes)) if i == 0 else [""] * len(nomes)
+        barras.categoryAxis.labels.fontName = barras.valueAxis.labels.fontName = "Vera"
+        barras.categoryAxis.labels.fontSize = 8
+        barras.valueAxis.visible = False
+        barras.valueAxis.valueMin = 0
+        barras.barLabelFormat = lambda v, c=casas: br(v, c)
+        barras.barLabels.fontName = "Vera"
+        barras.barLabels.fontSize = 8
+        barras.barLabels.boxAnchor = "w"
+        barras.barLabels.dx = 3
+        desenho.add(barras)
+        desenho.add(String(x, 165, titulo, fontName="Vera", fontSize=8, fillColor=TEXTO))
+    return desenho
+
+
+GRAFICOS_POR_ARQUIVO = {
+    "01_churn_mensal.svg": grafico_churn_mensal,
+    "02_churn_uso_anterior.svg": grafico_uso_anterior,
+    "03_segmentos.svg": grafico_segmentos,
+}
+
+
+def estilo(nome, tamanho, entrelinha, fonte="Vera"):
+    return ParagraphStyle(nome, fontName=fonte, fontSize=tamanho, leading=entrelinha, textColor=TEXTO, spaceAfter=5)
+
+
+ESTILOS = {
+    "h1": estilo("h1", 17, 22, "VeraBold"),
+    "h2": estilo("h2", 12, 16, "VeraBold"),
+    "corpo": estilo("corpo", 9.3, 13.5),
+    "celula": estilo("celula", 7.5, 9.5),
+    "pendente": ParagraphStyle("pendente", fontName="Vera", fontSize=8.5, leading=12, textColor=colors.HexColor("#8a5a00"), leftIndent=8, spaceAfter=5),
+}
+
+
+def inline(texto):
+    texto = escape(texto)
+    return re.sub(r"\*\*(.*?)\*\*", r"<b>\1</b>", texto)
+
+
+def gerar_pdf(markdown, desenhos, caminho):
+    historia = []
+    linhas = markdown.splitlines()
+    i = 0
+    while i < len(linhas):
+        linha = linhas[i].strip()
+        i += 1
+        if not linha:
+            continue
+        if linha.startswith("|"):
+            bloco = [linha]
+            while i < len(linhas) and linhas[i].strip().startswith("|"):
+                bloco.append(linhas[i].strip())
+                i += 1
+            bloco = [b for b in bloco if not re.fullmatch(r"[|:\- ]+", b)]
+            dados = [[Paragraph(inline(c.strip()), ESTILOS["celula"]) for c in b.strip("|").split("|")] for b in bloco]
+            larguras = [150] + [(A4[0] - 84 - 150) / (len(dados[0]) - 1)] * (len(dados[0]) - 1)
+            tabela = Table(dados, colWidths=larguras, repeatRows=1, hAlign="LEFT")
+            tabela.setStyle(TableStyle([
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e1eee3")),
+                ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#b6c9bc")),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ]))
+            historia.extend([tabela, Spacer(1, 8)])
+        elif linha.startswith("!["):
+            arquivo = re.search(r"\(graficos/(.+?)\)", linha).group(1)
+            historia.extend([desenhos[arquivo], Spacer(1, 6)])
+        elif linha.startswith("# "):
+            historia.append(Paragraph(inline(linha[2:]), ESTILOS["h1"]))
+        elif linha.startswith("## "):
+            historia.append(Paragraph(inline(linha[3:]), ESTILOS["h2"]))
+        elif linha.startswith("> "):
+            historia.append(Paragraph(inline(linha[2:]), ESTILOS["pendente"]))
+        elif linha.startswith("- "):
+            historia.append(Paragraph("• " + inline(linha[2:]), ESTILOS["corpo"]))
+        else:
+            historia.append(Paragraph(inline(linha), ESTILOS["corpo"]))
+
+    def rodape(canvas, documento):
+        canvas.setFont("Vera", 7)
+        canvas.setFillColor(VERDE)
+        canvas.drawString(42, 25, "Vitaliza | Grupo 01 | Dados até 30/09/2026")
+        canvas.drawRightString(A4[0] - 42, 25, str(documento.page))
+
+    SimpleDocTemplate(str(caminho), pagesize=A4, leftMargin=42, rightMargin=42, topMargin=36, bottomMargin=42,
+                      title="Vitaliza: quem são os assinantes e o que muda", author="Grupo 01").build(historia, onFirstPage=rodape, onLaterPages=rodape)
+
+
 def montar(d):
     partes = [
         "# Vitaliza: quem são os assinantes e o que muda",
@@ -213,8 +380,14 @@ def montar(d):
 
 
 def main():
-    SAIDA.mkdir(parents=True, exist_ok=True)
-    (SAIDA / "Executivo_Vitaliza.md").write_text(montar(carregar()), encoding="utf-8")
+    GRAFICOS.mkdir(parents=True, exist_ok=True)
+    d = carregar()
+    desenhos = {arquivo: funcao(d) for arquivo, funcao in GRAFICOS_POR_ARQUIVO.items()}
+    for arquivo, desenho in desenhos.items():
+        (GRAFICOS / arquivo).write_text(renderSVG.drawToString(desenho), encoding="utf-8")
+    markdown = montar(d)
+    (SAIDA / "Executivo_Vitaliza.md").write_text(markdown, encoding="utf-8")
+    gerar_pdf(markdown, desenhos, SAIDA / "Executivo_Vitaliza.pdf")
     print(f"Executivo gravado em {SAIDA.relative_to(ROOT)}")
 
 

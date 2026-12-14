@@ -6,7 +6,11 @@ Dados até 30/09/2026.
 
 **A Vitaliza tinha 14.753 assinantes pagantes em 30/09/2026, e a perda mensal piorou cerca de um ponto em 2026.** São 8.478 no plano anual e 6.275 no mensal; as contas de teste da própria empresa ficam fora. O churn mensal médio passou de 5,62% em 2025 para 6,62% de janeiro a setembro de 2026. O pico foi abril de 2026: 1.154 saídas entre 14.237 pagantes (8,11%). Em setembro, saíram 714 de 14.319 (4,99%).
 
+![Churn mensal, jan/2025 a set/2026](graficos/01_churn_mensal.svg)
+
 Quem não treinou no mês anterior saiu mais: 11,2% contra 4,0% entre quem fez oito treinos ou mais (2026). É uma associação, não a causa da saída; mesmo assim, uso em queda é o sinal mais claro disponível para agir cedo.
+
+![Churn em 2026 pelo uso no mês anterior](graficos/02_churn_uso_anterior.svg)
 
 **Os números resistem às três dúvidas de qualidade em aberto.** Há 296 chargebacks e 292 assinaturas encerradas por chargeback: 4 pessoas seguem pagando depois da contestação. Encerrá-las levaria a base a 14.749, sem mudar o faturamento histórico. As 42 assinaturas que começam antes do cadastro são todas de contas de teste, que já não contam. E os 189 anuais vindos de influenciador renovam a preço cheio, o que soma R$ 11.340 brutos por ano (R$ 10.096,92 líquidos) à projeção.
 
@@ -26,6 +30,8 @@ Quem não treinou no mês anterior saiu mais: 11,2% contra 4,0% entre quem fez o
 | **Engajados em vídeo**: treinam cerca de duas vezes por semana, principalmente por vídeo | 4.315 (29,2%) | 24 | 86% | 334 dias | 0,0% |
 | **Engajados ao ar livre**: treinam cerca de duas vezes por semana, principalmente ao ar livre | 4.793 (32,5%) | 26 | 19% | 361 dias | 0,0% |
 | **Recém-chegados**: assinantes recentes | 2.862 (19,4%) | 14 | 27% | 38 dias | 0,0% |
+
+![Pagantes e dias ativos por segmento](graficos/03_segmentos.svg)
 
 Os grupos se repetem quase iguais quando os dados são reamostrados (concordância média de 0,99 em 1), mas as fronteiras entre eles são suaves (silhueta de 0,17). Eles descrevem tendências da carteira, não tipos fechados de pessoa; vídeo indica o meio de treino, não que a pessoa treina em casa.
 

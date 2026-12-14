@@ -24,6 +24,17 @@ Sorteios (importa a ordem das chamadas ao gerador aleatório e a ordem das linha
 - `sortear_96`: seed 96; quotas por persona (8 A + 8 B + 4 C1 + 4 C2), sem os registros da amostra de 12.
 Ambos são sorteios por QUOTAS, com bordas escolhidas de propósito: não são amostras probabilísticas da base, e zero
 falhas NÃO autoriza limite populacional de erro (a regra de três só vale para amostra aleatória simples).
+
+PDFs de sumário entregues fora do repositório (SHA-256, para confirmar qual versão cada pessoa recebeu).
+Vale a v2; a v1 ainda traz limites de erro populacional (25% e 3%), que não se sustentam neste desenho.
+- 12 registros, v2 (sumario_executivo_conferencia_v2.pdf):
+  eb4a711457b63642a2bd1239a2892632bdfa10f9788005ae2dd72d1b23ab64b5
+- 96 registros, v2 (sumario_executivo_amostra_96_registros_v2.pdf):
+  e8b53b8946a4014f56888b73bc786228deac41bd033ce3cdcc56e7049062ec69
+- 12 registros, v1 (sumario_executivo_conferencia.pdf):
+  5918af47e0bcbb6c463a1fa68653786a47c792c0234f3668c9bd8ff5b3622403
+- 96 registros, v1 (sumario_executivo_amostra_96_registros.pdf):
+  10e187f1a189632cb209943d9418bcf701cee7e91b88c6326354bac72a50c94d
 """
 import datetime as dt
 import random

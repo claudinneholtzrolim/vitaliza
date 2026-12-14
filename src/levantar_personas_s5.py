@@ -1,6 +1,6 @@
 """Levantamento descritivo por segmento para as personas da S5. Só lê dados/brutos e segmentos.csv.
 
-Uso (na raiz):  .venv/bin/python src/levantar_personas_s5.py [--saida PASTA]
+Uso (na raiz):  python src/levantar_personas_s5.py [--saida PASTA]
 Entrada: dados/processados/s5_leo/segmentos.csv (gerado por src/clusterizacao_s5.py --k 4).
 Saída (padrão dados/saidas/s5_kiril/): CSVs por segmento. Não altera nada em dados/brutos.
 

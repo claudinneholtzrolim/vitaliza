@@ -49,7 +49,7 @@ def explorar(base, contexto, f, destino):
     result=dict(pessoas=len(base),sem_treino_90d=int(f.sem_treino_90d.sum()),sem_treino_2026=int(f.sem_treino_2026.sum()),
         tendencia_incompleta=int(f.tendencia_incompleta.sum()),exposicao_menor_90=int(f.exposicao_dias.lt(90).sum()),
         variaveis_lidas=int(len(resumo)),pares_redundantes=len(correlacoes))
-    (destino/'exploracao_resumo.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+    (destino/'exploracao_resumo.json').write_text(json.dumps(result,ensure_ascii=False,indent=2), encoding="utf-8")
     return result
 
 

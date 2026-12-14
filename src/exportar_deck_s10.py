@@ -47,7 +47,7 @@ def tabrow(y,label,a,b,height):
  text(64,y,label,21,'b',ink)
  for x,w,v in [(302,380,a),(717,496,b)]:wrap(x,y,v,w,22,28)
  rect(57,y+height-24,1166,1,line)
-d=json.loads((ROOT/'dados/saidas/s10/resultados.json').read_text())
+d=json.loads((ROOT/'dados/saidas/s10/resultados.json').read_text(encoding="utf-8"))
 def br(v,k=0):
  return f'{v:,.{k}f}'.replace(',','_').replace('.',',').replace('_','.')
 def table(headers,rows,widths,top=225,step=65):
@@ -157,4 +157,4 @@ function show(i){n=Math.max(0,Math.min(a.length-1,i));a.forEach((e,j)=>e.classLi
 function openNotes(v){notes.hidden=!v;btn.setAttribute('aria-expanded',String(v))}
 const back=document.getElementById('back'),next=document.getElementById('next');back.onclick=()=>show(n-1);next.onclick=()=>show(n+1);btn.onclick=()=>openNotes(notes.hidden);document.getElementById('close').onclick=()=>{openNotes(false);btn.focus()};document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();show(n+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(n-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(a.length-1);else if(e.key.toLowerCase()==='n')openNotes(notes.hidden);else if(e.key==='Escape')openNotes(false)});show(/^#s[1-6]$/.test(location.hash)?Number(location.hash.slice(2))-1:0);
 </script></body></html>'''.replace('SLIDES',markup).replace('NOTES',notesmarkup)
-(R/'Board_Vitaliza.html').write_text(page)
+(R/'Board_Vitaliza.html').write_text(page, encoding="utf-8")

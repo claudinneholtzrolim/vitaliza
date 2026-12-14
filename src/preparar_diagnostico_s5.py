@@ -1,6 +1,6 @@
 """Parte de John na S5: base analítica e diagnóstico, sem clusterizar ou prever.
 
-Execute da raiz: .venv/bin/python src/preparar_diagnostico_s5.py
+Execute da raiz: python src/preparar_diagnostico_s5.py
 Dados individuais permanecem em dados/processados/ (ignorado no Git).
 """
 from __future__ import annotations
@@ -319,7 +319,7 @@ def svg_plot(path: Path, title: str, labels, series: dict[str, list], line=False
     for i,label in enumerate(labels):
         x=left+step*(i+.5);y=top+ploth+20
         parts.append(f'<text x="{x}" y="{y}" transform="rotate(-35 {x} {y})" text-anchor="end" class="small">{html.escape(str(label))}</text>')
-    parts.append('</svg>');path.write_text("\n".join(parts))
+    parts.append('</svg>');path.write_text("\n".join(parts), encoding="utf-8")
 
 
 def main():
@@ -432,7 +432,7 @@ def main():
     features[clustercols].to_csv(proc/"base_clusterizacao.csv",index=False)
     dictionary=feature_dictionary(features,clustercols)
     dictionary.to_csv(out/"dicionario_base_analitica.csv",index=False)
-    (out/"dicionario_base_analitica.md").write_text("# Dicionário da base analítica — S5\n\nLimite exclusivo: 01/10/2026, Brasília. Os 90 dias vão de 03/07 a 30/09; os 30 dias correspondem a setembro.\n\n"+md_table(dictionary)+"\n")
+    (out/"dicionario_base_analitica.md").write_text("# Dicionário da base analítica — S5\n\nLimite exclusivo: 01/10/2026, Brasília. Os 90 dias vão de 03/07 a 30/09; os 30 dias correspondem a setembro.\n\n"+md_table(dictionary)+"\n", encoding="utf-8")
     assert len(features)==features.user_id.nunique()==14753
     assert not features.user_id.isin(testids).any()
     for table in [plan,channel]:
@@ -496,7 +496,7 @@ def main():
         "variaveis_base_clusterizacao":clustercols,"verificacoes":"âncoras oficiais, partições por plano/canal, 3 assinantes, chaves e hashes"}
     after={n:hashlib.sha256(p.read_bytes()).hexdigest() for n,p in paths.items()}
     assert before==after,"Fonte bruta foi alterada"
-    (proc/"manifesto_validacao.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+    (proc/"manifesto_validacao.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2), encoding="utf-8")
     write_report(out,features,tables,manifest)
     write_synthesis(out,features,tables,manifest)
     print(json.dumps({k:v for k,v in manifest.items() if k not in {"sha256_brutos","variaveis_base_clusterizacao"}},ensure_ascii=False,indent=2))
@@ -603,7 +603,7 @@ A pesquisa só alcança cancelamentos pelo site e é opcional. As porcentagens a
 
 ## Reprodução e evidências
 
-Na raiz do repositório: `.venv/bin/python src/preparar_diagnostico_s5.py`.
+Na raiz do repositório: `python src/preparar_diagnostico_s5.py`.
 Fontes: `docs/enunciado.md`, `docs/dicionario_dados.md`, `decisoes.md` e 11 arquivos utilizados do data room (campanha e imagens não processadas).
 Validação: âncoras oficiais, fechamento por plano e canal, três assinantes ativos e três expirações confrontados com retrato, testes de regras temporais e hashes dos arquivos brutos antes/depois. O manifesto local registra as verificações e as contagens.
 """
@@ -613,7 +613,7 @@ Validação: âncoras oficiais, fechamento por plano e canal, três assinantes a
         engagement=md_table(tables["churn_uso_anterior"]),price=md_table(tables["churn_periodo_reajuste"]),
         survey=md_table(tables["pesquisa_saida_resumo"]),divergent=manifest["linhas_bi_detalhe_divergentes_setembro"],
         decomposition=md_table(tables["decomposicao_plano_jan_set"]))
-    (out/"diagnostico.md").write_text(rendered)
+    (out/"diagnostico.md").write_text(rendered, encoding="utf-8")
 
 
 def write_synthesis(out, features, tables, manifest):
@@ -679,7 +679,7 @@ Leonardo recebe uma base por pagante e 17 variáveis candidatas de agrupamento, 
 Claudinne recebe os filtros, as medidas de qualidade e as pendências de conciliação. Kiril recebe o diagnóstico e, após a clusterização, poderá construir personas ancoradas em comportamentos observados. Desde 03/11/2026, John também assumiu a frente de valor e priorização anteriormente associada à Marcela, que deixou o projeto. Essa frente usa plano, canal e uma aproximação mensal da última cobrança aprovada; esse valor não é receita contábil, LTV ou benefício de retenção. Sua preparação financeira está em src/valor_priorizacao_s5.py. A priorização individual final exige complementar os clusters com efeito incremental, valor, custos e capacidade de ação.
 
 Fontes e rastreabilidade: enunciado e dicionário do case, decisões do grupo, código reproduzível, CSVs agregados e gráficos em `dados/saidas/s5_john/`. As bases individuais e o manifesto de validação ficam em `dados/processados/s5_john/`, fora do repositório público. Esta seção está preparada para revisão e integração ao relatório do grupo.
-""")
+""", encoding="utf-8")
 
 
 if __name__ == "__main__":

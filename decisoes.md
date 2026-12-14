@@ -9,10 +9,10 @@ Todo problema de qualidade ou regra de cálculo entra na tabela: uma linha por d
 | 2026-10-22 | `pagamentos.csv` | Unicidade | Cobranças aprovadas duplicadas | Manter uma | Mesmo `user_id` + `data_hora` exata + `valor`, ambas `aprovado` | 1.941 na base (93 em set/26) | Leo + Claude |
 | 2026-10-22 | `pagamentos.csv` | Regra | Faturamento somava todos os status | Faturamento usa só `aprovado`; líquido desconta taxas de canal | Ver [Faturamento mensal](#faturamento-mensal) | — | Leo + Claude |
 | 2026-10-22 | `pagamentos.csv` | Consistência | Estorno `p_0160370` de R$ 299,90 sobre cobrança de R$ 239,90 | Marcar; não corrigir | Estorno maior que a cobrança original | 1 | Leo + Claude |
-| 2026-10-22 | `assinaturas.csv` × `pagamentos.csv` | Consistência | 292 chargebacks em assinaturas × 296 em pagamentos | **Pendente:** investigar | — | 4 | — |
+| 2026-12-13 | `assinaturas.csv` × `pagamentos.csv` | Consistência | 292 chargebacks em assinaturas × 296 em pagamentos | **Proposta (#19):** a contagem de chargebacks é 296 (pagamentos e eventos concordam); as 4 assinaturas sem `motivo_fim = chargeback` continuam pagantes. Hipótese, não comprovada: chargeback no mesmo dia de uma cobrança aprovada fora do ciclo (10 a 22 dias depois do início), sem encerrar a assinatura; os dados não dizem qual cobrança foi contestada | Chargeback em `pagamentos.csv` cujo `user_id` não tem assinatura com `motivo_fim = chargeback` | 4 (R$ 419,60 em chargebacks). Alternativa de encerrar os 4: pagantes 14.753 → 14.749, faturamento histórico inalterado | Claudinne + Claude |
 | 2026-10-22 | `usuarios.csv` | Validade | E-mails com maiúsculas ou espaços | Normalizar com `strip().lower()` antes de comparar | E-mail ≠ e-mail normalizado | 959 | Leo + Claude |
 | 2026-10-22 | `usuarios.csv` × `assinaturas.csv` | Validade | Contas de teste; `plano_atual = cortesia` e `canal_cobranca = interno` não existem no dicionário | Excluir de toda contagem de assinantes | E-mail `@vitaliza.com.br` | 60 | Leo + Claude |
-| 2026-10-22 | `assinaturas.csv` × `usuarios.csv` | Consistência | Assinatura com `inicio` anterior a `data_cadastro` | Marcar; **pendente:** entender a origem | `inicio < data(data_cadastro)` | 42 | Leo + Claude |
+| 2026-12-13 | `assinaturas.csv` × `usuarios.csv` | Consistência | Assinatura com `inicio` anterior a `data_cadastro` | **Proposta (#19):** causa comprovada: são contas de teste. As 60 assinaturas de cortesia (`s_t000` a `s_t059`, canal `interno`) têm o mesmo início, 10/01/2025; 42 contas foram cadastradas depois disso. Já saem pelo filtro de e-mail; nenhum tratamento adicional | `inicio < data(data_cadastro)` | 42, todas de teste. Efeito: 0 pagantes e R$ 0 (sem pagamentos nem eventos) | Claudinne + Claude |
 | 2026-10-22 | `onboarding.csv` | Completude | `objetivo_texto` e `como_conheceu` vazios | Manter nulo: o dicionário marca como opcionais | Nulo | 5.467 (8,6%) e 4.586 (7,2%) | Leo + Claude |
 | 2026-10-22 | `onboarding.csv` | Completude | Respostas preenchidas sem conteúdo (`nada`, `😂`, `.`, `x`, `sla`, `kkkk`, `asdf`, `ok`, `-`, `nao sei`) | Marcar como **sem conteúdo**, separado de nulo; não apagar | Texto normalizado na lista | 13.768 em `objetivo_texto`; 11.515 em `como_conheceu` | Leo + Claude |
 | 2026-10-22 | `onboarding.csv` | Completude | `nivel` e `dias_por_semana` vazios, sem o dicionário dizer que são opcionais | Marcar como "não informado"; não imputar | Nulo | 4.513 (7,1%) e 6.368 (10,0%) | Leo + Claude |
@@ -74,7 +74,7 @@ Revisão de qualidade, tratamentos e limitações sobre as bases de `dados/proce
 | Data | Arquivo | Dimensão | Problema | Decisão | Critério | Linhas afetadas | Quem |
 |---|---|---|---|---|---|---|---|
 | 2026-11-04 | `base_assinantes_corte.csv` | Consistência | `sistema` com grafias diferentes (`ios`, `iOS`, `IOS`, `android`, `Android`) | Padronizar em minúsculas | Valor ≠ valor em minúsculas | 3.665 (24,8%) | Claudinne + Claude |
-| 2026-11-04 | `base_assinantes_corte.csv` | Consistência | Anual por influenciador ainda em R$ 239,90 depois do primeiro ano | **Pendente:** preço de renovação para projeção (enunciado: R$ 299,90) | `ultima_cobranca_aprovada_reais` = 239,90 e `tempo_assinatura_dias` > 365 | 189 | Claudinne + Claude |
+| 2026-12-13 | `pagamentos.csv` × `usuarios.csv` | Consistência | Anual por influenciador ainda em R$ 239,90 depois do primeiro ano | **Proposta (#19):** receita observada fica como está (é o que foi cobrado). Na projeção, a próxima renovação desses 189 usa R$ 299,90: os dados mostram o cupom na 1ª renovação em 230 de 264 casos; das 24 contas que começaram com cupom e chegaram à 3ª cobrança, 15 ainda tinham o cupom na 2ª e todas as 24 pagaram R$ 299,90 na 3ª. Causa da 2ª cobrança com cupom não comprovada | Pagante anual no corte, última cobrança anual aprovada = 239,90 e `tempo_assinatura_dias` > 365 | 189, todos de `influenciador`. Diferença por ano: R$ 11.340 bruto, R$ 10.096,92 líquido | Claudinne + Claude |
 | 2026-11-04 | `base_clusterizacao.csv` | Completude | Sem treino em 90 dias: vídeo e intensidade indefinidos (característica do dado) | Proposta: segmento por regra, fora do algoritmo | `treinos_90d` = 0 | 759 | Claudinne + Claude |
 | 2026-11-04 | `base_clusterizacao.csv` | Temporalidade | Recência limitada a 2026 (característica do dado) | Marcar como censurado; ler como "desde pelo menos 01/01/2026" | `sem_treino_observado_2026` = 1 | 177 | Claudinne + Claude |
 | 2026-12-13 | `base_clusterizacao.csv` × `campanha_ago26.csv` | Temporalidade | Campanha de 10/08 dentro da janela de 90 dias | Medido (#20): efeito pequeno. Desafio +0,32 dia ativo/30 dias (IC 95% +0,14 a +0,49) e −2,5 p.p. no segmento 0 (−4,3 a −0,6); cupom e conteúdo ≈ +0,2 dia ativo. **Proposta:** manter os segmentos e citar o efeito ao usar a campanha; decisão do grupo pendente | Alocação original dos 14.120; uso 03/07–09/08 × 10/08–30/09 por 30 dias; diferença em diferença contra o controle | 14.120 sorteados (12.862 com segmento). Ver [`saidas/s5/campanha_segmentos/`](saidas/s5/campanha_segmentos/campanha_segmentos.md) | Claudinne + Claude |
@@ -82,6 +82,41 @@ Revisão de qualidade, tratamentos e limitações sobre as bases de `dados/proce
 | 2026-11-04 | `base_clusterizacao.csv` | Validade | Sessões e volumes extremos (característica do dado) | Manter e limitar no percentil 99 | > 300 min por treino ou ≥ 40 treinos em 30 dias | 12 + 46 | Claudinne + Claude |
 | 2026-11-04 | `base_clusterizacao.csv` | Regra | Variáveis redundantes pesam em dobro na distância | Proposta: uma variável por conceito | Spearman ≥ 0,80 | 8 de 17 variáveis | Claudinne + Claude |
 | 2026-11-04 | `base_clusterizacao.csv` | Completude | Onboarding vazio, sem ser opcional | Fora do algoritmo; "não informado" nas personas | Perfil de uso igual ao de quem respondeu | 2.409 | Claudinne + Claude |
+
+### Pendências de qualidade (#19, 13/12/2026)
+
+Reproduzível com `src/pendencias_qualidade_s5.py`, que lê só `dados/brutos/` e grava em `dados/processados/s5_pendencias/`.
+
+**292 × 296 chargebacks.** `pagamentos.csv` e `eventos_assinatura.csv` têm 296 chargebacks cada, um por conta. `assinaturas.csv` tem 292 assinaturas encerradas por chargeback. As outras 4 contas seguem `ativa`, não são de teste e estão entre os 14.753 pagantes. As quatro têm uma cobrança aprovada fora do ciclo (10 a 22 dias depois do início) no mesmo dia do chargeback: R$ 359,60 aprovados contra R$ 419,60 em chargebacks. A ligação entre essas transações é hipótese: em `u_fa063068` a aprovação por Pix (18h14) veio depois da contestação registrada no cartão (06h40). Depois do horário do chargeback, foram aprovados R$ 159,60: R$ 39,90 no mesmo dia e R$ 119,70 em dias seguintes. Duas contas tiveram o chargeback a menos de 16 dias do corte. Duas trazem outra inconsistência: em `u_fa063068` o chargeback está como `cartao` numa assinatura Pix, e em `u_fb9fe9e4` é de R$ 299,90 sobre cobrança de R$ 239,90, como o estorno `p_0160370`.
+
+| Alternativa | Pagantes no corte | Chargebacks contados | Efeito em R$ |
+|---|---|---|---|
+| A. Manter as 4 ativas (proposta) | 14.753 | 296 | nenhum sobre o faturamento aprovado |
+| B. Tratar as 4 como saída por chargeback | 14.749 | 296 | Faturamento histórico inalterado. Se uma métrica de receita recorrente excluir essas contas, a regra é: cobranças aprovadas depois do horário do chargeback até 30/09/2026 = R$ 159,60 (R$ 39,90 no mesmo dia; R$ 119,70 em dias seguintes) |
+
+**42 assinaturas antes do cadastro.** As 42 são contas `@vitaliza.com.br` com plano `cortesia` e canal `interno`. As 60 contas de teste receberam a assinatura de cortesia num mesmo lote, em 10/01/2025; as 42 criadas depois dessa data ficaram com início anterior ao cadastro (8 a 612 dias). Não têm pagamentos nem eventos. Como o filtro de teste já as exclui, o efeito em pagantes e receita é zero.
+
+**189 anuais por influenciador em R$ 239,90.** Entre as contas de influenciador que entraram com R$ 239,90 e já tiveram a 1ª renovação, 230 de 264 renovaram ainda a R$ 239,90 e 34 a R$ 299,90. Das 44 terceiras cobranças de influenciador, 20 são de contas que já começaram a R$ 299,90. Das 24 que começaram com cupom, 15 ainda tinham o cupom na 2ª cobrança e passaram ao preço cheio na 3ª; nenhuma 3ª cobrança tem cupom. É esse recorte que sustenta projetar a próxima renovação dos 189 a R$ 299,90. Nenhuma conta fora de `influenciador` tem cobrança de R$ 239,90. Os 189 pagantes no corte estão nessa situação depois da 1ª renovação (68 App Store, 59 Google Play, 42 cartão, 20 Pix). Projetar a próxima renovação a R$ 299,90 em vez de R$ 239,90 soma R$ 11.340 bruto e R$ 10.096,92 líquido por ano.
+
+**Ponte de linhas por pendência.**
+
+| Pendência | Passo | Linhas |
+|---|---|---:|
+| Chargebacks | `pagamentos.csv` bruto | 165.548 |
+| | `status = chargeback` | 296 |
+| | conta sem assinatura com `motivo_fim = chargeback` | 4 |
+| | dessas, ativas e pagantes no corte | 4 |
+| Antes do cadastro | `assinaturas.csv` bruto | 32.643 |
+| | `inicio` anterior ao dia do cadastro | 42 |
+| | dessas, contas `@vitaliza.com.br` | 42 |
+| | dessas, entre os pagantes | 0 |
+| Anual em R$ 239,90 | assinaturas ativas no retrato | 14.813 |
+| | sem contas de teste (pagantes) | 14.753 |
+| | plano anual | 8.478 |
+| | última cobrança anual aprovada de R$ 239,90 | 994 |
+| | mais de 365 dias de assinatura | 189 |
+
+Conferência manual (linha bruta lida com `grep`): `u_49f34f0a`, `u_fb9fe9e4` e `u_b742ccf5` têm chargeback em `pagamentos.csv` e assinatura `ativa` sem `motivo_fim`; `u_a044e148` (`qa.0@`), `u_066d4e51` (`teste5@`) e `u_190608d7` (`teste10@`) têm cortesia de 10/01/2025 e cadastro posterior; `u_251577e8`, `u_878f113c` e `u_293615c0` são de `influenciador` e têm duas cobranças anuais de R$ 239,90, um ano de distância entre elas.
 
 ### Clusterização (S5)
 

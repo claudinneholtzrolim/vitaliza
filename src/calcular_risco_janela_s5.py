@@ -1,6 +1,6 @@
 """Renovação desligada e cenário de aniversários por segmento.
 
-Uso (na raiz):  .venv/bin/python src/calcular_risco_janela_s5.py [--saida PASTA]
+Uso (na raiz):  python src/calcular_risco_janela_s5.py [--saida PASTA]
 Entrada: dados/processados/s5_leo/segmentos.csv e dados/brutos/assinaturas.csv. Saída (padrão dados/saidas/s5_kiril/):
 risco_e_janela_segmentos.csv. Não altera dados/brutos.
 

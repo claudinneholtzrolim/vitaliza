@@ -71,7 +71,7 @@ def line_chart(frame,column,title,path):
     body.append('<polyline points="'+' '.join(f'{x},{y:.2f}' for x,y in zip(xs,ys))+'" fill="none" stroke="#14684f" stroke-width="3"/>')
     for x,y,k,v in zip(xs,ys,frame.k,vals):
         body.extend([f'<circle cx="{x}" cy="{y:.2f}" r="4" fill="#14684f"/>',f'<text x="{x}" y="257" text-anchor="middle">k={k}</text>',f'<text x="{x}" y="{y-12:.2f}" text-anchor="middle">{v:.3f}</text>'])
-    path.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 285" role="img" aria-label="'+escape(title)+'"><rect width="610" height="285" fill="#faf9f0"/><g fill="#15382f" font-family="Arial,sans-serif" font-size="12">'+''.join(body)+'</g></svg>')
+    path.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 285" role="img" aria-label="'+escape(title)+'"><rect width="610" height="285" fill="#faf9f0"/><g fill="#15382f" font-family="Arial,sans-serif" font-size="12">'+''.join(body)+'</g></svg>', encoding="utf-8")
 
 def main():
     ANEXOS.mkdir(parents=True,exist_ok=True);dest=ANEXOS/'exploracao';dest.mkdir(exist_ok=True)
@@ -94,8 +94,8 @@ def main():
             cells.append(f'<rect x="{115+j*105}" y="{60+i*45}" width="102" height="38" fill="{shade}"/><text x="{165+j*105}" y="{85+i*45}" text-anchor="middle">{value:.2f}</text>')
     legend=''.join(f'<text x="15" y="{300+j*23}">{j+1}. {escape(name)}</text>' for j,name in enumerate(z.columns))
     header=''.join(f'<text x="{165+j*105}" y="45" text-anchor="middle">{j+1}</text>' for j in range(len(z.columns)))
-    (dest/'centros.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" role="img" aria-label="Centros nas oito dimensões padronizadas"><rect width="980" height="500" fill="#faf9f0"/><g font-family="Arial,sans-serif" font-size="16" fill="#15382f">'+header+''.join(cells)+legend+'</g></svg>')
-    r=json.loads((ROOT/'dados/saidas/s10/resultados.json').read_text());(ANEXOS/'resultados_agregados.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
+    (dest/'centros.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" role="img" aria-label="Centros nas oito dimensões padronizadas"><rect width="980" height="500" fill="#faf9f0"/><g font-family="Arial,sans-serif" font-size="16" fill="#15382f">'+header+''.join(cells)+legend+'</g></svg>', encoding="utf-8")
+    r=json.loads((ROOT/'dados/saidas/s10/resultados.json').read_text(encoding="utf-8"));(ANEXOS/'resultados_agregados.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n', encoding="utf-8")
     ofertas = r['comparacao_ofertas']
     desafio, cupom_zero, cupom_dez, _ = ofertas['cenarios']
     linhas_ofertas = '\n'.join(
@@ -166,7 +166,7 @@ Anexos A/B distinguem operação técnica, evidência automatizada e aceite huma
 
 Permanecem: nomes/subdivisões, interpretação final, público, threshold, oferta, custos, causas de divergências de chargeback/cadastro/preço e impacto da campanha no uso. Se for preciso confirmar um requisito de avaliação com o professor, registrar pergunta e resposta reais. Ver docs/entregas/revisao_conjunta_s10.md e conferencia_sugestoes_kiril_s10.md.
 '''
-    (ANEXOS/'Metodo_e_evidencias.md').write_text(method)
+    (ANEXOS/'Metodo_e_evidencias.md').write_text(method, encoding="utf-8")
     markdown_pdf(method,ANEXOS/'Metodo_e_evidencias.pdf')
     executivo=f'''# Vitaliza — executivo para revisão
 
@@ -217,10 +217,10 @@ Validar os nomes e necessidades dos segmentos; decidir público, caminho, thresh
 
 Fontes: notebook 09; src/analise_s10.py; anexos/resultados_agregados.json; anexos/ROI_Vitaliza.xlsx. Pendências detalhadas em docs/entregas/revisao_conjunta_s10.md e conferencia_sugestoes_kiril_s10.md.
 '''
-    (OUT/'Executivo_Vitaliza.md').write_text(executivo)
+    (OUT/'Executivo_Vitaliza.md').write_text(executivo, encoding="utf-8")
     markdown_pdf(executivo,OUT/'Executivo_Vitaliza.pdf')
     for name in ['anexo_a_decisoes_s10','anexo_b_ia_s10']:
-        markdown_pdf((ROOT/'docs/entregas'/f'{name}.md').read_text(),ANEXOS/f'{name}.pdf')
+        markdown_pdf((ROOT/'docs/entregas'/f'{name}.md').read_text(encoding="utf-8"),ANEXOS/f'{name}.pdf')
     print('Exportados executivo, método, anexos e exploração agregada, sem registros individuais.')
 
 if __name__=='__main__':main()

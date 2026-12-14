@@ -22,7 +22,7 @@ from threadpoolctl import threadpool_limits
 
 ROOT = Path(__file__).resolve().parents[1]
 LEO_SHA = "eafaf08a246ed5470d31dce7c63fd2c196788fc3"
-BASE_SHA = "8d408862735fb1faec3cd43c8fbbf338544be484"
+BASE_SHA = "e3b6901d090f18f130d45460d2b00ce57dc85a6d"
 CUT = pd.Timestamp("2026-10-01")
 NAMES = {0: "Adormecidos", 1: "Rotina em casa", 2: "Rua e ritmo", 3: "Novatos"}
 FEES = {"app_store": .15, "google_play": .15, "cartao": .035, "pix_automatico": .0099}
@@ -114,7 +114,7 @@ def agrees(actual, expected, tolerance=0):
 
 
 def load_leo():
-    source = subprocess.check_output(["git", "show", f"{LEO_SHA}:src/clusterizacao_s5.py"], cwd=ROOT, text=True)
+    source = subprocess.check_output(["git", "show", f"{LEO_SHA}:src/clusterizacao_s5.py"], cwd=ROOT, text=True, encoding="utf-8")
     mod = types.ModuleType("leo_referencia")
     mod.__file__ = str(ROOT / "src/clusterizacao_s5.py")
     exec(compile(source, f"leo@{LEO_SHA}", "exec"), mod.__dict__)
@@ -129,7 +129,7 @@ def main():
     args = ap.parse_args()
     reference = subprocess.check_output(["git", "show", f"{BASE_SHA}:src/preparar_diagnostico_s5.py"], cwd=ROOT)
     assert reference == (ROOT / "src/preparar_diagnostico_s5.py").read_bytes(), "Preparação mudou: revisar a referência"
-    prepared = json.loads((ROOT / "dados/processados/s5_john/manifesto_validacao.json").read_text())
+    prepared = json.loads((ROOT / "dados/processados/s5_john/manifesto_validacao.json").read_text(encoding="utf-8"))
     out = ROOT / "dados/saidas/s5_kiril_revisao"
     out.mkdir(parents=True, exist_ok=True)
     if not args.amostras_seeds and (args.pdf_12 is None or args.pdf_96 is None):
@@ -251,7 +251,7 @@ def main():
         "tratamentos": treatments,
     }
     assert hashes == {k: hashlib.sha256(p.read_bytes()).hexdigest() for k, p in paths.items()}, "Bruto alterado"
-    (out / "manifesto.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False))
+    (out / "manifesto.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({k: v for k, v in manifest.items() if k not in {"sha256_brutos", "tratamentos"}}, indent=2, ensure_ascii=False))
     assert checks.confere.all(), "Divergências: consultar somente o arquivo local de comparações"
 

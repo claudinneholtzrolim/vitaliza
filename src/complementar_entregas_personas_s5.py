@@ -90,8 +90,8 @@ def main():
         "base_financeira": ROOT / "dados/processados/s5_valor_priorizacao/base_valor_corte.csv",
         "manifesto_financeiro": ROOT / "dados/processados/s5_valor_priorizacao/manifesto_validacao.json"}
     before = {k: sha(p) for k, p in inputs.items()}
-    m = json.loads(args.manifesto.read_text())
-    financial = json.loads(inputs["manifesto_financeiro"].read_text())
+    m = json.loads(args.manifesto.read_text(encoding="utf-8"))
+    financial = json.loads(inputs["manifesto_financeiro"].read_text(encoding="utf-8"))
     if m["pipeline_leo_sha"] != LEO_SHA or m["sha256_segmentos"] != before["segmentos"]:
         raise ValueError("Segmentação não corresponde à reprodução validada")
     context_path = ROOT / "dados/processados/s5_john/base_assinantes_corte.csv"
@@ -139,22 +139,22 @@ def main():
     nov = segments[segments.segmento.eq(3)]
     long_nov = int(nov.tempo_assinatura_dias.ge(90).sum())
     report = make_report(summary, profiles, scenarios, tests, long_nov)
-    (OUT / "complemento_valor_personas.md").write_text(report)
+    (OUT / "complemento_valor_personas.md").write_text(report, encoding="utf-8")
     # Replace only our own delimited block when re-running; retain base reports.
     addendum = "## Complemento com personas\n\n" + report.split("## Valor integrado", 1)[1].split("## Limiares", 1)[0]
     for target in [ROOT / "dados/saidas/s5_valor_priorizacao/John_Valor_Priorizacao_S5.md",
                    ROOT / "dados/saidas/s5_valor_priorizacao/sintese_para_relatorio.md"]:
-        text = target.read_text().split("<!-- INICIO COMPLEMENTO PERSONAS -->", 1)[0].rstrip()
+        text = target.read_text(encoding="utf-8").split("<!-- INICIO COMPLEMENTO PERSONAS -->", 1)[0].rstrip()
         target.write_text(text + "\n\n<!-- INICIO COMPLEMENTO PERSONAS -->\n" + addendum +
-                          "\nRelatório integrado completo: dados/saidas/s5_integracao_personas/complemento_valor_personas.md.\n<!-- FIM COMPLEMENTO PERSONAS -->\n")
+                          "\nRelatório integrado completo: dados/saidas/s5_integracao_personas/complemento_valor_personas.md.\n<!-- FIM COMPLEMENTO PERSONAS -->\n", encoding="utf-8")
     diagnostic = ROOT / "dados/saidas/s5_john/sintese_para_relatorio.md"
-    text = diagnostic.read_text().split("<!-- INICIO CONTEXTO PERSONAS -->", 1)[0].rstrip()
+    text = diagnostic.read_text(encoding="utf-8").split("<!-- INICIO CONTEXTO PERSONAS -->", 1)[0].rstrip()
     diagnostic.write_text(text + "\n\n<!-- INICIO CONTEXTO PERSONAS -->\n## Contexto dos segmentos no corte\n\n"
         "A integração posterior ligou os 14.753 pagantes às quatro personas propostas por Kiril, "
         "sobre os segmentos de Leonardo: Adormecidos (2.783), Rotina em casa (4.315), Rua e ritmo (4.793) e Novatos (2.862). "
         "Esse retrato complementa a descrição da carteira atual; não atribui essas personas a quem já saiu "
         "nem transforma o diagnóstico histórico em causa. Valor integrado e condições de uso: "
-        "dados/saidas/s5_integracao_personas/complemento_valor_personas.md.\n<!-- FIM CONTEXTO PERSONAS -->\n")
+        "dados/saidas/s5_integracao_personas/complemento_valor_personas.md.\n<!-- FIM CONTEXTO PERSONAS -->\n", encoding="utf-8")
     manifest = {"hashes_entradas": before, "corte": "2026-09-30", "pipeline_leo_sha": LEO_SHA,
         "pagantes": len(integrated), "clusters_preenchidos": int(integrated.cluster.notna().sum()),
         "personas_preenchidas": int(integrated.persona.notna().sum()), "coerencia": tests,
@@ -162,7 +162,7 @@ def main():
         "novatos_assinatura_90_dias_ou_mais": long_nov,
         "uplift_estimado": False, "fila_operacional_aprovada": False}
     assert before == {k: sha(p) for k, p in inputs.items()}
-    (PROC / "manifesto_validacao.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False))
+    (PROC / "manifesto_validacao.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({k: v for k, v in manifest.items() if k != "hashes_entradas"}, indent=2, ensure_ascii=False))
 
 

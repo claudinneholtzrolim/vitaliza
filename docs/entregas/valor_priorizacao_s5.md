@@ -17,21 +17,21 @@ Atualização de responsabilidade em 03/11/2026: John assumiu a frente anteriorm
 Com os arquivos do data room na estrutura já definida no README, executar na raiz:
 
 ```sh
-.venv/bin/python src/preparar_diagnostico_s5.py
-.venv/bin/python src/valor_priorizacao_s5.py
-.venv/bin/python -m unittest discover -s tests -v
+python src/preparar_diagnostico_s5.py
+python src/valor_priorizacao_s5.py
+python -m unittest discover -s tests -v
 ```
 
 As duas primeiras etapas geram as bases e os textos da frente financeira. A preparação inicial tinha 16 testes; com a revisão de Kiril e a integração, a suíte passa a 28. Para complementar com personas, primeiro reproduzir os segmentos conforme a [conferência técnica](conferencia_personas_kiril_s5.md) e depois executar:
 
 ```sh
-.venv/bin/python src/complementar_entregas_personas_s5.py
+python src/complementar_entregas_personas_s5.py
 ```
 
 O complemento gera uma base integrada separada, acrescenta a leitura por persona ao relatório e à síntese financeira e inclui contexto na síntese diagnóstica de John. Para exportar o PDF atualizado no macOS, com Swift instalado, executar após o complemento:
 
 ```sh
-swift src/exportar_valor_s5.swift
+python src/exportar_valor_s5.py
 ```
 
 | Artefato local | Finalidade |
@@ -71,4 +71,4 @@ Foram preenchidos os vínculos entre segmento, persona e valor; geradas as tabel
 
 A preparação econômica, seus critérios e a integração descritiva com segmentos/personas estão disponíveis para revisão. A priorização individual exige elegibilidade, risco, efeito incremental estimado e custo real de IA. Os PRs de clusterização e personas dependem de aprovação. Receita da carteira não é LTV nem retorno de campanha. Cenários de meses adicionais e limiares de uplift não são previsões. O experimento de agosto testa push e e-mail; não demonstra automaticamente o efeito de WhatsApp ou CS.
 
-A incorporação à `main` depende de revisão e de uma aprovação, conforme o fluxo do repositório. Código desta frente: [`src/valor_priorizacao_s5.py`](../../src/valor_priorizacao_s5.py), [`src/exportar_valor_s5.swift`](../../src/exportar_valor_s5.swift). Decisões: [`decisoes.md`](../../decisoes.md). Testes: [`tests/test_valor_priorizacao_s5.py`](../../tests/test_valor_priorizacao_s5.py).
+A incorporação à `main` depende de revisão e de uma aprovação, conforme o fluxo do repositório. Código desta frente: [`src/valor_priorizacao_s5.py`](../../src/valor_priorizacao_s5.py), [`src/exportar_valor_s5.py`](../../src/exportar_valor_s5.py). Decisões: [`decisoes.md`](../../decisoes.md). Testes: [`tests/test_valor_priorizacao_s5.py`](../../tests/test_valor_priorizacao_s5.py).

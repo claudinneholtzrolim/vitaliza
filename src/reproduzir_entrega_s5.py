@@ -13,7 +13,7 @@ STEPS=[['preparar_diagnostico_s5.py'],['checagens_qualidade_s5.py'],
        ['levantar_personas_s5.py'],['calcular_risco_janela_s5.py'],
        ['conferir_12_registros_s5.py'],['conferir_96_registros_s5.py'],
        ['revisar_personas_kiril_s5.py','--amostras-seeds'],
-       ['complementar_entregas_personas_s5.py']]
+       ['complementar_entregas_personas_s5.py'],['exportar_valor_s5.py']]
 
 def main():
     env=os.environ.copy()

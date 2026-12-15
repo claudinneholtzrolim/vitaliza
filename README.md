@@ -156,7 +156,7 @@ Para reproduzir, depois da preparação de John: `python src/clusterizacao_s5.py
 
 ## Checagens de Claudinne — Semana 5
 
-A entrega de Claudinne recebeu revisão técnica: regras e fórmulas das bases derivadas conferidas, com 14.753 pagantes preservados e alertas separados de erros comprovados. [Método, resultados e ajustes da revisão](docs/entregas/qualidade_claudinne_s5.md). Após a preparação de John: `python src/checagens_qualidade_s5.py`. Flags individuais e resumo ficam em `dados/processados/s5_claudinne/`, fora do Git. A versão revisada permanece sujeita à revisão autoral e do grupo.
+A entrega de Claudinne recebeu revisão técnica: regras e fórmulas das bases derivadas conferidas, com 14.753 pagantes preservados e alertas separados de erros comprovados. [Método, resultados e ajustes da revisão](docs/entregas/qualidade_metodologia_s5.md). Após a preparação de John: `python src/checagens_qualidade_s5.py`. Flags individuais e resumo ficam em `dados/processados/s5_claudinne/`, fora do Git. A versão revisada permanece sujeita à revisão autoral e do grupo.
 
 ## Pacote coletivo da Semana 5
 

@@ -214,7 +214,7 @@ Código: `notebooks/05_temporalidade_uso_mensal.ipynb`. O dicionário não avisa
 
 ### Revisão das checagens de Claudinne — 07/11/2026
 
-Autoria original de Claudinne; ajustes técnicos por Codex a pedido de John. Detalhes em `docs/entregas/qualidade_claudinne_s5.md`.
+Autoria original de Claudinne; ajustes técnicos por Codex a pedido de John. Detalhes em `docs/entregas/qualidade_metodologia_s5.md`.
 
 | Data | Arquivo | Dimensão | Problema | Decisão | Critério | Linhas afetadas | Quem |
 |---|---|---|---|---|---|---|---|

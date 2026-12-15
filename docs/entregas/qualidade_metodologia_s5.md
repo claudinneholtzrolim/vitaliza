@@ -1,24 +1,24 @@
 # Qualidade dos dados e metodologia da S5
 
-Frente de Claudinne. Base de trabalho: a preparação de John incorporada pelo PR #4 (`dados/processados/s5_john/`). Código: [`src/checagens_qualidade_s5.py`](../../src/checagens_qualidade_s5.py). Decisões: [`decisoes.md`](../../decisoes.md#qualidade-e-metodologia-de-claudinne--s5-04112026).
+Documento único de qualidade de dados da S5. Base de trabalho: a preparação incorporada pelo PR #4 (`dados/processados/s5_john/`). Código: [`src/checagens_qualidade_s5.py`](../../src/checagens_qualidade_s5.py). Decisões: [`decisoes.md`](../../decisoes.md#qualidade-e-metodologia-de-claudinne--s5-04112026).
 
 ## Resumo
 
-A base de clusterização dos 14.753 pagantes está consistente e pode ser usada: 14 regras de consistência e 9 recálculos de fórmula, feitos em todas as linhas, deram zero divergência. Os riscos para as conclusões estão em quatro escolhas de método:
+A base de clusterização dos 14.753 pagantes está consistente e pode ser usada: 14 regras de consistência e 8 fórmulas complementares, testadas em todas as linhas, deram zero divergência. Nenhum dos 14.753 pagantes é excluído: ausências estruturais e limiares exploratórios viram marcações para interpretação, não erros. Os riscos para as conclusões estão em quatro escolhas de método:
 
 1. **Inativos pagantes.** 759 assinantes (5,1%) não treinaram em 90 dias e têm `proporcao_video_90d` vazia. Se entrarem no algoritmo, formam um cluster artificial. Proposta: segmento definido por regra, fora do agrupamento.
 2. **Variáveis redundantes.** Treinos, minutos e dias ativos têm correlação de Spearman de 0,95 a 0,99. Se as três entrarem, o volume de uso pesa três vezes na distância.
 3. **Escala e assimetria.** Minutos, tempo de assinatura e dias desde o último treino têm cauda longa. Sem log e padronização, poucos extremos definem os grupos.
 4. **Risco sem desfecho.** A base é um retrato do corte, sem quem saiu depois. O risco de cada segmento é hipótese apoiada no diagnóstico histórico, não previsão.
 
-Achados novos, fora do `decisoes.md` até aqui: `sistema` com grafias diferentes (3.665 linhas, 24,8%) e 189 anuais por influenciador ainda em R$ 239,90 depois do primeiro ano.
+Achados novos desta frente: `sistema` com grafias diferentes (3.665 linhas, 24,8%) e 189 anuais por influenciador ainda em R$ 239,90 depois do primeiro ano. Este último, os 292 × 296 chargebacks e as 42 assinaturas anteriores ao cadastro estão tratados na seção [Pendências de qualidade (#19)](../../decisoes.md#pendências-de-qualidade-19-13122026) do `decisoes.md`.
 
 ## Conferência pelos critérios de avaliação
 
 | Critério | Evidência | Situação | O que falta |
 |---|---|---|---|
 | Completude | Matriz provisória plano × canal × engajamento (16 combinações), totais e elegibilidade das ofertas | Parcial | Trocar o engajamento pelos clusters e acrescentar a ação |
-| Consistência | População, percentuais e bases monetárias reconciliados com o enunciado; receita após taxas separada da contribuição; números de John recalculados de forma independente | Atende, com ressalva | Decidir o preço de renovação dos 189 anuais em R$ 239,90 |
+| Consistência | População, percentuais e bases monetárias reconciliados com o enunciado; receita após taxas separada da contribuição; números de John recalculados de forma independente | Atende, com ressalva | Aprovar a proposta da #19: renovação dos 189 anuais projetada a R$ 299,90 |
 | Validade | Sinais de risco tratados como associação; a única fonte causal é a campanha sorteada de 10/08 | Parcial | Comparar as variáveis de uso entre os quatro grupos da campanha |
 | Reprodutibilidade | Script versionado, sementes fixas, ponte de filtros, 16 testes de John | Atende na base tratada | Conferir 3 registros contra `atividades.parquet` |
 | Viabilidade | Limites mensais de orçamento, WhatsApp, CS e ofertas contra o tamanho dos grupos | Parcial | Custo real de IA, ainda não cotado |
@@ -76,7 +76,7 @@ Conferência independente da frente de valor de John:
 
 **Duas definições de inatividade.** John usa "sem treino em setembro" (1.702); esta frente usa "sem treino em 90 dias" (759). Os 759 estão todos dentro dos 1.702 e valem R$ 13,3 mil de contribuição mensal. Proposta para o relatório: "inativos há 90 dias" (759) e "inativos recentes" (943).
 
-**Ressalva.** Pelo enunciado, R$ 239,90 vale só no primeiro ano do anual por influenciador. 189 assinantes com mais de 365 dias de assinatura ainda têm R$ 239,90 como última cobrança, todos vindos de influenciador. Manter a tarifa observada é defensável para descrever a carteira; para projetar a renovação, o enunciado indica R$ 299,90 (cerca de R$ 945/mês a mais na receita bruta equivalente).
+**Ressalva.** Pelo enunciado, R$ 239,90 vale só no primeiro ano do anual por influenciador. 189 assinantes com mais de 365 dias de assinatura ainda têm R$ 239,90 como última cobrança, todos vindos de influenciador. Nos dados, o cupom se repete na 1ª renovação em 230 de 264 casos, mas nenhuma 3ª cobrança anual tem cupom. Proposta (#19): manter a tarifa observada para descrever a carteira e projetar a próxima renovação a R$ 299,90 (R$ 11.340 bruto e R$ 10.096,92 líquido por ano, cerca de R$ 945/mês bruto).
 
 ### Reprodutibilidade: ponte de filtros
 
@@ -135,7 +135,7 @@ Uso baixo, renovação desligada e tempo sem treinar indicam quem tende a sair, 
 | Consistência | Problema | BI mensal diverge do detalhe | 5.542 pagantes | BI fora dos clusters | Ver Limitações |
 | Consistência | Problema | Renovação: eventos × retrato | 5 + 1.112 | Fontes separadas; fora dos clusters | Só descritivo |
 | Consistência | Problema | **Novo:** `sistema` com grafias diferentes | 3.665 (24,8%) | Padronizar em minúsculas (android 7.475, ios 7.278) | Cortes por sistema sem grupos partidos |
-| Consistência | Problema | **Novo:** anual por influenciador em R$ 239,90 após o 1º ano | 189 | Pendente com John | Projeção de valor, não clusters |
+| Consistência | Problema | **Novo:** anual por influenciador em R$ 239,90 após o 1º ano | 189 | Projeção a R$ 299,90 (proposta na #19) | Projeção de valor, não clusters |
 | Completude | Problema | `nivel` vazio, sem ser opcional | 1.029 (7,0%) | "Não informado" | Fora do algoritmo |
 | Completude | Problema | `dias_planejados_semana` vazio | 1.491 (10,1%) | "Não informado" | Fora do algoritmo |
 | Completude | Problema | Objetivo pseudo-vazio | 4.441 (30,1%) | `objetivo_sem_conteudo` | Objetivo declarado serve pouco às personas |
@@ -160,6 +160,22 @@ Regras e fórmulas foram testadas em todas as linhas (a lista completa está em 
 | u_c5a24d55 | Mensal, Google Play | 6 × 1 | 267,6 × 41 | 9 × 1 | BI capta 1 de 6; padrão das 5.542 divergências |
 
 Nos três, o cadastro confirma o teste de 7 dias (129 − 122, 577 − 570, 610 − 603) e a receita líquida bate com a tabela de taxas. A fonte independente confirma a contagem na maioria dos casos e mostra que o BI subconta minutos de forma sistemática. A causa não está no dicionário: pergunta em aberto.
+
+## Alertas, não erros
+
+Os limiares abaixo marcam casos para olhar, sem excluir ninguém. Nenhum deles comprova erro de registro.
+
+| Marcação | Pessoas | Leitura |
+|---|---:|---|
+| Média por treino acima de 300 min em 90 dias | 12 | Média alta; não identifica sessões individuais |
+| 40 ou mais treinos em 30 dias | 46 | Volume alto, plausível (máx. 62 treinos em 29 dias ativos) |
+| União dos dois alertas (`revisar = 1`) | 58 | 0,39% da base |
+| Minutos em 30 dias acima do p99 | 147 | Limite relativo à amostra |
+| Minutos em 90 dias acima do p99 | 148 | Limite relativo à amostra |
+| Mais treinos que dias de assinatura | 395 | Treinos do teste grátis; fora de `revisar` |
+| Tickets pendentes maiores que tickets abertos em 90 dias | 730 | Janelas diferentes: ticket antigo ainda pendente |
+
+A checagem interrompe a execução se encontrar duplicata, chave inválida, cobertura diferente entre as duas bases, domínio desconhecido, valor obrigatório ausente ou divergência em colunas compartilhadas. Igualdade de conjuntos de `user_id`, sozinha, não detectaria duplicatas.
 
 ## Tratamentos recomendados para a clusterização
 
@@ -203,9 +219,10 @@ Propostas a Leonardo, que decide a seleção final. Nenhuma remove linhas: os 14
 
 - [ ] Até 08/11: conferir 3 registros contra `atividades.parquet` (pedido abaixo).
 - [ ] Leonardo: confirmar os 759 fora do algoritmo e o conjunto de variáveis.
-- [ ] John: padronizar `sistema` e decidir o preço de renovação dos 189 anuais em R$ 239,90.
+- [ ] John: padronizar `sistema`.
+- [ ] Grupo: aprovar as propostas da #19 (chargebacks, cadastro, renovação dos 189 anuais).
 - [ ] Comparar as variáveis de uso entre os quatro grupos da campanha de 10/08.
-- [ ] Revisar os 451 casos `revisar = 1` de `dados/processados/s5_claudinne/qualidade_flags.csv`.
+- [ ] Revisar os 58 casos `revisar = 1` de `dados/processados/s5_claudinne/qualidade_flags.csv`.
 - [ ] Cotar o custo de IA e incluí-lo no orçamento de R$ 40.000/mês.
 
 ```
@@ -224,4 +241,8 @@ Pronto quando: os 3 registros batem, ou cada diferença tem explicação registr
 ```sh
 python src/preparar_diagnostico_s5.py   # gera as bases de John
 python src/checagens_qualidade_s5.py    # reproduz todos os números desta frente
+python src/pendencias_qualidade_s5.py   # pendências da #19
+python -m unittest discover -s tests -v
 ```
+
+Saídas fora do Git: `dados/processados/s5_claudinne/qualidade_flags.csv` (uma linha por assinante) e `resumo_qualidade.json`.

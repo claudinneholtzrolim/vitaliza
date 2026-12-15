@@ -32,7 +32,7 @@ ORDEM = list(NOMES.values())
 # Nomes decididos na issue 15 (decisoes.md); os CSVs antigos seguem com os rótulos de NOMES, que outros scripts leem.
 NOMES_DECIDIDOS = {0: "Distantes", 1: "Engajados em vídeo", 2: "Engajados ao ar livre", 3: "Recém-chegados"}
 # Os treinos começam em três blocos (5h–9h, 11h–13h e 17h–21h); os cortes ficam nos intervalos vazios entre eles.
-PERIODOS = ["manhã (5h–10h)", "almoço (11h–14h)", "fim do dia (17h–22h)"]
+PERIODOS = ["manhã (5h–9h59)", "almoço (11h–13h59)", "fim do dia (17h–21h59)"]
 CORTES = [0, 10, 16, 24]
 HORAS_DOS_PERIODOS = [*range(5, 10), *range(11, 14), *range(17, 22)]
 EMPATE = "empate entre períodos"

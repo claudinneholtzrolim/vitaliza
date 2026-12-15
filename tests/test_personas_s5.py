@@ -134,7 +134,7 @@ class HabitosTest(unittest.TestCase):
             columns=["user_id", "ts", "tipo"])
         v["ts"] = pd.to_datetime(v["ts"])
         h = habitos(v)
-        self.assertEqual(h.loc["x", "periodo"], "manhã (5h–10h)")
+        self.assertEqual(h.loc["x", "periodo"], "manhã (5h–9h59)")
         self.assertEqual(h.loc["y", "periodo"], EMPATE)
         self.assertAlmostEqual(h.loc["x", "fim_de_semana"], 1 / 3)
         self.assertEqual(h.loc["y", "fim_de_semana"], 0)

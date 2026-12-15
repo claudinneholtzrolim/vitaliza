@@ -98,11 +98,12 @@ def historical_panel(intervals: pd.DataFrame, usage: pd.DataFrame) -> pd.DataFra
     return panel
 
 
-def clean_activities(a: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+def clean_activities(a: pd.DataFrame, *, corte_historico=None) -> tuple[pd.DataFrame, dict]:
     a = a.copy()
     a["ts"] = timestamps(a.inicio)
     garmin = a.origem.eq("garmin")
     a.loc[garmin, "ts"] -= pd.Timedelta(hours=3)
+    limite = CUT if corte_historico is None else corte_historico
     a["tipo_original"] = a.tipo
     a["tipo"] = a.tipo.replace(TYPE_MAP)
     a["duracao_invalida"] = a.duracao_min.le(0) | a.duracao_min.isna()
@@ -114,7 +115,10 @@ def clean_activities(a: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         "tipos_padronizados": int(a.tipo_original.isin(TYPE_MAP).sum()),
         "duracao_invalida": int(a.duracao_invalida.sum()), "distancia_incompativel_ritmo": int(incompatible.sum()),
         "distancia_alta_nao_avaliavel_ritmo": int(unevaluable.sum()), "distancia_invalida": int(a.distancia_invalida.sum()),
-        "fora_corte": int((a.ts.isna() | a.ts.ge(CUT) | a.ts.lt("2026-01-01")).sum())}
+        "fora_corte": int((a.ts.isna() | a.ts.ge(limite) | a.ts.lt("2026-01-01")).sum())}
+    if corte_historico is not None:
+        # Um treino futuro no relógio não pode excluir uma cópia anterior ao corte.
+        a = a[a.ts.lt(limite)]
     # Preserve original spelling for conservative copy matching, reproducing notebook 06.
     key = ["user_id", "tipo_original", "duracao_min"]
     app = a[a.origem.eq("app")]
@@ -123,7 +127,7 @@ def clean_activities(a: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     pairs = pairs[(pairs.ts_app - pairs.ts_relogio).abs().le(pd.Timedelta(minutes=5))]
     assert pairs.atividade_id_app.is_unique and pairs.atividade_id_relogio.is_unique
     stats["copias_app_removidas"] = pairs.atividade_id_app.nunique()
-    a = a[~a.atividade_id.isin(pairs.atividade_id_app) & a.ts.ge("2026-01-01") & a.ts.lt(CUT)].copy()
+    a = a[~a.atividade_id.isin(pairs.atividade_id_app) & a.ts.ge("2026-01-01") & a.ts.lt(limite)].copy()
     # Invalid distance never enters clustering; invalid duration stays flagged but not in usage aggregates.
     a.loc[a.distancia_invalida, "distancia_km"] = np.nan
     a["video"] = a.tipo.isin(VIDEO)

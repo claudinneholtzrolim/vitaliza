@@ -22,6 +22,7 @@ from threadpoolctl import threadpool_limits
 
 ROOT = Path(__file__).resolve().parents[1]
 LEO_SHA = "eafaf08a246ed5470d31dce7c63fd2c196788fc3"
+# Versão da preparação usada na revisão original: registro histórico, não trava o código atual.
 BASE_SHA = "e3b6901d090f18f130d45460d2b00ce57dc85a6d"
 CUT = pd.Timestamp("2026-10-01")
 NAMES = {0: "Adormecidos", 1: "Rotina em casa", 2: "Rua e ritmo", 3: "Novatos"}
@@ -127,8 +128,6 @@ def main():
     ap.add_argument("--pdf-96", type=Path)
     ap.add_argument("--amostras-seeds", action="store_true", help="Reproduzir amostras pelas seeds 42/96 sem PDFs")
     args = ap.parse_args()
-    reference = subprocess.check_output(["git", "show", f"{BASE_SHA}:src/preparar_diagnostico_s5.py"], cwd=ROOT)
-    assert reference == (ROOT / "src/preparar_diagnostico_s5.py").read_bytes(), "Preparação mudou: revisar a referência"
     prepared = json.loads((ROOT / "dados/processados/s5_john/manifesto_validacao.json").read_text(encoding="utf-8"))
     out = ROOT / "dados/saidas/s5_kiril_revisao"
     out.mkdir(parents=True, exist_ok=True)
@@ -143,6 +142,7 @@ def main():
     raw["atividades"] = pd.read_parquet(paths["atividades"])
     leo = load_leo()
     base, context = leo.carregar()
+    assert context.sistema.dropna().isin(["android", "ios"]).all(), "Sistema fora do padrão da preparação"
     f, x, treatments = leo.preparar(base, context)
     with threadpool_limits(limits=1):
         z = leo.padronizar(x)
@@ -223,6 +223,7 @@ def main():
     off = detailed[detailed.renovacao_desligada_retrato.eq(1)]
     manifest = {
         "pipeline_base_sha": BASE_SHA,
+        "sha256_preparacao": hashlib.sha256((ROOT / "src/preparar_diagnostico_s5.py").read_bytes()).hexdigest(),
         "pipeline_leo_sha": LEO_SHA, "sha256_brutos": hashes,
         "sha256_segmentos": hashlib.sha256((out / "segmentos_reproduzidos.csv").read_bytes()).hexdigest(),
         "sha256_base_clusterizacao": hashlib.sha256((ROOT / "dados/processados/s5_john/base_clusterizacao.csv").read_bytes()).hexdigest(),

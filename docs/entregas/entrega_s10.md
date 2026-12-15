@@ -30,7 +30,7 @@ A regressão ordenou melhor o risco pela AUC. No limiar atual, concentrou mais e
 
 A regra de vencimento abrangeu quase todas as expirações. O modelo ajuda a ordenar o risco quando há capacidade para contatar apenas parte da base. Para os anuais, o aniversário aproxima a data de renovação.
 
-Os 736 alertas em Adormecidos e os 736 em Novatos são uma coincidência de contagem. A recontagem dos 14.753 perfis distintos, pelo mesmo limiar, produziu 736 de 2.783 Adormecidos (26,4%) e 736 de 2.862 Novatos (25,7%). A regra do piloto aplica o filtro de persona Novatos depois do limiar.
+Os 736 alertas em Distantes e os 736 em Recém-chegados são uma coincidência de contagem. A recontagem dos 14.753 perfis distintos, pelo mesmo limiar, produziu 736 de 2.783 Distantes (26,4%) e 736 de 2.862 Recém-chegados (25,7%). A regra do piloto aplica o filtro de persona Recém-chegados depois do limiar.
 
 ## Limites materiais
 

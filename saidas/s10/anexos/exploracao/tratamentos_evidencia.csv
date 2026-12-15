@@ -1,0 +1,20 @@
+variavel,tratamento,linhas_afetadas,numero_chave,arquivo_evidencia
+taxa_dias_ativos_90d,taxa pela exposição,2784,mediana_bruta_exposicao_menor_90=13.000; mediana_bruta_exposicao_90=22.000; mediana_taxa_exposicao_menor_90=0.319; mediana_taxa_exposicao_90=0.244,variavel_taxa_dias_ativos_90d.svg
+posts_por_90d,taxa pela exposição,2784,mediana_bruta_exposicao_menor_90=1.000; mediana_bruta_exposicao_90=1.000; mediana_taxa_exposicao_menor_90=1.464; mediana_taxa_exposicao_90=1.000,variavel_posts_por_90d.svg
+variacao_treinos_30d,tendência neutra (0) com menos de 60 dias,1938,positivas_incompletas_pct=88.03; positivas_demais_pct=42.82; mediana_incompletas=6.000; mediana_demais=0.000,variavel_variacao_treinos_30d.svg
+recencia_dias,ausente = 273 dias (sem treino em 2026),177,valor_imputado=273; mediana_observada=2.700,variavel_recencia_dias.svg
+min_por_treino_90d,ausente = mediana (zero treino em 90d),759,mediana_imputada=43.424; mediana_antes=43.424; mediana_depois=43.424,variavel_min_por_treino_90d.svg
+proporcao_video_90d,ausente = mediana (zero treino em 90d),759,mediana_imputada=0.283; mediana_antes=0.283; mediana_depois=0.283,variavel_proporcao_video_90d.svg
+min_por_treino_90d,log1p,14753,skew_antes=8.839; skew_depois=2.299,variavel_min_por_treino_90d.svg
+recencia_dias,log1p,14753,skew_antes=4.393; skew_depois=1.095,variavel_recencia_dias.svg
+posts_por_90d,log1p,14753,skew_antes=1.877; skew_depois=0.037,variavel_posts_por_90d.svg
+seguidores_corte,log1p,14753,skew_antes=1.105; skew_depois=-0.086,variavel_seguidores_corte.svg
+tempo_assinatura_dias,log1p,14753,skew_antes=2.133; skew_depois=-0.899,variavel_tempo_assinatura_dias.svg
+taxa_dias_ativos_90d,corte nos percentis 1 e 99,146,p1=0.000; p99=0.656; abaixo_p1=0; acima_p99=146,variavel_taxa_dias_ativos_90d.svg
+min_por_treino_90d,corte nos percentis 1 e 99 após log1p,296,p1=3.392; p99=4.730; abaixo_p1=148; acima_p99=148,variavel_min_por_treino_90d.svg
+recencia_dias,corte nos percentis 1 e 99 após log1p,138,p1=0.113; p99=5.613; abaixo_p1=138; acima_p99=0,variavel_recencia_dias.svg
+variacao_treinos_30d,corte nos percentis 1 e 99,261,p1=-14.000; p99=13.000; abaixo_p1=122; acima_p99=139,variavel_variacao_treinos_30d.svg
+proporcao_video_90d,corte nos percentis 1 e 99,0,p1=0.000; p99=1.000; abaixo_p1=0; acima_p99=0,variavel_proporcao_video_90d.svg
+posts_por_90d,corte nos percentis 1 e 99 após log1p,148,p1=0.000; p99=2.134; abaixo_p1=0; acima_p99=148,variavel_posts_por_90d.svg
+seguidores_corte,corte nos percentis 1 e 99 após log1p,102,p1=0.000; p99=1.946; abaixo_p1=0; acima_p99=102,variavel_seguidores_corte.svg
+tempo_assinatura_dias,corte nos percentis 1 e 99 após log1p,250,p1=1.386; p99=7.663; abaixo_p1=102; acima_p99=148,variavel_tempo_assinatura_dias.svg

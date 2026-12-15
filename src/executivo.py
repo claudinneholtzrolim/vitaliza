@@ -34,6 +34,8 @@ PENDENCIAS = ROOT / "dados" / "processados" / "s5_pendencias" / "resumo.json"
 CAMPANHA = ROOT / "saidas" / "s5" / "campanha_segmentos"
 S10 = ROOT / "saidas" / "s10" / "anexos" / "resultados_agregados.json"
 EVIDENCIA = ROOT / "saidas" / "s10" / "anexos" / "exploracao"
+RETRATO = ROOT / "dados" / "saidas" / "s5_kiril" / "retrato_segmentos.csv"
+CHURN_VALOR = ROOT / "dados" / "saidas" / "s5_churn_valor"
 GRAFICOS = SAIDA / "graficos"
 rl_config.invariant = 1  # PDF igual a cada execução, sem data de criação
 
@@ -113,6 +115,10 @@ def carregar():
     cham = pd.read_csv(EVIDENCIA / "chamados_evidencia.csv", encoding="utf-8")
     d["chamados"] = {(linha.bloco, linha.chave): float(linha.valor) for linha in cham.itertuples()}
 
+    retrato = pd.read_csv(RETRATO, encoding="utf-8")
+    d["retrato"] = retrato.set_index("indicador").drop(columns="pergunta")
+    d["churn_seg"] = pd.read_csv(CHURN_VALOR / "churn_setembro_por_segmento.csv", encoding="utf-8").set_index("segmento")
+    d["valor_seg"] = pd.read_csv(CHURN_VALOR / "valor_renovacao_por_segmento.csv", encoding="utf-8").set_index("segmento")
     d["campanha"] = None
     if (CAMPANHA / "efeito_uso_vs_controle.csv").exists():
         d["campanha"] = {
@@ -207,7 +213,7 @@ def secao_segmentos(d):
         f"mas as fronteiras entre eles são suaves (silhueta de {br(c['silhueta'], 2)}). "
         "Eles descrevem tendências da carteira, não tipos fechados de pessoa; vídeo indica o meio de treino, não que a pessoa treina em casa."
     )
-    linhas.append(pendente(23, "retrato de cada segmento a partir das pessoas (onboarding, objetivos, atividade social)."))
+    linhas.extend(retratos(d))
 
     camp = d["campanha"]
     if camp is None:
@@ -227,6 +233,41 @@ def secao_segmentos(d):
     return linhas
 
 
+TIPOS = ["caminhada", "corrida", "forca", "funcional", "hiit", "pedal", "yoga"]
+NOME_TIPO = {"forca": "força", "hiit": "HIIT", "yoga": "ioga"}
+PERIODO = {"manhã": "de manhã", "almoço": "no almoço", "fim do dia": "no fim do dia"}
+TEMAS = ["companhia / social", "desempenho", "estética / peso", "mente / bem-estar", "saúde clínica"]
+
+
+def retratos(d):
+    r = d["retrato"]
+    linhas = ["**Quem são, pelo que fazem e pelo que disseram no cadastro:**"]
+    itens = []
+    for chave, (nome, _) in SEGMENTOS.items():
+        v = lambda indicador: float(r.loc[indicador, nome])
+        tipos = sorted(TIPOS, key=lambda t: -v(f"{t}, parcela média por pessoa, %"))[:2]
+        periodos = {k: v(f"período predominante: {k} ({faixa}), %") for k, faixa in [
+            ("manhã", "5h–9h59"), ("almoço", "11h–13h59"), ("fim do dia", "17h–21h59")]} if any(
+            "5h–9h59" in i for i in r.index) else {k: v(next(i for i in r.index if i.startswith(f"período predominante: {k}"))) for k in PERIODO}
+        periodo = max(periodos, key=periodos.get)
+        tema = max(TEMAS, key=lambda t: v(f"tema: {t}, % das respostas com conteúdo"))
+        itens.append(
+            f"- **{nome}:** {' e '.join(NOME_TIPO.get(t, t) for t in tipos)} são os treinos mais comuns; "
+            f"{pct(periodos[periodo])} treinam mais {PERIODO[periodo]}. "
+            f"{pct(v('plano: anual, %'))} estão no plano anual e a mediana de assinatura é de {br(v('dias de assinatura, mediana'))} dias. "
+            f"No cadastro, o tema mais citado é {tema} ({pct(v(f'tema: {tema}, % das respostas com conteúdo'))} das respostas com conteúdo)."
+        )
+    linhas.append("\n".join(itens))
+    rc = SEGMENTOS[3][0]
+    linhas.append(
+        f"Os {rc} vêm mais de influenciadores ({pct(float(r.loc['aquisição: influenciador, %', rc]))}, contra "
+        f"{pct(min(float(r.loc['aquisição: influenciador, %', n]) for n, _ in list(SEGMENTOS.values())[:3]))} a "
+        f"{pct(max(float(r.loc['aquisição: influenciador, %', n]) for n, _ in list(SEGMENTOS.values())[:3]))} nos demais), "
+        f"e {pct(float(r.loc['menos de 90 dias, %', rc]))} deles assinam há menos de 90 dias."
+    )
+    return linhas
+
+
 def secao_implicacoes(d):
     return [
         "## 4. O que cada segmento muda para a Vitaliza",
@@ -239,14 +280,47 @@ def secao_churn_valor(d):
     camp = s10["campanha"]
     des, ctl = camp["desafio"], camp["controle"]
     teste = s10["teste"]
-    return [
+    linhas = [
         "## 5. Churn e valor por segmento",
-        pendente(27, "churn, renovação desligada e contribuição por segmento, com os totais batendo com os pagantes e com o churn de setembro."),
+    ]
+    churn, valor = d["churn_seg"], d["valor_seg"]
+    dist = SEGMENTOS[0][0]
+    linhas.append(
+        f"**Os {dist} concentram a saída e a renovação desligada; os engajados concentram o valor.** "
+        f"Em setembro, {pct(churn.loc[0, 'churn_setembro_pct'], 1)} dos {dist} saíram, mais que o dobro da média "
+        f"({pct(100 * churn.expiracoes.sum() / churn.pagantes_inicio.sum(), 1)}), e {pct(valor.loc[0, 'renovacao_desligada_pct'], 0)} "
+        f"dos que restaram estavam com a renovação desligada no corte. Os dois grupos engajados somam "
+        f"{pct(valor.loc[1, 'participacao_contribuicao_pct'] + valor.loc[2, 'participacao_contribuicao_pct'], 0)} da contribuição mensal."
+    )
+    tabela = [
+        "| Segmento | Churn em setembro | Renovação desligada no corte | Contribuição por mês | Parte da contribuição |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for chave, (nome, _) in SEGMENTOS.items():
+        c, v = churn.loc[chave], valor.loc[chave]
+        tabela.append(
+            f"| **{nome}** | {pct(c.churn_setembro_pct, 1)} ({br(c.expiracoes)} de {br(c.pagantes_inicio)}) "
+            f"| {pct(v.renovacao_desligada_pct, 1)} ({br(v.renovacao_desligada)}) | {reais(v.contribuicao_equivalente_mes)} "
+            f"| {pct(v.participacao_contribuicao_pct, 1)} |"
+        )
+    tabela.append(
+        f"| **Total** | {pct(100 * churn.expiracoes.sum() / churn.pagantes_inicio.sum(), 2)} ({br(churn.expiracoes.sum())} de {br(churn.pagantes_inicio.sum())}) "
+        f"| {pct(100 * valor.renovacao_desligada.sum() / valor.pagantes.sum(), 1)} ({br(valor.renovacao_desligada.sum())}) "
+        f"| {reais(valor.contribuicao_equivalente_mes.sum())} | 100,0% |"
+    )
+    linhas.append("\n".join(tabela))
+    linhas.append("![Churn de setembro por segmento](graficos/04_churn_segmento.svg)")
+    linhas.append(
+        "O segmento de setembro usa só o comportamento até 31/08, para não classificar quem saiu pelo que fez depois. "
+        "A contribuição desconta as taxas de canal e o custo de servir de R$ 4,20 por pessoa."
+    )
+    linhas += [
         "**Prever quem vai sair já funciona; saber o que faz a pessoa ficar ainda não.** "
         f"Um modelo simples identificou {br(teste['acertos'])} das {br(teste['saidas'])} saídas de agosto e setembro com {br(teste['alertas'])} alertas "
         f"(AUC de {br(teste['auc'], 2)}). Mas, na campanha de agosto, a taxa de saída em 30 dias do desafio ({pct(100 * des['mean'], 2)}) "
         f"não se distinguiu da do controle ({pct(100 * ctl['mean'], 2)}). Prever o risco não mostra que um contato evita a saída.",
     ]
+    return linhas
 
 
 def secao_acao(d):
@@ -327,7 +401,29 @@ def grafico_segmentos(d):
     return desenho
 
 
+def grafico_churn_segmento(d):
+    churn = d["churn_seg"]
+    desenho = Drawing(500, 190)
+    desenho.add(String(10, 172, "Churn em setembro de 2026 (%), por segmento", fontName="Vera", fontSize=11, fillColor=TEXTO))
+    barras = VerticalBarChart()
+    barras.x, barras.y, barras.width, barras.height = 40, 30, 440, 125
+    barras.data = [[float(churn.loc[k, "churn_setembro_pct"]) for k in SEGMENTOS]]
+    barras.bars[0].fillColor = VERDE
+    barras.categoryAxis.categoryNames = [SEGMENTOS[k][0] for k in SEGMENTOS]
+    barras.categoryAxis.labels.fontName = barras.valueAxis.labels.fontName = "Vera"
+    barras.categoryAxis.labels.fontSize = barras.valueAxis.labels.fontSize = 8
+    barras.valueAxis.valueMin = 0
+    barras.valueAxis.labelTextFormat = lambda v: br(v, 0)
+    barras.barLabelFormat = lambda v: br(v, 1)
+    barras.barLabels.fontName = "Vera"
+    barras.barLabels.fontSize = 8
+    barras.barLabels.nudge = 7
+    desenho.add(barras)
+    return desenho
+
+
 GRAFICOS_POR_ARQUIVO = {
+    "04_churn_segmento.svg": grafico_churn_segmento,
     "01_churn_mensal.svg": grafico_churn_mensal,
     "02_churn_uso_anterior.svg": grafico_uso_anterior,
     "03_segmentos.svg": grafico_segmentos,

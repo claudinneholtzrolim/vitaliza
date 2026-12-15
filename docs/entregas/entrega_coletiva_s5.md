@@ -7,9 +7,7 @@ Grupo 01. Corte analítico: **30/09/2026**, limite exclusivo de dados temporais 
 - [Apresentação executiva, três slides](../../saidas/s5/Vitaliza_S5_Executivo_v2.pptx).
 - [Relatório executivo, cinco páginas](../../saidas/s5/Vitaliza_S5_Relatorio_Executivo.pdf).
 - [Quatro cartões de persona](../../saidas/s5/Vitaliza_S5_Cartoes_Personas.pdf).
-- Documentação: [segmentação](clusterizacao_s5.md), [personas](personas_s5.md), [qualidade de Claudinne](qualidade_claudinne_s5.md), [conferências](conferencia_personas_kiril_s5.md), [integração e valor](integracao_personas_s5.md) e [revisão final](revisao_final_s5.md).
-
-O pacote atende ao conteúdo identificado nas orientações de aula: análise exploratória, bases consolidadas, histórico de saídas, segmentação, documentação reproduzível e síntese executiva. Inclui cartões de persona e relatório executivo, formatos também mencionados na trilha de negócios. A rubrica e o prazo exatos na plataforma não foram confirmados: o acesso disponível recebeu restrição institucional. Não houve submissão ao curso; John determinou preparar apenas o GitHub.
+- [Segmentação](clusterizacao_s5.md), [qualidade dos dados](qualidade_metodologia_s5.md), [valor e priorização](valor_priorizacao_s5.md) e [validação e limites](revisao_final_s5.md).
 
 ## Diagnóstico
 
@@ -24,7 +22,7 @@ São 14.753 pagantes em quatro segmentos. A descrição de cada um, com os limit
 
 A segmentação usa oito dimensões observadas, sem desfecho de saída. Silhueta próxima de 0,169: baixa separação entre grupos. A estabilidade de reamostragem é alta, sem demonstrar estabilidade longitudinal. Nomes descrevem tendências, sem substituir medidas individuais. Renovação desligada é sinal observado, não expiração ou probabilidade calibrada.
 
-Os quatro nomes são rótulos de trabalho, sem subdivisão dos Adormecidos. A decisão do grupo sobre nomes e subdivisão está pendente ([issue 15](https://github.com/leonardomoraesmendes/vitaliza/issues/15)). Hipóteses de ação ficam para teste; nenhum contato foi realizado.
+Os quatro segmentos são Distantes, Engajados em vídeo, Engajados ao ar livre e Recém-chegados. O grupo manteve os Distantes como um segmento único na [issue #15](https://github.com/leonardomoraesmendes/vitaliza/issues/15). As ações propostas são hipóteses para teste.
 
 ## Qualidade e valor
 
@@ -44,12 +42,8 @@ python -m pip install -r requirements.txt
 python src/reproduzir_entrega_s5.py
 ```
 
-O comando executa preparação, checagens, finanças, segmentação, levantamentos, conferências, integração e testes. As amostras de 12 e 96 são reproduzidas por seeds 42/96, sem necessidade dos PDFs originais. `git clone` comum preserva o commit histórico de referência usado na revisão; clone raso pode não contê-lo.
+O comando gera as bases, a análise financeira, a segmentação e os perfis, e executa os testes. Use um clone com o histórico completo para que os conferidores encontrem o commit de referência.
 
-PDFs podem ser regenerados com `python src/exportar_pacote_s5.py` (o `reportlab` já está em `requirements.txt`). O PPTX é editável e acompanha a entrega. A correção visual e a rastreabilidade são registradas na revisão final.
+Para regenerar os PDFs, execute `python src/exportar_pacote_s5.py`. O PPTX é editável.
 
 As bases individuais, amostras, textos de cadastro e relatórios de comparação ficam em `dados/`, ignorado no Git. O pacote público contém apenas documentos agregados, código e testes. Não se publica a lista de pessoas de cada segmento.
-
-## Autoria
-
-Leonardo: segmentação. Kiril + Claude: personas, classificador e conferidores. Claudinne: checagens. John: preparação, diagnóstico e valor. Codex: revisão técnica e consolidação por solicitação de John. Revisão delegada não equivale a aceite autoral de cada colega nem a revisão independente formal do GitHub.

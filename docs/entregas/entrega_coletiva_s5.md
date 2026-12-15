@@ -22,7 +22,7 @@ São 14.753 pagantes em quatro segmentos. A descrição de cada um, com os limit
 
 A segmentação usa oito dimensões observadas, sem desfecho de saída. Silhueta próxima de 0,169: baixa separação entre grupos. A estabilidade de reamostragem é alta, sem demonstrar estabilidade longitudinal. Nomes descrevem tendências, sem substituir medidas individuais. Renovação desligada é sinal observado, não expiração ou probabilidade calibrada.
 
-Os quatro nomes são rótulos de trabalho, sem subdivisão dos Adormecidos. A decisão do grupo sobre nomes e subdivisão está pendente ([issue 15](https://github.com/leonardomoraesmendes/vitaliza/issues/15)). Hipóteses de ação ficam para teste; nenhum contato foi realizado.
+Os quatro segmentos são Distantes, Engajados em vídeo, Engajados ao ar livre e Recém-chegados. O grupo manteve os Distantes como um segmento único na [issue #15](https://github.com/leonardomoraesmendes/vitaliza/issues/15). As ações propostas são hipóteses para teste.
 
 ## Qualidade e valor
 

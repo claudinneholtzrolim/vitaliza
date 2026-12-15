@@ -250,7 +250,7 @@ def feature_dictionary(features, clustercols):
         "plano": ("eventos + semente anterior ao log", "Plano do pagante no corte; validado como constante por conta nesta base."),
         "canal_cobranca": ("eventos + semente anterior ao log", "Canal de pagamento no corte; categoria, não escala numérica."),
         "canal_aquisicao": ("usuarios", "Canal atribuído no cadastro; não confundir com canal de cobrança."),
-        "sistema": ("usuarios", "Sistema registrado no retrato; sem histórico de troca."),
+        "sistema": ("usuarios", "Sistema na data do retrato, em minúsculas e sem espaços externos."),
         "tempo_assinatura_dias": ("intervalos de assinatura", "Dias inteiros entre início do período pago e limite exclusivo; controlar exposição."),
         "tempo_cadastro_dias": ("usuarios", "Dias inteiros desde cadastro; negativo é marcado como ausente."),
         "dias_desde_ultimo_treino_2026": ("atividades tratadas", "Dias decimais desde último treino válido em 2026; ausente não significa zero nem abandono."),
@@ -343,7 +343,6 @@ def main():
         timestamps(sub_users.inicio).lt(timestamps(sub_users.data_cadastro).dt.normalize()))
     quality_check("onboarding","Validade","dias preenchidos sem extração inequívoca entre 1 e 7",
         raw["onboarding"].dias_por_semana.notna() & intended_days(raw["onboarding"].dias_por_semana).isna())
-    quality=pd.concat([quality,pd.DataFrame(extra)],ignore_index=True)
     completeness.to_csv(proc/"completude_por_coluna.csv", index=False)
     filters = []
     def step(source, rule, df): filters.append({"fonte":source, "etapa":rule, "linhas":len(df)})
@@ -424,6 +423,13 @@ def main():
     friends=friends[timestamps(friends.desde).lt(CUT) & ~friends.seguidor_id.isin(testids) & ~friends.seguido_id.isin(testids)]
     step("amizades","relações no corte sem contas de teste nas duas pontas",friends)
     features=make_features(current,u,usage,act,scoped["onboarding"],scoped["feed_posts"],friends,scoped["tickets_suporte"],pay,e,a)
+    sistema_original = features["sistema"].astype("string")
+    features["sistema"] = sistema_original.str.strip().str.lower()
+    quality_check(
+        "usuarios", "Consistência", "sistema: grafia normalizada na base de pagantes no corte",
+        sistema_original.ne(features["sistema"]).fillna(False),
+    )
+    quality = pd.concat([quality, pd.DataFrame(extra)], ignore_index=True)
     # Observation-only behavioural features for clustering. Outcome/renewal intent and financial values are separate.
     clustercols=["user_id","tempo_assinatura_dias","treinos_30d","minutos_30d","dias_ativos_30d","treinos_90d","minutos_90d",
         "dias_ativos_90d","proporcao_video_90d","dias_desde_ultimo_treino_2026","sem_treino_observado_2026",

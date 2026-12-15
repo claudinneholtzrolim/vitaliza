@@ -1,107 +1,109 @@
-# Personas dos pagantes da Vitaliza — versão revisada
+# Personas dos pagantes da Vitaliza — Grupo 01
 
-**Autoria das personas, nomes provisórios, hipóteses e propostas de ação: Kiril + Claude — Grupo 01.**
-Revisão técnica e reprodução das conferências: John Neto (apoio de Codex), em 07/11/2026.
-Clusterização de Leonardo; preparação da base e frente financeira de John.
-Versão de trabalho S5 revisada tecnicamente por Codex por delegação explícita de John. Esse aceite técnico não representa assinatura autoral adicional de Kiril ou dos demais colegas. A integração à main obedece à revisão exigida pelo GitHub.
-
-## Escopo e evidência
+## Escopo
 
 Retrato dos 14.753 pagantes ativos em 30/09/2026; limite exclusivo 01/10/2026, Brasília.
-Os quatro perfis abaixo descrevem comportamento observado. Nomes e interpretações são provisórios.
-As medidas das tabelas foram reproduzidas nas bases locais. A classificação temática das motivações foi reexecutada
-a partir do código publicado em `src/personas_regras_s5.py` e `src/levantar_personas_s5.py`: é uma reexecução do
-código do próprio rascunho, não uma verificação independente.
-Método, versões, conferências e limites: [relatório da revisão](conferencia_personas_kiril_s5.md).
+Os quatro segmentos descrevem comportamento observado. Os nomes foram decididos pelo grupo em 13/12/2026
+([decisoes.md](../../decisoes.md), issue 15).
 
-## Quatro personas
+| Etapa | Restam |
+|---|---:|
+| Assinaturas no arquivo bruto | 32.643 |
+| Ativas no retrato de 01/10/2026 | 14.813 |
+| Pagantes ativos no corte, sem as 60 contas de teste | 14.753 |
 
-| Indicador | Adormecidos | Rotina em casa | Rua e ritmo | Novatos |
-|---|---:|---:|---:|---:|
-| Segmento de Leonardo | Distantes (0) | Engajados em casa (1) | Engajados ao ar livre (2) | Recém-chegados (3) |
-| Pagantes | 2.783 | 4.315 | 4.793 | 2.862 |
-| Participação na base | 18,9% | 29,2% | 32,5% | 19,4% |
-| Dias com treino em 90 dias, mediana | 2 | 24 | 26 | 14 |
-| Dias ativos / exposição, mediana | 0,022 | 0,267 | 0,300 | 0,324 |
-| Dias desde o último treino, mediana | 36,8 | 2,2 | 1,7 | 1,8 |
-| Proporção de treinos em vídeo, mediana | 16,7% | 85,7% | 19,2% | 26,7% |
-| Minutos por treino, mediana | 46,0 | 41,5 | 47,9 | 43,3 |
-| Tempo de assinatura, mediana em dias | 338 | 334 | 361 | 38 |
-| Plano anual | 91,8% | 51,7% | 53,5% | 39,4% |
-| Renovação automática desligada, retrato de 01/10 | 57,5% | 7,6% | 4,8% | 3,3% |
-| Pessoas com renovação desligada | 1.599 | 329 | 228 | 94 |
-| Proxy líquida mensal equivalente | R$ 63.337,65 | R$ 122.295,46 | R$ 134.466,95 | R$ 85.439,26 |
-| Com ticket aberto nos últimos 90 dias | 3,3% | 3,5% | 3,3% | 6,2% |
-| Seguidores, média | 1,9 | 2,0 | 2,1 | 0,2 |
+Os 14.753 foram reconstruídos pelos eventos de assinatura no corte e conciliados ao retrato: são as mesmas pessoas.
 
-As quatro proxies somam R$ 405.539,32; as renovações desligadas somam 2.250.
-Proxy = última cobrança aprovada antes do corte, anual dividida por 12, menos a taxa do método.
-Não desconta estornos, chargebacks ou custo de servir. Não mede receita contábil, LTV,
-perda futura garantida nem valor incremental de contato.
-Proporção de vídeo e recência usam apenas valores observados nas medianas; ausências não viram zero.
-Exposição = mínimo entre 90 e dias inteiros desde o cadastro + 1.
+## Retratos dos segmentos
 
-### Adormecidos — “pagou e parou”
+| Segmento | Chave no código | Pagantes | Participação |
+|---|---:|---:|---:|
+| Distantes | 0 | 2.783 | 18,9% |
+| Engajados em vídeo | 1 | 4.315 | 29,2% |
+| Engajados ao ar livre | 2 | 4.793 | 32,5% |
+| Recém-chegados | 3 | 2.862 | 19,4% |
+| **Total** | | **14.753** | **100%** |
 
-**Medido:** mediana de 2 dias com treino em 90; 27,3% sem nenhum treino nessa janela.
-91,8% estão no anual. Entre os 1.599 com renovação desligada, 1.577 são anuais;
-a proxy líquida mensal desse subconjunto é R$ 34.837,16, cerca de 55% do segmento.
-Renovação desligada não foi usada no agrupamento; sua concentração é uma associação descritiva.
+### Como ler
 
-**Hipóteses de Kiril:** uma meta de desempenho ou evento pode ter passado; o período anual
-pode permitir que a baixa utilização persista antes de uma decisão de renovação.
+- **Treino:** atividades de 03/07 a 30/09/2026, com o fuso corrigido, sem as cópias do app e só com duração válida. "Em vídeo" reúne força, funcional, HIIT e ioga. "Por semana" conta os dias desde o cadastro, até 90.
+- **Mediana e média:** frequência, último treino, duração, vídeo e tempo de assinatura usam a mediana (o valor do meio), para que poucos casos extremos não puxem o número. Tipo de treino e fim de semana usam a média da parcela de cada pessoa, porque só a média soma 100% entre os tipos. A duração é a média de minutos de cada pessoa e, depois, a mediana do segmento.
+- **Quando:** vale o horário de início. O período de cada pessoa é o que ela mais usa: manhã (5h–9h59), almoço (11h–13h59) ou fim do dia (17h–21h59). Há empate quando os períodos mais usados têm a mesma contagem. Nenhum treino desses pagantes começa fora dessas faixas. Os Distantes entram aqui só com os 2.024 que treinaram na janela.
+- **Plano e canais:** como constam no retrato do corte.
+- **Objetivo declarado:** classificado por palavras-chave sobre cerca de 35 frases-modelo, sem revisão manual. Cada resposta recebe um tema; "meta com data" (verão, casamento, viagem, prova) é marcada à parte e não soma com os temas. O texto é do cadastro, pode ser antigo e não comprova a motivação atual.
+- Percentuais arredondados a uma casa decimal; a soma pode diferir de 100% em 0,1.
 
-**Ações candidatas de Kiril:** avaliar pausa de até 60 dias e plano personalizado.
-Uma eventual prioridade exige risco, efeito incremental da ação, valor e capacidade do CRM.
-Algumas pessoas podem reagir negativamente ao contato; isso deve ser investigado no objetivo 6.
+### Distantes
 
-**Cenário de aniversário, sem data de renovação confirmada:** 439 pessoas desse subconjunto
-têm aniversário do início da assinatura entre 01/10 e 29/11/2026. A proxy soma **R$ 9.539,30**,
-corrigindo os R$ 9,8 mil do rascunho. O cenário supera os 300 atendimentos mensais de CS
-caso se tente concentrar todos no mesmo mês; a janela abrange partes de dois meses.
-O histórico disponível não confirma a próxima renovação dessas pessoas.
+*Treinam pouco ou nada.*
 
-### Rotina em casa — “o vídeo que virou hábito”
+| Pergunta | Resposta |
+|---|---|
+| Como treinam | Medianas: 2 dias com treino em 90 (0,2 por semana), último treino há 36,8 dias, 46,0 min por treino, 16,7% em vídeo · sem nenhum treino: 27,3% |
+| Que treino fazem | Média por pessoa: corrida 46,5% · caminhada 16,3% · força 9,8% · HIIT 9,3% · pedal 8,7% · ioga 5,5% · funcional 3,9% |
+| Quando treinam | manhã 52,6% · almoço 7,3% · fim do dia 33,2% · empate 7,0% · fim de semana: 30,4% dos treinos |
+| Plano | anual 91,8% · mensal 8,2% |
+| Onde pagam | Google Play 35,9% · App Store 33,1% · cartão no site 22,5% · Pix 8,5% |
+| Por onde chegaram | orgânico 32,0% · Meta Ads 18,3% · indicação 14,8% · influenciador 14,2% · Google Ads 11,6% · parceria corporativa 9,1% |
+| Há quanto tempo assinam | mediana de 338 dias · menos de 90 dias 3,2% · de 90 a 364 dias 53,3% · de 1 a 2 anos 30,0% · 2 anos ou mais 13,5% |
+| O que declararam querer | 70,0% responderam com conteúdo. Entre elas: desempenho 31,5% · saúde clínica 20,2% · estética / peso 17,8% · companhia / social 14,8% · mente / bem-estar 8,4% · não classificado 7,3%. Meta com data: 27,5% |
 
-**Medido:** mediana de 24 dias de treino em 90; 85,7% de vídeo na mediana e 41,5 minutos
-por treino. A proporção com renovação desligada é 7,6%; esse indicador não é uma previsão de churn.
-O nome de Kiril interpreta a predominância de vídeo; a base não confirma que o treino ocorreu em casa.
+Metade dos Distantes treinou em no máximo 2 dias nos últimos 90, e 27,3% não treinaram nenhuma vez. Quem treina faz sobretudo corrida e caminhada, e é o único segmento em que a manhã é o período mais comum. No plano anual estão 91,8%, e metade assina há 338 dias ou mais. No cadastro, é o segmento que mais fala em desempenho (31,5%) e em meta com data (27,5%). O nome não significa ausência total: 72,7% registraram ao menos um treino na janela.
 
-**Hipótese de Kiril:** o vídeo pode apoiar uma rotina de bem-estar.
+### Engajados em vídeo
 
-**Ações candidatas de Kiril:** testar conteúdo do app por push ou e-mail. A hipótese de que
-desconto custaria receita sem benefício adicional precisa de avaliação de efeito incremental.
+*Treinam cerca de duas vezes por semana, principalmente por vídeo.*
 
-### Rua e ritmo — “corre e pedala de rotina”
+| Pergunta | Resposta |
+|---|---|
+| Como treinam | Medianas: 24 dias com treino em 90 (1,9 por semana), último treino há 2,2 dias, 41,5 min por treino, 85,7% em vídeo · sem nenhum treino: 0,0% |
+| Que treino fazem | Média por pessoa: força 29,5% · HIIT 27,0% · ioga 17,2% · caminhada 14,2% · funcional 11,4% · corrida 0,7% |
+| Quando treinam | manhã 39,6% · almoço 9,2% · fim do dia 50,2% · empate 1,0% · fim de semana: 28,7% dos treinos |
+| Plano | anual 51,7% · mensal 48,3% |
+| Onde pagam | App Store 36,5% · Google Play 33,9% · cartão no site 19,7% · Pix 9,9% |
+| Por onde chegaram | orgânico 32,7% · Meta Ads 16,1% · indicação 15,7% · influenciador 14,2% · parceria corporativa 10,9% · Google Ads 10,3% |
+| Há quanto tempo assinam | mediana de 334 dias · menos de 90 dias 6,6% · de 90 a 364 dias 47,7% · de 1 a 2 anos 30,1% · 2 anos ou mais 15,6% |
+| O que declararam querer | 69,4% responderam com conteúdo. Entre elas: saúde clínica 27,0% · mente / bem-estar 25,0% · companhia / social 17,7% · estética / peso 15,6% · desempenho 7,7% · não classificado 7,1%. Meta com data: 16,5% |
 
-**Medido:** maior segmento e maior proxy líquida mensal total; mediana de 26 dias de treino
-em 90, 19,2% de vídeo e 47,9 minutos por treino. Tempo de assinatura mediano de 361 dias;
-4,8% com renovação desligada.
+Treinam em 24 dias de cada 90, com 41,5 minutos por treino (mediana). Força, HIIT, ioga e funcional são a maior parte dos treinos, e 50,2% treinam mais no fim do dia. No plano anual estão 51,7%. No cadastro, mente e bem-estar aparece em 25,0% das respostas, contra 8,4% a 11,8% nos demais, e desempenho em 7,7%, contra 24,0% a 31,5%. O nome descreve o tipo de treino: a base não mostra onde ele acontece.
 
-**Hipótese de Kiril:** desafios e metas de ritmo podem ser relevantes; os indicadores descritivos
-não demonstram que essas ofertas retenham mais assinantes.
+### Engajados ao ar livre
 
-**Ações candidatas de Kiril:** avaliar conteúdo pertinente e frequência de contato comedida,
-considerando efeito incremental e custo.
+*Treinam cerca de duas vezes por semana, principalmente ao ar livre.*
 
-### Novatos — “chegaram há pouco, ainda sem rede”
+| Pergunta | Resposta |
+|---|---|
+| Como treinam | Medianas: 26 dias com treino em 90 (2,1 por semana), último treino há 1,7 dias, 47,9 min por treino, 19,2% em vídeo · sem nenhum treino: 0,0% |
+| Que treino fazem | Média por pessoa: corrida 47,4% · caminhada 19,5% · pedal 13,8% · força 6,7% · HIIT 6,2% · ioga 3,9% · funcional 2,6% |
+| Quando treinam | manhã 38,7% · almoço 9,6% · fim do dia 51,1% · empate 0,5% · fim de semana: 28,7% dos treinos |
+| Plano | anual 53,5% · mensal 46,5% |
+| Onde pagam | App Store 39,0% · Google Play 32,2% · cartão no site 19,1% · Pix 9,8% |
+| Por onde chegaram | orgânico 32,3% · Meta Ads 16,7% · indicação 15,6% · influenciador 15,1% · Google Ads 10,7% · parceria corporativa 9,6% |
+| Há quanto tempo assinam | mediana de 361 dias · menos de 90 dias 5,2% · de 90 a 364 dias 45,3% · de 1 a 2 anos 31,0% · 2 anos ou mais 18,5% |
+| O que declararam querer | 70,8% responderam com conteúdo. Entre elas: desempenho 26,4% · saúde clínica 26,1% · companhia / social 17,1% · estética / peso 14,5% · mente / bem-estar 10,6% · não classificado 5,3%. Meta com data: 20,3% |
 
-**Medido:** assinatura mediana de 38 dias, 60,6% no mensal e maior mediana de frequência
-relativa dos quatro grupos. Média de 0,2 seguidores; 26,7% vieram por influenciador,
-contra 14,2% a 15,1% nos demais. Tickets em 6,2%, contra 3,3% a 3,5% nos demais.
-A tendência de treino tem janela incompleta em 63,0% do grupo.
-O nome descreve a tendência central: 492 integrantes (17,2%) têm pelo menos 90 dias de assinatura.
-Não usar a persona como substituta da data individual de início ou da elegibilidade de onboarding.
+É o maior segmento. Treinam em 26 dias de cada 90, com 47,9 minutos por treino (mediana), sobretudo corrida, caminhada e pedal, e 51,1% treinam mais no fim do dia. São os que assinam há mais tempo: metade há 361 dias ou mais, e 18,5% há dois anos ou mais. No cadastro, os temas mais citados são desempenho (26,4%) e saúde clínica (26,1%).
 
-**Hipóteses de Kiril:** a rede pequena pode refletir uma fase inicial; uma aquisição associada
-a metas passageiras pode ter retenção diferente. Ambas precisam de avaliação longitudinal.
+### Recém-chegados
 
-**Ações candidatas de Kiril:** avaliar mensagens de primeira meta, rotina e construção de rede.
-Não há efeito de retenção demonstrado para essas ações nesta entrega.
+*Assinantes recentes, metade há até 38 dias.*
 
-## Cadastro e motivações
+| Pergunta | Resposta |
+|---|---|
+| Como treinam | Medianas: 14 dias com treino em 90 (2,3 por semana), último treino há 1,8 dias, 43,3 min por treino, 26,7% em vídeo · sem nenhum treino: 0,0% |
+| Que treino fazem | Média por pessoa: corrida 35,5% · caminhada 15,9% · força 14,6% · HIIT 13,5% · ioga 8,4% · pedal 6,2% · funcional 5,8% |
+| Quando treinam | manhã 40,6% · almoço 8,8% · fim do dia 48,3% · empate 2,3% · fim de semana: 27,8% dos treinos |
+| Plano | anual 39,4% · mensal 60,6% |
+| Onde pagam | App Store 36,0% · Google Play 33,6% · cartão no site 21,2% · Pix 9,3% |
+| Por onde chegaram | orgânico 27,4% · influenciador 26,7% · Meta Ads 14,7% · indicação 13,5% · parceria corporativa 8,9% · Google Ads 8,8% |
+| Há quanto tempo assinam | mediana de 38 dias · menos de 90 dias 82,8% · de 90 a 364 dias 16,9% · de 1 a 2 anos 0,3% · 2 anos ou mais 0,0% |
+| O que declararam querer | 69,1% responderam com conteúdo. Entre elas: desempenho 24,0% · saúde clínica 23,1% · estética / peso 21,7% · companhia / social 12,2% · mente / bem-estar 11,8% · não classificado 7,2%. Meta com data: 27,0% |
 
-| Indicador descritivo | Adormecidos | Rotina em casa | Rua e ritmo | Novatos |
+Metade assina há até 38 dias. O nome vale para o centro do grupo, não para cada pessoa: 492 (17,2%) assinam há 90 dias ou mais. Pela proporção dos dias desde o cadastro, treinam em cerca de 2,3 dias por semana, contra 0,2 a 2,1 nos demais. Os tipos mais frequentes são corrida, caminhada, força e HIIT. São os que mais escolhem o plano mensal (60,6%) e os que mais chegam por influenciador (26,7%, contra 14,2% a 15,1% nos demais). Têm em média 0,2 seguidor no app, contra 1,9 a 2,1 nos demais. No cadastro, lideram em estética e peso (21,7%), e meta com data aparece em 27,0% das respostas.
+
+## Cadastro
+
+| Indicador descritivo | Distantes | Engajados em vídeo | Engajados ao ar livre | Recém-chegados |
 |---|---:|---:|---:|---:|
 | Idade mediana, anos | 46,7 | 47,5 | 47,1 | 46,4 |
 | Mulheres / homens | 49,7% / 45,2% | 49,1% / 46,4% | 50,9% / 44,6% | 49,1% / 45,8% |
@@ -113,75 +115,144 @@ Não há efeito de retenção demonstrado para essas ações nesta entrega.
 Percentuais usam todos os integrantes de cada segmento; sexo ausente não é redistribuído.
 Idade = dias entre nascimento interpretável e limite de 01/10, divididos por 365,25;
 datas ausentes (764 pagantes) são excluídas da mediana. Idades fora de 14 a 90 anos (133 pessoas) **não** são excluídas.
-O rascunho as excluía e mostrava 47,0 para Rua e ritmo (47,04); sem o filtro dá 47,1 (47,11). Os demais segmentos não mudam.
 Sexo foi normalizado pelas grafias F/Fem/feminino e M/Masc/masculino; sistema por minúsculas.
 Essas características são descritivas: não se afirma igualdade estatística entre segmentos.
 
 As diferenças de cadastro são pequenas: idade mediana entre 46,4 e 47,5 anos e mulheres entre 49,1% e 50,9%.
-A exceção é a aquisição por influenciador nos Novatos (26,7%, contra 14,2% a 15,1% nos demais).
-Por isso as personas se distinguem pelo comportamento de uso e pela motivação declarada, não por perfil demográfico.
+A exceção é a aquisição por influenciador nos Recém-chegados (26,7%, contra 14,2% a 15,1% nos demais).
+Por isso os segmentos se distinguem pelo comportamento de uso e pela motivação declarada, não por perfil demográfico.
 
-**Leitura temática do objetivo declarado no cadastro** (código em `src/personas_regras_s5.py` e `src/levantar_personas_s5.py`):
+## Hipóteses e ações candidatas
 
-| Persona | Respostas com conteúdo (denominador) | Leitura de destaque | Não classificadas |
-|---|---:|---|---:|
-| Adormecidos | 1.947 | Desempenho 31,5%; meta com data 27,5% | 7,3% |
-| Rotina em casa | 2.994 | Mente/bem-estar 25,0%; saúde clínica 27,0%; desempenho 7,7% | 7,1% |
-| Rua e ritmo | 3.393 | Desempenho 26,4%; saúde clínica 26,1% | 5,3% |
-| Novatos | 1.978 | Estética/peso 21,7%; meta com data 27,0% | 7,2% |
+Nada aqui foi testado; são pontos de partida para decidir o que fazer com cada segmento.
 
-Regras de leitura:
+### Distantes
 
-- Cada resposta recebe **um** tema principal, o primeiro que casar na ordem companhia/social, mente/bem-estar,
-  saúde clínica, desempenho, estética/peso. Os percentuais de tema somam 100% entre as respostas com conteúdo
-  (incluindo as não classificadas, em geral por erro de digitação).
-- O denominador exclui respostas nulas e sem conteúdo (de 29% a 31% de cada segmento).
-- **Meta com data** (verão, casamento, formatura, viagem, prova) é um sinalizador à parte: pode coexistir com
-  qualquer tema e por isso não soma com os percentuais de tema.
-- A classificação é por palavras-chave sobre cerca de 35 frases-modelo do cadastro e deve ser revista pelo grupo.
-  O cadastro pode ser antigo e seu texto não comprova a motivação atual.
+**Hipóteses:** uma meta de desempenho ou evento pode ter passado; o período anual
+pode permitir que a baixa utilização persista antes de uma decisão de renovação.
+
+**Ações candidatas:** avaliar pausa de até 60 dias e plano personalizado.
+Uma eventual prioridade exige risco, efeito incremental da ação, valor e capacidade do CRM.
+Algumas pessoas podem reagir negativamente ao contato; isso deve ser investigado no objetivo 6.
+
+### Engajados em vídeo
+
+**Hipótese:** o vídeo pode apoiar uma rotina de bem-estar.
+
+**Ações candidatas:** testar conteúdo do app por push ou e-mail. A hipótese de que
+desconto custaria receita sem benefício adicional precisa de avaliação de efeito incremental.
+
+### Engajados ao ar livre
+
+**Hipótese:** desafios e metas de ritmo podem ser relevantes; os indicadores descritivos
+não demonstram que essas ofertas retenham mais assinantes.
+
+**Ações candidatas:** avaliar conteúdo pertinente e frequência de contato comedida,
+considerando efeito incremental e custo.
+
+### Recém-chegados
+
+**Hipóteses:** a rede pequena pode refletir uma fase inicial; uma aquisição associada
+a metas passageiras pode ter retenção diferente. Ambas precisam de avaliação longitudinal.
+
+**Ações candidatas:** avaliar mensagens de primeira meta, rotina e construção de rede.
+Não há efeito de retenção demonstrado para essas ações.
 
 ## Campanha de agosto: descrição de cliques
 
-Tabela reproduzida no subconjunto da campanha que permanecia pagante em 30/09.
+Subconjunto da campanha que permanecia pagante em 30/09.
 Cada célula mostra cliques / destinatários da mensagem e a respectiva taxa;
 o controle não recebeu mensagem e não integra esse denominador.
 
-| Persona | Conteúdo | Cupom | Desafio |
+| Segmento | Conteúdo | Cupom | Desafio |
 |---|---:|---:|---:|
-| Adormecidos | 100 / 675 (14,8%) | 125 / 698 (17,9%) | 81 / 643 (12,6%) |
-| Rotina em casa | 165 / 1.071 (15,4%) | 176 / 1.020 (17,3%) | 151 / 1.100 (13,7%) |
-| Rua e ritmo | 168 / 1.178 (14,3%) | 185 / 1.215 (15,2%) | 181 / 1.191 (15,2%) |
-| Novatos | 49 / 305 (16,1%) | 40 / 264 (15,2%) | 48 / 275 (17,5%) |
+| Distantes | 100 / 675 (14,8%) | 125 / 698 (17,9%) | 81 / 643 (12,6%) |
+| Engajados em vídeo | 165 / 1.071 (15,4%) | 176 / 1.020 (17,3%) | 151 / 1.100 (13,7%) |
+| Engajados ao ar livre | 168 / 1.178 (14,3%) | 185 / 1.215 (15,2%) | 181 / 1.191 (15,2%) |
+| Recém-chegados | 49 / 305 (16,1%) | 40 / 264 (15,2%) | 48 / 275 (17,5%) |
 
 Clique mede atenção. A seleção dos sobreviventes em setembro e os segmentos calculados depois
 da campanha impedem usar esta tabela como estimativa causal de retenção. Para o objetivo 6,
 é necessário avaliar a população originalmente sorteada, incluir o controle, reconstruir o desfecho
 e usar características anteriores ao tratamento.
 
+## Valor e renovação por segmento
+
+| Segmento | Pagantes | Proxy líquida/mês | Custo de servir/mês | Contribuição equivalente/mês |
+|---|---:|---:|---:|---:|
+| Distantes | 2.783 | R$ 63.337,65 | R$ 11.688,60 | R$ 51.649,05 |
+| Engajados em vídeo | 4.315 | R$ 122.295,46 | R$ 18.123,00 | R$ 104.172,46 |
+| Engajados ao ar livre | 4.793 | R$ 134.466,95 | R$ 20.130,60 | R$ 114.336,35 |
+| Recém-chegados | 2.862 | R$ 85.439,26 | R$ 12.020,40 | R$ 73.418,86 |
+| **Total** | **14.753** | **R$ 405.539,32** | **R$ 61.962,60** | **R$ 343.576,72** |
+
+Custo de servir: R$ 4,20 por pessoa por mês. A contribuição é uma aproximação descritiva, com o
+anual dividido por 12, sem estornos, chargebacks, LTV ou receita futura garantida.
+
+| Segmento | Renovação desligada, retrato de 01/10 | Contribuição mensal equivalente desse grupo |
+|---|---:|---:|
+| Distantes | 1.599 | R$ 28.121,36 |
+| Engajados em vídeo | 329 | R$ 6.553,22 |
+| Engajados ao ar livre | 228 | R$ 4.445,20 |
+| Recém-chegados | 94 | R$ 2.346,92 |
+
+Os Engajados ao ar livre concentram o maior valor total; os Distantes, a renovação desligada. Isso abre
+perguntas de investigação e não ordena pessoas para contato. Renovação desligada não é expiração
+nem probabilidade de saída.
+
+**Renovação nos Distantes:** Entre os 1.599 com renovação desligada, 1.577 são anuais;
+a proxy líquida mensal desse subconjunto é R$ 34.837,16, cerca de 55% do segmento.
+Renovação desligada não foi usada no agrupamento; sua concentração é uma associação descritiva.
+
+**Cenário de aniversário, sem data de renovação confirmada:** 439 pessoas desse subconjunto
+têm aniversário do início da assinatura entre 01/10 e 29/11/2026. A proxy soma **R$ 9.539,30**.
+O cenário supera os 300 atendimentos mensais de CS
+caso se tente concentrar todos no mesmo mês; a janela abrange partes de dois meses.
+O histórico disponível não confirma a próxima renovação dessas pessoas.
+
+**Efeito mínimo para o contato se pagar**, em pontos percentuais de retenção, supondo 3 meses pagos
+adicionais, sem oferta e sem custo de IA. Cálculo: custo do contato ÷ (contribuição média mensal × 3).
+
+| Segmento | Push + e-mail, R$ 0,01 | WhatsApp, R$ 0,40 | CS, R$ 18 |
+|---|---:|---:|---:|
+| Distantes | 0,02 p.p. | 0,72 p.p. | 32,33 p.p. |
+| Engajados em vídeo | 0,01 p.p. | 0,55 p.p. | 24,85 p.p. |
+| Engajados ao ar livre | 0,01 p.p. | 0,56 p.p. | 25,15 p.p. |
+| Recém-chegados | 0,01 p.p. | 0,52 p.p. | 23,39 p.p. |
+
+Não são efeitos estimados. Qualquer contato precisa de valor incremental positivo depois de contato,
+oferta e IA, elegibilidade verificada e respeito aos limites: R$ 40 mil, 1.500 WhatsApps e 300
+atendimentos de CS por mês, e um push por pessoa por semana. Não contatar continua sendo uma opção.
+
+## Briefings de comunicação
+
+Rascunhos para usar depois da decisão de contato. A mensagem não usa o nome do segmento, não afirma
+motivo pessoal inferido, não cita saúde e não anuncia oferta sem elegibilidade confirmada.
+
+| Segmento | Tema | Exemplo de mensagem a revisar | Condição |
+|---|---|---|---|
+| Distantes | Retomada sem pressão | “Quer ajustar sua rotina de treinos? Explore as opções do app e escolha um próximo passo que faça sentido para você.” | Não constranger pelo pouco uso; pausa só com elegibilidade validada e efeitos explicados |
+| Engajados em vídeo | Sessões guiadas e continuidade | “Que tal escolher uma sessão guiada para esta semana? Veja as opções de força, funcional e ioga no app.” | Não presumir local, objetivo de saúde ou frequência diária |
+| Engajados ao ar livre | Meta de treino ao ar livre | “Escolha uma meta para o próximo treino de caminhada, corrida ou pedal e acompanhe seu registro no app.” | Não inferir localização nem prometer melhora de desempenho |
+| Recém-chegados | Descoberta do app e primeiro objetivo | “Explore os recursos do app e escolha um objetivo de treino para começar sua rotina.” | Linguagem de entrada só com antiguidade verificada; não usar para os 492 assinantes antigos |
+
 ## Limites e decisões pendentes
 
-- Segmentos exploratórios no retrato do corte. Silhueta 0,169 indica baixa separação;
-  estabilidade por reamostragem foi reproduzida (ARI médio 0,990; mínimo 0,984).
-  Isso não demonstra estabilidade ao longo do tempo nem valida os nomes das personas.
-- Conferências automatizadas das mesmas 108 pessoas: 1.836 comparações concordantes,
-  dentro das tolerâncias. Revisão técnica delegada e conferências por recálculo concluídas; não são certificação humana independente.
-- Para a S5, John delegou a revisão e adota os quatro nomes de trabalho, sem subdivisão dos Adormecidos. Ações continuam hipóteses para teste.
+- Segmentos exploratórios no retrato do corte. Silhueta 0,169 indica baixa separação; os grupos
+  são estáveis por reamostragem (ARI médio 0,990; mínimo 0,984). Isso não demonstra estabilidade
+  ao longo do tempo nem valida os nomes dos segmentos.
+- Os Distantes não são subdivididos (decisão de 13/12/2026).
+- A tendência de treino tem janela incompleta em 63,0% dos Recém-chegados.
 - A integração à priorização por valor deve usar a chave local do segmento; bases individuais
   e listas de contato permanecem fora do repositório público.
-- A classificação temática é por palavras-chave e foi reexecutada pelo mesmo código do rascunho; uma revisão
-  das categorias semânticas não é afirmada. Os percentuais são uma descrição do classificador, fora das conclusões executivas.
 - A próxima renovação não deve ser inferida apenas do aniversário de início da assinatura.
-- [Complemento às entregas dependentes](integracao_personas_s5.md): compatibilidade conferida,
-  contribuição por persona, integração financeira e briefings condicionais de comunicação.
 
-## Proveniência
+## Reprodução
 
-Origem autoral: `Personas Vitaliza – rascunho.pdf`, enviado por John, com reunião indicada para
-07/11/2026. Os dois sumários de conferência de Kiril estão referenciados no relatório técnico.
-Os PDFs originais foram preservados localmente; esta versão pública contém apenas agregados,
-interpretações atribuídas e pendências. Nenhum identificador ou texto individual foi incorporado.
-
-Código de reprodução das tabelas de cadastro, motivações e campanha, e do cenário de aniversários:
-`src/levantar_personas_s5.py`, `src/calcular_risco_janela_s5.py` e `src/personas_regras_s5.py`
-(testes em `tests/test_personas_s5.py`).
+| O que gera | Código |
+|---|---|
+| Segmentos | `src/clusterizacao_s5.py` |
+| Retratos, cadastro e campanha | `src/levantar_personas_s5.py` e `src/personas_regras_s5.py` |
+| Cenário de aniversários | `src/calcular_risco_janela_s5.py` |
+| Valor e renovação por segmento | `src/valor_priorizacao_s5.py` e `src/complementar_entregas_personas_s5.py` |
+| Conferência por amostra | `src/conferir_12_registros_s5.py` e `src/conferir_96_registros_s5.py` |

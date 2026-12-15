@@ -1,6 +1,6 @@
 # Clusterização dos pagantes — Semana 5 (objetivo 3)
 
-Frente de Leonardo na divisão de 27/10/2026: construir e validar os agrupamentos, selecionar as variáveis, gerar a tabela comparativa dos segmentos e explicar o método. Os nomes dos segmentos foram decididos pelo grupo na issue #15; as personas são da frente de Kiril.
+Frente de Leonardo na divisão de 27/10/2026: construir e validar os agrupamentos, selecionar as variáveis, gerar a tabela comparativa dos segmentos e explicar o método. Os nomes dos segmentos foram decididos pelo grupo e estão em `decisoes.md`; as personas são da frente de Kiril.
 
 ## Resultado
 
@@ -109,9 +109,9 @@ Escolhemos k = 4 por quatro motivos:
 
 **Limitação.** A silhueta fica perto de 0,17 em todos os k. Os assinantes não formam grupos naturalmente isolados; o comportamento varia de forma contínua. Os segmentos são cortes estáveis e interpretáveis desse contínuo, úteis para escolher mensagens, e não tipos naturais. Pessoas perto da fronteira entre dois segmentos se parecem com ambos.
 
-### 6. Onde o Ward e o K-means divergem
+### 6. Comparação com o Ward
 
-Um agrupamento hierárquico de Ward, com as mesmas oito variáveis e o mesmo k = 4, foi rodado sobre uma amostra de 6.000 pessoas (semente 42). A concordância com o K-means é ARI 0,63. Cada grupo do Ward recebeu o nome do segmento do K-means com que mais coincide.
+Um agrupamento hierárquico de Ward, com as mesmas oito variáveis e o mesmo k = 4, foi rodado sobre uma amostra de 6.000 pessoas (semente 42). Cada grupo do Ward recebeu o nome do segmento do K-means com que mais coincide. Nessa amostra, a concordância é ARI 0,63, e 4.998 pessoas (83,3%) ficam no mesmo segmento.
 
 | K-means ↓ · Ward → | Distantes | Engajados em vídeo | Engajados ao ar livre | Recém-chegados | Total |
 |---|---:|---:|---:|---:|---:|
@@ -121,36 +121,28 @@ Um agrupamento hierárquico de Ward, com as mesmas oito variáveis e o mesmo k =
 | Recém-chegados | 34 | 71 | 253 | **828** | 1.186 |
 | Total | 1.049 | 1.536 | 2.358 | 1.057 | 6.000 |
 
-Os dois métodos põem 4.998 pessoas (83,3%) no mesmo segmento. As 1.002 que mudam estão perto da fronteira. 87% delas vão para o segmento cujo centro é o segundo mais próximo no próprio K-means. A razão entre a distância ao próprio centro e a distância ao segundo centro, que vale 1 no meio do caminho, tem mediana de 0,87 entre quem muda e de 0,71 entre quem fica.
+A tabela vem de uma única amostra, e o Ward é sensível a ela. Repetida em 30 amostras de 6.000 (sementes 0 a 29), a comparação varia muito:
 
-Quatro trocas somam 790 das 1.002 mudanças (78,8%). Em cada uma, uma variável separa quem muda de quem fica no segmento:
+| | Semente 42 | 30 amostras: mínimo | Mediana | Máximo |
+|---|---:|---:|---:|---:|
+| ARI | 0,63 | 0,32 | 0,48 | 0,69 |
+| Mesmo segmento nos dois métodos | 83,3% | 58,8% | 76,5% | 86,3% |
+| Trocas entre vídeo e ar livre | 19 | 14 | 308 | 1.472 |
 
-| De (K-means) | Para (Ward) | Pessoas | % do segmento | Quem muda × quem fica (medianas) |
-|---|---|---:|---:|---|
-| Recém-chegados | Engajados ao ar livre | 253 | 21,3% | 82 × 27 dias de assinatura; 19% × 33% de treinos em vídeo |
-| Engajados em vídeo | Recém-chegados | 209 | 11,7% | 120 × 363 dias de assinatura; treinos em vídeo iguais (86% × 85%) |
-| Distantes | Engajados ao ar livre | 208 | 18,8% | 0,067 × 0,011 de dias ativos por dia de conta; último treino há 16 × 46 dias |
-| Engajados em vídeo | Distantes | 120 | 6,7% | 0,056 × 0,278 de dias ativos por dia de conta |
-
-**O que a divergência revela.** O corte por modalidade é o mais firme: vídeo e ar livre trocam 19 pessoas em 6.000. As divergências se concentram em duas fronteiras contínuas.
-
-- **Tempo de casa.** Não há um dia em que alguém deixa de ser recém-chegado, e cada método põe o corte num lugar. O Ward trata como recém-chegado um grupo com mediana de 120 dias de assinatura e como engajado outro com mediana de 82.
-- **Frequência baixa.** Separa os Distantes que ainda treinam um pouco dos engajados que estão esfriando. O Ward forma um grupo ao ar livre maior (2.358 contra 1.928), que absorve Distantes ainda ativos ao ar livre e recém-chegados mais antigos.
-
-O segmento é, portanto, confiável para separar vídeo de ar livre. Perto dos cortes de tempo de casa e de frequência, a pessoa se parece com os dois lados. Uma regra de contato que dependa desses cortes deve olhar também a variável (dias de assinatura, dias desde o último treino), e não só o rótulo.
+A semente 42 tem concordância maior que 26 das 30 amostras. Quem muda de grupo, e entre quais segmentos, depende do sorteio; por isso a comparação com o Ward não indica qual fronteira entre segmentos é firme. O que ela mostra é coerente com a silhueta de 0,17: sem grupos isolados, um método hierárquico corta o mesmo contínuo em lugares diferentes conforme a amostra. A estabilidade dos segmentos se apoia no teste do próprio K-means (ARI mínimo de 0,984 em 20 reamostragens de 80% da base), não na concordância com o Ward.
 
 ### 7. Conferências
 
 - A ponte de linhas fecha: 14.753 → 14.753 → 14.753.
 - Quatro assinantes foram recalculados direto de `dados/brutos/`, com lógica independente do pipeline. São três de segmentos diferentes com relógio conectado (incluindo a correção de fuso do garmin e a remoção de cópias) e um de conta recente, para exercitar a exposição. As 20 métricas bateram (notebook, seção 6).
 - A receita total dos segmentos bate com a frente financeira (R$ 405,5 mil).
-- A tabela cruzada com o Ward soma 6.000, e o ARI calculado só a partir dela (0,6295) é igual ao publicado. O Ward foi refeito com outra biblioteca (`scipy`, em vez de `scikit-learn`) e deu a mesma tabela, célula por célula.
+- A tabela cruzada com o Ward soma 6.000, e o ARI calculado só a partir dela (0,6295) é igual ao publicado. O Ward foi refeito com outra biblioteca (`scipy`, em vez de `scikit-learn`) e deu a mesma tabela, célula por célula. A faixa entre 30 amostras foi reproduzida de forma independente na revisão do PR.
 
 ## Limitações e próximos passos
 
 - Os segmentos descrevem o retrato de 30/09/2026. Uma pessoa muda de segmento com o tempo, e um Recém-chegado vira Engajado ou Distante. Para o modelo de churn (objetivo 4), o segmento pode entrar como variável desde que seja recalculado em cada data de corte, para não vazar informação.
 - A renovação desligada ajuda a validar, mas não diz quem vai sair; o risco individual é do objetivo 4.
-- Dentro dos Distantes, 27% não treinam há mais de 90 dias e o restante treina pouco. Se a priorização precisar separar os dois casos, um subagrupamento só nesse segmento é o próximo passo natural.
+- Dentro dos Distantes, 27% não treinam há mais de 90 dias e o restante treina pouco. O grupo decidiu não subdividir o segmento (`decisoes.md`); a diferença de uso entra nas implicações do segmento.
 
 ## Reprodução
 
@@ -166,4 +158,4 @@ Roteiro de estudo: `notebooks/08_clusterizacao.ipynb`.
 Saídas fora do Git:
 
 - `dados/processados/s5_leo/segmentos.csv`: `user_id` → segmento, para integração com as frentes de Kiril e John;
-- `dados/saidas/s5_leo/`: perfil, varredura, tratamentos, ponte de linhas e resumo; `ward_kmeans_*`: tabela cruzada, trocas e perfil de quem muda.
+- `dados/saidas/s5_leo/`: perfil, varredura, tratamentos, ponte de linhas e resumo; `ward_kmeans_*`: tabela cruzada, trocas, perfil de quem muda e sensibilidade à amostra.

@@ -1,0 +1,14 @@
+fonte,etapa,linhas
+usuarios.csv,bruto,64948
+usuarios.csv,sem contas de teste,64888
+assinaturas.csv,bruto,32643
+assinaturas.csv,sem contas de teste,32583
+eventos_assinatura.csv,bruto,275565
+eventos_assinatura.csv,sem contas de teste,275565
+eventos_assinatura.csv,até 30/09/2026 em Brasília,275565
+uso_mensal.csv,bruto,591662
+uso_mensal.csv,sem contas de teste,591662
+uso_mensal.csv,dentro da cobertura,591662
+intervalos,períodos pagos reconstruídos,32583
+intervalos,ativos ao fim de 30/09/2026,14753
+painel mensal,pagantes ativos no início de cada mês,260328

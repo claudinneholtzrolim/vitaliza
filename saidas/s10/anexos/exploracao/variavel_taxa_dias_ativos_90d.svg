@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="362" viewBox="0 0 720 362" role="img" aria-label="Histogramas de dias ativos brutos e da taxa de dias ativos pela exposição, por grupo de exposição; mediana dos dias ativos 13,0 com exposição menor que 90 contra 22,0 com 90; mediana da taxa 0,32 contra 0,24; p1 = 0,00, p99 = 0,66; 0 abaixo e 146 acima">
+<title>taxa_dias_ativos_90d · frequência: contagem bruta × taxa pela exposição</title>
+<rect width="720" height="362" fill="#ffffff"/>
+<text x="20.0" y="26.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#15382f">taxa_dias_ativos_90d · frequência: contagem bruta × taxa pela exposição</text>
+<rect x="20" y="38" width="12" height="12" fill="#14684f"/>
+<text x="37.0" y="48.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#15382f">exposição = 90 dias (n = 11.969)</text>
+<rect x="246" y="38" width="12" height="12" fill="#b5651d"/>
+<text x="263.0" y="48.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#15382f">exposição &lt; 90 dias (n = 2.784)</text>
+<text x="20.0" y="76.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#15382f">Contagem bruta (sem ajuste)</text>
+<text x="20.0" y="92.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15382f">mediana: 13,0 (&lt; 90) · 22,0 (= 90)</text>
+<text x="20.0" y="105.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15382f">média: 14,7 (&lt; 90) · 21,4 (= 90)</text>
+<line x1="74.0" y1="139.0" x2="74.0" y2="289.0" stroke="#888" stroke-width="1"/>
+<text x="70.0" y="143.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">20,4%</text>
+<text x="70.0" y="293.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">0,0%</text>
+<text x="28.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#15382f" transform="rotate(-90 28.0 214.0)">% do grupo</text>
+<rect x="74.5" y="167.5" width="6.1" height="121.5" fill="#14684f"/>
+<rect x="80.7" y="234.4" width="6.1" height="54.6" fill="#b5651d"/>
+<rect x="87.8" y="258.5" width="6.1" height="30.5" fill="#14684f"/>
+<rect x="93.9" y="139.0" width="6.1" height="150.0" fill="#b5651d"/>
+<rect x="101.1" y="266.0" width="6.2" height="23.0" fill="#14684f"/>
+<rect x="107.2" y="187.2" width="6.2" height="101.8" fill="#b5651d"/>
+<rect x="114.4" y="239.5" width="6.1" height="49.5" fill="#14684f"/>
+<rect x="120.5" y="178.8" width="6.1" height="110.2" fill="#b5651d"/>
+<rect x="127.7" y="213.3" width="6.2" height="75.7" fill="#14684f"/>
+<rect x="133.8" y="193.3" width="6.2" height="95.7" fill="#b5651d"/>
+<rect x="141.0" y="225.5" width="6.2" height="63.5" fill="#14684f"/>
+<rect x="147.2" y="233.6" width="6.2" height="55.4" fill="#b5651d"/>
+<rect x="154.3" y="200.3" width="6.2" height="88.7" fill="#14684f"/>
+<rect x="160.5" y="226.8" width="6.2" height="62.2" fill="#b5651d"/>
+<rect x="167.6" y="211.8" width="6.1" height="77.2" fill="#14684f"/>
+<rect x="173.8" y="249.7" width="6.1" height="39.3" fill="#b5651d"/>
+<rect x="180.9" y="238.5" width="6.2" height="50.5" fill="#14684f"/>
+<rect x="187.0" y="270.0" width="6.2" height="19.0" fill="#b5651d"/>
+<rect x="194.2" y="238.4" width="6.2" height="50.6" fill="#14684f"/>
+<rect x="200.3" y="266.3" width="6.2" height="22.7" fill="#b5651d"/>
+<rect x="207.5" y="250.1" width="6.1" height="38.9" fill="#14684f"/>
+<rect x="213.6" y="277.9" width="6.1" height="11.1" fill="#b5651d"/>
+<rect x="220.8" y="268.7" width="6.2" height="20.3" fill="#14684f"/>
+<rect x="226.9" y="284.3" width="6.2" height="4.7" fill="#b5651d"/>
+<rect x="234.1" y="270.5" width="6.1" height="18.5" fill="#14684f"/>
+<rect x="240.2" y="285.6" width="6.1" height="3.4" fill="#b5651d"/>
+<rect x="247.4" y="278.3" width="6.2" height="10.7" fill="#14684f"/>
+<rect x="253.6" y="286.1" width="6.2" height="2.9" fill="#b5651d"/>
+<rect x="260.7" y="283.2" width="6.1" height="5.8" fill="#14684f"/>
+<rect x="266.9" y="288.7" width="6.1" height="0.3" fill="#b5651d"/>
+<rect x="274.0" y="285.0" width="6.1" height="4.0" fill="#14684f"/>
+<rect x="280.1" y="288.7" width="6.1" height="0.3" fill="#b5651d"/>
+<rect x="287.3" y="286.4" width="6.2" height="2.6" fill="#14684f"/>
+<rect x="293.4" y="288.7" width="6.2" height="0.3" fill="#b5651d"/>
+<rect x="300.6" y="287.4" width="6.1" height="1.6" fill="#14684f"/>
+<rect x="306.8" y="288.7" width="6.1" height="0.3" fill="#b5651d"/>
+<rect x="313.9" y="288.4" width="6.2" height="0.6" fill="#14684f"/>
+<rect x="327.2" y="288.6" width="6.2" height="0.4" fill="#14684f"/>
+<line x1="74.0" y1="289.0" x2="340.0" y2="289.0" stroke="#888" stroke-width="1"/>
+<text x="74.0" y="303.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="start" fill="#15382f">0,00</text>
+<text x="340.0" y="303.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">73,0</text>
+<text x="207.0" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#444">dias ativos nos últimos 90 dias</text>
+<text x="372.0" y="76.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#15382f">Taxa pela exposição (escala do modelo)</text>
+<text x="372.0" y="92.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15382f">mediana: 0,32 (&lt; 90) · 0,24 (= 90)</text>
+<text x="372.0" y="105.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15382f">média: 0,33 (&lt; 90) · 0,24 (= 90)</text>
+<text x="372.0" y="118.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15382f">cortadas: 0 abaixo de p1 · 146 acima de p99</text>
+<line x1="426.0" y1="139.0" x2="426.0" y2="289.0" stroke="#888" stroke-width="1"/>
+<text x="422.0" y="143.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">18,0%</text>
+<text x="422.0" y="293.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">0,0%</text>
+<text x="380.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#15382f" transform="rotate(-90 380.0 214.0)">% do grupo</text>
+<rect x="426.5" y="139.0" width="6.2" height="150.0" fill="#14684f"/>
+<rect x="432.6" y="285.1" width="6.2" height="3.9" fill="#b5651d"/>
+<rect x="439.8" y="259.6" width="6.2" height="29.4" fill="#14684f"/>
+<rect x="446.0" y="263.6" width="6.2" height="25.4" fill="#b5651d"/>
+<rect x="453.1" y="230.3" width="6.1" height="58.7" fill="#14684f"/>
+<rect x="459.2" y="233.2" width="6.1" height="55.8" fill="#b5651d"/>
+<rect x="466.4" y="208.7" width="6.2" height="80.3" fill="#14684f"/>
+<rect x="472.5" y="217.6" width="6.2" height="71.4" fill="#b5651d"/>
+<rect x="479.7" y="171.6" width="6.2" height="117.4" fill="#14684f"/>
+<rect x="485.9" y="194.7" width="6.2" height="94.3" fill="#b5651d"/>
+<rect x="493.0" y="168.4" width="6.2" height="120.6" fill="#14684f"/>
+<rect x="499.1" y="160.6" width="6.2" height="128.4" fill="#b5651d"/>
+<rect x="506.3" y="204.6" width="6.2" height="84.4" fill="#14684f"/>
+<rect x="512.5" y="181.8" width="6.2" height="107.2" fill="#b5651d"/>
+<rect x="519.6" y="228.4" width="6.1" height="60.6" fill="#14684f"/>
+<rect x="525.8" y="193.8" width="6.1" height="95.2" fill="#b5651d"/>
+<rect x="532.9" y="232.3" width="6.2" height="56.7" fill="#14684f"/>
+<rect x="539.0" y="212.6" width="6.2" height="76.4" fill="#b5651d"/>
+<rect x="546.2" y="260.6" width="6.1" height="28.4" fill="#14684f"/>
+<rect x="552.4" y="239.1" width="6.1" height="49.9" fill="#b5651d"/>
+<rect x="559.5" y="266.4" width="6.1" height="22.6" fill="#14684f"/>
+<rect x="565.6" y="236.8" width="6.1" height="52.2" fill="#b5651d"/>
+<rect x="572.8" y="277.3" width="6.2" height="11.7" fill="#14684f"/>
+<rect x="579.0" y="257.4" width="6.2" height="31.6" fill="#b5651d"/>
+<rect x="586.1" y="284.5" width="6.1" height="4.5" fill="#14684f"/>
+<rect x="592.2" y="272.3" width="6.1" height="16.7" fill="#b5651d"/>
+<rect x="599.4" y="285.1" width="6.2" height="3.9" fill="#14684f"/>
+<rect x="605.5" y="280.3" width="6.2" height="8.7" fill="#b5651d"/>
+<rect x="612.7" y="287.9" width="6.1" height="1.1" fill="#14684f"/>
+<rect x="618.9" y="283.6" width="6.1" height="5.4" fill="#b5651d"/>
+<rect x="626.0" y="288.4" width="6.1" height="0.6" fill="#14684f"/>
+<rect x="632.1" y="284.2" width="6.1" height="4.8" fill="#b5651d"/>
+<rect x="639.3" y="288.8" width="6.2" height="0.2" fill="#14684f"/>
+<rect x="645.5" y="287.2" width="6.2" height="1.8" fill="#b5651d"/>
+<rect x="658.8" y="288.1" width="6.1" height="0.9" fill="#b5651d"/>
+<rect x="685.4" y="287.8" width="6.1" height="1.2" fill="#b5651d"/>
+<line x1="426.0" y1="289.0" x2="692.0" y2="289.0" stroke="#888" stroke-width="1"/>
+<text x="426.0" y="303.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="start" fill="#15382f">0,00</text>
+<text x="692.0" y="303.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">1,00</text>
+<text x="559.0" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#444">dias ativos ÷ exposição</text>
+<line x1="426.0" y1="137.0" x2="426.0" y2="289.0" stroke="#222222" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="429.0" y="134.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#15382f">p1 = 0,00</text>
+<line x1="600.4" y1="137.0" x2="600.4" y2="289.0" stroke="#222222" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="603.4" y="134.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#15382f">p99 = 0,66</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="344" viewBox="0 0 720 344" role="img" aria-label="Histogramas de seguidores_corte: escala original, com assimetria 1,10, e após log1p, com assimetria -0,09; limites de corte p1 = 0,00 e p99 = 1,95; 0 pessoas cortadas abaixo e 102 acima">
+<title>seguidores_corte · social (rede): por que log1p e corte p1/p99</title>
+<rect width="720" height="344" fill="#ffffff"/>
+<text x="20.0" y="26.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#15382f">seguidores_corte · social (rede): por que log1p e corte p1/p99</text>
+<text x="20.0" y="58.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#15382f">Escala original (até p99)</text>
+<text x="20.0" y="74.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15382f">assimetria (skew): 1,10</text>
+<text x="20.0" y="87.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15382f">14.753 pessoas observadas · mediana 1,00</text>
+<line x1="74.0" y1="121.0" x2="74.0" y2="271.0" stroke="#888" stroke-width="1"/>
+<text x="70.0" y="125.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">4.013</text>
+<text x="70.0" y="275.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">0</text>
+<text x="28.0" y="196.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#15382f" transform="rotate(-90 28.0 196.0)">pessoas</text>
+<rect x="74.5" y="130.4" width="29.3" height="140.6" fill="#14684f"/>
+<rect x="104.8" y="121.0" width="29.3" height="150.0" fill="#14684f"/>
+<rect x="135.1" y="146.3" width="29.3" height="124.7" fill="#14684f"/>
+<rect x="165.4" y="198.6" width="29.3" height="72.4" fill="#14684f"/>
+<rect x="195.6" y="233.7" width="29.3" height="37.3" fill="#14684f"/>
+<rect x="225.9" y="254.9" width="29.3" height="16.1" fill="#14684f"/>
+<rect x="256.2" y="264.5" width="29.3" height="6.5" fill="#14684f"/>
+<rect x="298.6" y="267.2" width="36.8" height="3.8" fill="#14684f" fill-opacity="0.55"/>
+<text x="317.0" y="264.2" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">102</text>
+<text x="317.0" y="297.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">acima de</text>
+<text x="317.0" y="308.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">p99 =</text>
+<text x="317.0" y="319.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">6,00</text>
+<line x1="74.0" y1="271.0" x2="286.0" y2="271.0" stroke="#888" stroke-width="1"/>
+<text x="89.1" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#15382f">0,00</text>
+<text x="270.9" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#15382f">6,00</text>
+<text x="180.0" y="336.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#444">seguidores_corte (escala original)</text>
+<text x="372.0" y="58.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#15382f">Escala usada pelo modelo (após log1p)</text>
+<text x="372.0" y="74.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15382f">assimetria (skew): -0,09</text>
+<text x="372.0" y="87.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15382f">cortadas: 0 abaixo de p1 · 102 acima de p99</text>
+<line x1="426.0" y1="121.0" x2="426.0" y2="271.0" stroke="#888" stroke-width="1"/>
+<text x="422.0" y="125.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">4.013</text>
+<text x="422.0" y="275.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">0</text>
+<text x="380.0" y="196.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#15382f" transform="rotate(-90 380.0 196.0)">pessoas</text>
+<rect x="426.5" y="130.4" width="59.2" height="140.6" fill="#14684f"/>
+<rect x="486.7" y="121.0" width="46.7" height="150.0" fill="#14684f"/>
+<rect x="534.4" y="146.3" width="29.1" height="124.7" fill="#14684f"/>
+<rect x="564.5" y="198.6" width="21.2" height="72.4" fill="#14684f"/>
+<rect x="586.7" y="233.7" width="16.6" height="37.3" fill="#14684f"/>
+<rect x="604.3" y="254.9" width="13.6" height="16.1" fill="#14684f"/>
+<rect x="618.9" y="264.5" width="11.5" height="6.5" fill="#14684f"/>
+<rect x="631.4" y="268.7" width="9.9" height="2.3" fill="#14684f"/>
+<rect x="642.3" y="270.2" width="8.7" height="0.8" fill="#14684f"/>
+<rect x="652.0" y="270.6" width="7.7" height="0.4" fill="#14684f"/>
+<rect x="660.7" y="270.9" width="6.9" height="0.1" fill="#14684f"/>
+<rect x="668.6" y="270.8" width="9.5" height="0.2" fill="#14684f"/>
+<rect x="679.1" y="271.0" width="12.4" height="0.0" fill="#14684f"/>
+<line x1="426.0" y1="271.0" x2="692.0" y2="271.0" stroke="#888" stroke-width="1"/>
+<text x="456.1" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#15382f">0,00</text>
+<text x="685.3" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#15382f">2,64</text>
+<text x="559.0" y="336.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#444">ln(1 + valor), antes do corte</text>
+<line x1="456.1" y1="119.0" x2="456.1" y2="271.0" stroke="#222222" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="459.1" y="116.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#15382f">p1 = 0,00</text>
+<line x1="625.1" y1="119.0" x2="625.1" y2="271.0" stroke="#222222" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="628.1" y="116.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#15382f">p99 = 1,95</text>
+</svg>

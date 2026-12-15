@@ -17,31 +17,21 @@ Baixo uso anterior se associa a maior saída posterior. Reajuste de preço e pro
 
 ## Segmentos e personas
 
-| Persona de trabalho | Segmento | Pessoas | % da base | Renovação desligada |
-|---|---|---:|---:|---:|
-| Adormecidos | Distantes | 2.783 | 18,9% | 57,5% |
-| Rotina em casa | Engajados em casa | 4.315 | 29,2% | 7,6% |
-| Rua e ritmo | Engajados ao ar livre | 4.793 | 32,5% | 4,8% |
-| Novatos | Recém-chegados | 2.862 | 19,4% | 3,3% |
-| Total | | **14.753** | **100,0%** | |
+São 14.753 pagantes em quatro segmentos. A descrição de cada um, com os limites de leitura, está em
+[personas](personas_s5.md).
 
-A segmentação usa oito dimensões observadas, sem desfecho de saída. Silhueta próxima de 0,169: baixa separação entre grupos. A estabilidade de reamostragem é alta, sem demonstrar estabilidade longitudinal. Nomes descrevem tendências, sem substituir medidas individuais. Vídeo não comprova localização; 492 Novatos têm 90 dias ou mais de assinatura. Renovação desligada é sinal observado, não expiração ou probabilidade calibrada.
+A segmentação usa oito dimensões observadas, sem desfecho de saída. Silhueta próxima de 0,169: baixa separação entre grupos. A estabilidade de reamostragem é alta, sem demonstrar estabilidade longitudinal. Nomes descrevem tendências, sem substituir medidas individuais. Renovação desligada é sinal observado, não expiração ou probabilidade calibrada.
 
-Por delegação expressa de John para revisar e resolver a S5, os quatro nomes são adotados como rótulos de trabalho e não há subdivisão adicional de Adormecidos nesta entrega. Hipóteses de ação ficam para teste; nenhum contato foi realizado. A decisão não atribui uma assinatura autoral adicional aos colegas.
+Os quatro nomes são rótulos de trabalho, sem subdivisão dos Adormecidos. A decisão do grupo sobre nomes e subdivisão está pendente ([issue 15](https://github.com/leonardomoraesmendes/vitaliza/issues/15)). Hipóteses de ação ficam para teste; nenhum contato foi realizado.
 
 ## Qualidade e valor
 
 Todos os 14.753 pagantes são mantidos. Há 759 sem treino em 90 dias, 177 sem treino observado em 2026 e 58 alertas exploratórios de volume/duração. Nenhum desses fatos gera exclusão automática. Atividade anterior ao pagamento é possível no freemium.
 
-| Persona | Proxy líquida mensal | Custo de servir mensal | Contribuição equivalente mensal |
-|---|---:|---:|---:|
-| Adormecidos | R$ 63.337,65 | R$ 11.688,60 | R$ 51.649,05 |
-| Rotina em casa | R$ 122.295,46 | R$ 18.123,00 | R$ 104.172,46 |
-| Rua e ritmo | R$ 134.466,95 | R$ 20.130,60 | R$ 114.336,35 |
-| Novatos | R$ 85.439,26 | R$ 12.020,40 | R$ 73.418,86 |
-| Total | **R$ 405.539,32** | **R$ 61.962,60** | **R$ 343.576,72** |
+No total, a proxy líquida mensal é de **R$ 405.539,32**, o custo de servir de **R$ 61.962,60** e a
+contribuição equivalente de **R$ 343.576,72**. A abertura por persona está em [personas](personas_s5.md).
 
-Proxy: última cobrança aprovada, anual /12, após taxa do método. Contribuição desconta R$ 4,20/pagante/mês. Sem estornos/chargebacks, LTV, perda garantida ou retorno causal de contato. Rua e ritmo concentra valor total; Adormecidos concentra renovação desligada. Os recortes motivam investigação, sem ordenar uma fila operacional.
+Proxy: última cobrança aprovada, anual /12, após taxa do método. Contribuição desconta R$ 4,20/pagante/mês. Sem estornos/chargebacks, LTV, perda garantida ou retorno causal de contato. Os recortes motivam investigação, sem ordenar uma fila operacional.
 
 ## Reprodução
 

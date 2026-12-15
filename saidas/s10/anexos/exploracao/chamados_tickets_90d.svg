@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="344" viewBox="0 0 720 344" role="img" aria-label="Dois painéis sobre tickets_90d. Esquerda: distribuição, com 0 chamados em 96,08% (z = -0,20); 1 chamados em 3,80% (z = 4,72); 2 chamados em 0,12% (z = 9,65). Direita: com tickets_90d como nona variável do K-Means, a porcentagem de pessoas com ao menos um chamado em cada um dos 4 grupos é 0,0%, 100,0%, 0,0%, 0,0%; índice de Rand ajustado entre os cenários 0,43.">
+<title>tickets_90d · chamados de suporte: distribuição e efeito no K-Means</title>
+<rect width="720" height="344" fill="#ffffff"/>
+<text x="20.0" y="26.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#15382f">tickets_90d · chamados de suporte: distribuição e efeito no K-Means</text>
+<text x="20.0" y="58.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#15382f">Distribuição de tickets_90d</text>
+<text x="20.0" y="74.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15382f">14.753 pessoas · Spearman máximo com as 8 variáveis: 0,08</text>
+<text x="20.0" y="87.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15382f">corte p1/p99: p1 = 0,00, p99 = 1,00; 18 pessoas alteradas</text>
+<line x1="74" y1="121" x2="74" y2="271" stroke="#888" stroke-width="1"/>
+<line x1="74" y1="271" x2="340" y2="271" stroke="#888" stroke-width="1"/>
+<text x="70.0" y="275.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">0%</text>
+<text x="70.0" y="200.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">50%</text>
+<text x="70.0" y="125.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">100%</text>
+<text x="28.0" y="196.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#15382f" transform="rotate(-90 28.0 196.0)">% das pessoas</text>
+<rect x="91.7" y="126.9" width="53.2" height="144.1" fill="#14684f"/>
+<text x="118.3" y="112.9" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#15382f">96,1%</text>
+<text x="118.3" y="123.9" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#6b6b6b">z = -0,20</text>
+<text x="118.3" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">0 chamados</text>
+<text x="118.3" y="296.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">n = 14.174</text>
+<rect x="180.4" y="265.3" width="53.2" height="5.7" fill="#14684f"/>
+<text x="207.0" y="251.3" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#15382f">3,80%</text>
+<text x="207.0" y="262.3" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#6b6b6b">z = 4,72</text>
+<text x="207.0" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">1 chamado</text>
+<text x="207.0" y="296.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">n = 561</text>
+<rect x="269.1" y="270.8" width="53.2" height="0.2" fill="#14684f"/>
+<text x="295.7" y="256.8" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#15382f">0,12%</text>
+<text x="295.7" y="267.8" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#6b6b6b">z = 9,65</text>
+<text x="295.7" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">2 chamados</text>
+<text x="295.7" y="296.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">n = 18</text>
+<text x="207.0" y="321.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#444">chamados de suporte em 90 dias</text>
+<text x="372.0" y="58.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#15382f">Com chamados como 9ª variável (k = 4)</text>
+<text x="372.0" y="74.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15382f">ARI entre os cenários = 0,43 · silhueta 0,168 (base) e 0,171 (com)</text>
+<text x="372.0" y="87.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15382f">tracejado = base toda: 3,9% com chamado</text>
+<text x="372.0" y="100.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#15382f">tamanhos do cenário base: 2.783 · 4.315 · 4.793 · 2.862</text>
+<line x1="426" y1="121" x2="426" y2="271" stroke="#888" stroke-width="1"/>
+<line x1="426" y1="271" x2="692" y2="271" stroke="#888" stroke-width="1"/>
+<text x="422.0" y="275.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">0%</text>
+<text x="422.0" y="200.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">50%</text>
+<text x="422.0" y="125.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#15382f">100%</text>
+<text x="380.0" y="196.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#15382f" transform="rotate(-90 380.0 196.0)">% com ao menos 1 chamado</text>
+<rect x="439.3" y="271.0" width="39.9" height="0.0" fill="#b5651d"/>
+<text x="459.2" y="262.1" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#15382f">0,00%</text>
+<text x="459.2" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">grupo 0</text>
+<text x="459.2" y="296.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">n = 3.336</text>
+<rect x="505.8" y="121.0" width="39.9" height="150.0" fill="#b5651d"/>
+<text x="525.8" y="118.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#15382f">100,0%</text>
+<text x="525.8" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">grupo 1</text>
+<text x="525.8" y="296.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">n = 579</text>
+<rect x="572.3" y="271.0" width="39.9" height="0.0" fill="#b5651d"/>
+<text x="592.2" y="262.1" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#15382f">0,00%</text>
+<text x="592.2" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">grupo 2</text>
+<text x="592.2" y="296.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">n = 6.983</text>
+<rect x="638.8" y="271.0" width="39.9" height="0.0" fill="#b5651d"/>
+<text x="658.8" y="262.1" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#15382f">0,00%</text>
+<text x="658.8" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">grupo 3</text>
+<text x="658.8" y="296.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#15382f">n = 3.855</text>
+<line x1="426" y1="265.1" x2="692" y2="265.1" stroke="#222222" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="559.0" y="321.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#444">grupos do cenário com chamados</text>
+</svg>

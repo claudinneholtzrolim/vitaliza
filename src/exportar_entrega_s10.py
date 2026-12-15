@@ -76,7 +76,7 @@ def line_chart(frame,column,title,path):
 def main():
     ANEXOS.mkdir(parents=True,exist_ok=True);dest=ANEXOS/'exploracao';dest.mkdir(exist_ok=True)
     for source in (ROOT/'dados/saidas/s5_exploracao').iterdir():
-        if source.suffix in ('.csv','.json','.html'):shutil.copy2(source,dest/source.name)
+        if source.suffix in ('.csv','.json','.html','.svg'):shutil.copy2(source,dest/source.name)
     for name in ['perfil_segmentos.csv','varredura_k.csv','centros_padronizados.csv','resumo.json','ponte_linhas.csv']:
         shutil.copy2(ROOT/'dados/saidas/s5_leo'/name,dest/name)
     perfis=pd.read_csv(dest/'perfil_segmentos.csv')

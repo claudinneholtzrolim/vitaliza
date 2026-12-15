@@ -2,7 +2,8 @@
 
 Mesma amostra (6.000 pessoas, semente 42), mesmo k (4) e mesmas variáveis padronizadas do ARI
 de 0,63 publicado por src/clusterizacao_s5.py. Nada do agrupamento muda: este script só expõe
-quem muda de grupo, entre quais segmentos e quão perto da fronteira estava.
+quem muda de grupo, entre quais segmentos e quão perto da fronteira estava, e mede quanto
+esse resultado depende da amostra sorteada (30 sementes, de 0 a 29).
 
 Entrada: dados/processados/s5_leo/segmentos.csv (rótulos do K-Means) e as bases de
 dados/processados/s5_john/, lidas pelas funções de src/clusterizacao_s5.py.
@@ -11,7 +12,8 @@ Saídas (fora do Git), em dados/saidas/s5_leo/:
 - ward_kmeans_tabela_cruzada.csv: K-Means × Ward, com totais
 - ward_kmeans_fluxos.csv: cada par de segmentos com troca, com a direção mais próxima do centro
 - ward_kmeans_perfil.csv: medianas das oito variáveis, escala original, de quem fica e de quem muda
-- ward_kmeans_resumo.json: ARI, concordância e teste de fronteira
+- ward_kmeans_sensibilidade.csv: ARI, concordância e trocas vídeo ↔ ar livre por semente
+- ward_kmeans_resumo.json: ARI, concordância, teste de fronteira e faixa entre sementes
 
 Uso: python src/divergencia_ward_kmeans_s5.py
 """
@@ -32,6 +34,7 @@ K = 4
 N_AMOSTRA = 6000
 # Nomes decididos na issue #15 (chave do código → nome).
 NOMES = {0: "Distantes", 1: "Engajados em vídeo", 2: "Engajados ao ar livre", 3: "Recém-chegados"}
+SEMENTES_SENSIBILIDADE = range(30)
 
 
 def ari_da_tabela(tabela: np.ndarray) -> float:
@@ -56,6 +59,25 @@ def alinhar(referencia: np.ndarray, outro: np.ndarray, k: int) -> np.ndarray:
     return np.vectorize(mapa.get)(outro)
 
 
+def comparar_amostra(z: np.ndarray, kmeans: np.ndarray, semente: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Sorteio de comparar_ward() em clusterizacao_s5.py: índices, K-Means e Ward alinhado."""
+    idx = np.random.default_rng(semente).choice(len(z), size=N_AMOSTRA, replace=False)
+    ward = AgglomerativeClustering(n_clusters=K, linkage="ward").fit_predict(z[idx])
+    return idx, kmeans[idx], alinhar(kmeans[idx], ward, K)
+
+
+def sensibilidade(z: np.ndarray, kmeans: np.ndarray, sementes=SEMENTES_SENSIBILIDADE) -> pd.DataFrame:
+    """Repete a comparação em outras amostras de 6.000. O alinhamento não muda o ARI."""
+    linhas = []
+    for s in sementes:
+        _, km, ward = comparar_amostra(z, kmeans, s)
+        linhas.append({
+            "semente": s, "ari": adjusted_rand_score(km, ward), "mesmo_grupo_pct": (km == ward).mean() * 100,
+            "trocas_video_ar_livre": int((((km == 1) & (ward == 2)) | ((km == 2) & (ward == 1))).sum()),
+        })
+    return pd.DataFrame(linhas)
+
+
 def main():
     base, contexto = carregar()
     f, x, _ = preparar(base, contexto)
@@ -66,13 +88,8 @@ def main():
     kmeans = segmentos.segmento.to_numpy()
     assert set(kmeans) == set(range(K))
 
-    # Mesmo sorteio de comparar_ward() em clusterizacao_s5.py.
-    idx = np.random.default_rng(SEMENTE).choice(len(z), size=N_AMOSTRA, replace=False)
-    ward_bruto = AgglomerativeClustering(n_clusters=K, linkage="ward").fit_predict(z[idx])
-    km = kmeans[idx]
-    ward = alinhar(km, ward_bruto, K)
-
-    ari = adjusted_rand_score(km, ward_bruto)
+    idx, km, ward = comparar_amostra(z, kmeans, SEMENTE)
+    ari = adjusted_rand_score(km, ward)
     tabela = pd.crosstab(km, ward).reindex(index=range(K), columns=range(K), fill_value=0)
     assert tabela.to_numpy().sum() == N_AMOSTRA
     assert abs(ari_da_tabela(tabela.to_numpy()) - ari) < 1e-12
@@ -116,6 +133,9 @@ def main():
     rotulada["total"] = rotulada.sum(axis=1)
     rotulada.loc["total"] = rotulada.sum()
 
+    sens = sensibilidade(z, kmeans)
+    assert abs(sens.set_index("semente").ari.get(SEMENTE, ari) - ari) < 1e-12
+
     fica, muda = a[~a.muda], a[a.muda]
     resumo = {
         "amostra": N_AMOSTRA, "semente": SEMENTE, "k": K,
@@ -127,12 +147,19 @@ def main():
         "mudam_para_segundo_centro_pct": round((muda.ward == muda.segundo_centro).mean() * 100, 1),
         "mudam_com_razao_acima_0_8_pct": round((muda.razao_fronteira > .8).mean() * 100, 1),
         "ficam_com_razao_acima_0_8_pct": round((fica.razao_fronteira > .8).mean() * 100, 1),
+        "trocas_video_ar_livre": int(((km == 1) & (ward == 2)).sum() + ((km == 2) & (ward == 1)).sum()),
+        "sensibilidade_sementes": f"{min(SEMENTES_SENSIBILIDADE)} a {max(SEMENTES_SENSIBILIDADE)}",
+        **{f"sensibilidade_{c}_{nome}": round(float(getattr(sens[c], func)()), 3)
+           for c in ["ari", "mesmo_grupo_pct", "trocas_video_ar_livre"]
+           for nome, func in [("min", "min"), ("mediana", "median"), ("max", "max")]},
+        "sensibilidade_ari_abaixo_do_publicado_pct": round((sens.ari < ari).mean() * 100, 1),
     }
 
     SAIDAS.mkdir(parents=True, exist_ok=True)
     rotulada.to_csv(SAIDAS / "ward_kmeans_tabela_cruzada.csv", encoding="utf-8")
     fluxos.to_csv(SAIDAS / "ward_kmeans_fluxos.csv", index=False, encoding="utf-8")
     perfil.to_csv(SAIDAS / "ward_kmeans_perfil.csv", index=False, encoding="utf-8")
+    sens.to_csv(SAIDAS / "ward_kmeans_sensibilidade.csv", index=False, encoding="utf-8")
     (SAIDAS / "ward_kmeans_resumo.json").write_text(json.dumps(resumo, indent=2, ensure_ascii=False), encoding="utf-8")
 
     pd.set_option("display.width", 250)

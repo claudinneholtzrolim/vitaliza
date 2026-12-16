@@ -10,6 +10,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 STEPS=[['preparar_diagnostico_s5.py'],['checagens_qualidade_s5.py'],
        ['valor_priorizacao_s5.py'],['exploracao_assinantes_s5.py'],['clusterizacao_s5.py','--k','4'],
+       ['divergencia_ward_kmeans_s5.py'],
        ['levantar_personas_s5.py'],['calcular_risco_janela_s5.py'],
        ['conferir_12_registros_s5.py'],['conferir_96_registros_s5.py'],
        ['revisar_personas_kiril_s5.py','--amostras-seeds'],

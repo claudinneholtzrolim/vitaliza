@@ -136,7 +136,7 @@ A semente 42 tem concordância maior que 26 das 30 amostras. Quem muda de grupo,
 - A ponte de linhas fecha: 14.753 → 14.753 → 14.753.
 - Quatro assinantes foram recalculados direto de `dados/brutos/`, com lógica independente do pipeline. São três de segmentos diferentes com relógio conectado (incluindo a correção de fuso do garmin e a remoção de cópias) e um de conta recente, para exercitar a exposição. As 20 métricas bateram (notebook, seção 6).
 - A receita total dos segmentos bate com a frente financeira (R$ 405,5 mil).
-- A tabela cruzada com o Ward soma 6.000, e o ARI calculado só a partir dela (0,6295) é igual ao publicado. O Ward foi refeito com outra biblioteca (`scipy`, em vez de `scikit-learn`) e deu a mesma tabela, célula por célula. A faixa entre 30 amostras foi reproduzida de forma independente na revisão do PR.
+- A tabela cruzada com o Ward soma 6.000, e o ARI calculado só a partir dela (0,6295) é igual ao publicado. O Ward foi refeito com outra biblioteca (`scipy`, em vez de `scikit-learn`) e deu a mesma tabela, célula por célula.
 
 ## Limitações e próximos passos
 

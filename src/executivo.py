@@ -36,6 +36,7 @@ S10 = ROOT / "saidas" / "s10" / "anexos" / "resultados_agregados.json"
 EVIDENCIA = ROOT / "saidas" / "s10" / "anexos" / "exploracao"
 RETRATO = ROOT / "dados" / "saidas" / "s5_kiril" / "retrato_segmentos.csv"
 CHURN_VALOR = ROOT / "dados" / "saidas" / "s5_churn_valor"
+RETORNO = ROOT / "saidas" / "s5" / "retorno_grupos"
 GRAFICOS = SAIDA / "graficos"
 rl_config.invariant = 1  # PDF igual a cada execução, sem data de criação
 
@@ -119,6 +120,13 @@ def carregar():
     d["retrato"] = retrato.set_index("indicador").drop(columns="pergunta")
     d["churn_seg"] = pd.read_csv(CHURN_VALOR / "churn_setembro_por_segmento.csv", encoding="utf-8").set_index("segmento")
     d["valor_seg"] = pd.read_csv(CHURN_VALOR / "valor_renovacao_por_segmento.csv", encoding="utf-8").set_index("segmento")
+    d["retorno"] = None
+    if (RETORNO / "retorno_por_acao.csv").exists():
+        d["retorno"] = {
+            "grupos": pd.read_csv(RETORNO / "grupos.csv", encoding="utf-8").set_index("grupo"),
+            "acoes": pd.read_csv(RETORNO / "retorno_por_acao.csv", encoding="utf-8").set_index("acao"),
+            "teto": pd.read_csv(RETORNO / "teto.csv", encoding="utf-8"),
+        }
     d["campanha"] = None
     if (CAMPANHA / "efeito_uso_vs_controle.csv").exists():
         d["campanha"] = {
@@ -363,9 +371,37 @@ def secao_churn_valor(d):
     return linhas
 
 
+def secao_risco(d):
+    r = d["retorno"]
+    linhas = ["## 6. Grupos de risco e retorno"]
+    if r is None:
+        return linhas + [pendente(51, "grupos de risco pela renovação, retorno de cada ação e teto do CRM.")]
+    g, a, t = r["grupos"], r["acoes"], r["teto"]
+    desligada = g.loc[["Renovação desligada, vence em breve", "Renovação desligada, vence depois"], "pessoas"].sum()
+    tabela = ["| Grupo de risco | Pagantes | Contribuição mensal média |", "|---|---:|---:|"]
+    for nome, linha in g.iterrows():
+        tabela.append(f"| **{nome}** | {br(linha.pessoas)} | {reais(linha.contribuicao_mensal_media, 2)} |")
+    tabela.append(f"| **Total** | {br(g.pessoas.sum())} | |")
+    des, wpp, ate = a.loc["desafio"], a.loc["whatsapp"], a.loc["atendimento"]
+    pior = t.loc[t.item.str.startswith("custo do mês com o cupom")].iloc[0]
+    return linhas + [
+        "**A renovação desligada é a primeira divisão: quem desligou vai para recuperação; quem ainda renova, para prevenção.** "
+        f"{br(desligada)} pagantes estavam com a renovação desligada em 30/09/2026. Entre quem renova, o modelo aponta "
+        f"{br(g.loc['Renovação ligada, em risco', 'pessoas'])} em risco, o grupo de maior contribuição.",
+        "\n".join(tabela),
+        f"**A prevenção barata se paga com ganho pequeno; a recuperação ainda é aprendizado.** O desafio de treino para "
+        f"{br(des.tratados)} pessoas em risco custa {reais(des.custo_fixo)} e empata com {br(des.empata_com_pp, 1)} ponto de permanência; "
+        f"com o ganho de 30 dias visto em agosto, rende {reais(des['resultado_30 dias'])} no mês. O convite por WhatsApp a "
+        f"{br(wpp.tratados)} anuais que desligaram rende {reais(wpp['resultado_30 dias'])} se repetir o ganho de e-mail e push, que não é "
+        f"diferente de zero. O atendimento humano a {br(ate.tratados)} anuais custa {reais(ate.custo_fixo)} e serve para medir o efeito. "
+        f"No pior caso, com o cupom resgatado por todos e o mês grátis dado a todos os atendidos, o mês custa {reais(pior.valor)}, "
+        f"{pct(pior.uso_pct, 0)} do orçamento de CRM. Os ganhos de agosto são hipóteses a confirmar com grupo de controle.",
+    ]
+
+
 def secao_acao(d):
     return [
-        "## 6. O que fazer agora",
+        "## 7. O que fazer agora",
         "\n".join([
             "- **Acompanhar o uso como sinal de risco.** Quem treina menos sai mais, nos dois planos; o uso registrado é o sinal mais barato para agir cedo.",
             "- **Testar antes de escalar.** A campanha de agosto mudou pouco o uso e não teve efeito claro na saída. Uma nova ação de retenção precisa de grupo de controle e de uma medida de efeito, não só de risco.",
@@ -546,7 +582,7 @@ def montar(d):
         "# Vitaliza: quem são os assinantes e o que muda",
         "Dados até 30/09/2026.",
     ]
-    for secao in (secao_base, secao_exploracao, secao_segmentos, secao_implicacoes, secao_churn_valor, secao_acao):
+    for secao in (secao_base, secao_exploracao, secao_segmentos, secao_implicacoes, secao_churn_valor, secao_risco, secao_acao):
         partes.extend(secao(d))
     return "\n\n".join(partes) + "\n"
 

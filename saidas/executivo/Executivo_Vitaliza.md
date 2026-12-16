@@ -77,7 +77,22 @@ O segmento de setembro usa só o comportamento até 31/08, para não classificar
 
 **Prever quem vai sair já funciona; saber o que faz a pessoa ficar ainda não.** Um modelo simples identificou 971 das 1.469 saídas de agosto e setembro com 3.112 alertas (AUC de 0,87). Mas, na campanha de agosto, a taxa de saída em 30 dias do desafio (5,15%) não se distinguiu da do controle (5,45%). Prever o risco não mostra que um contato evita a saída.
 
-## 6. O que fazer agora
+## 6. Grupos de risco e retorno
+
+**A renovação desligada é a primeira divisão: quem desligou vai para recuperação; quem ainda renova, para prevenção.** 2.255 pagantes estavam com a renovação desligada em 30/09/2026. Entre quem renova, o modelo aponta 2.071 em risco, o grupo de maior contribuição.
+
+| Grupo de risco | Pagantes | Contribuição mensal média |
+|---|---:|---:|
+| **Renovação desligada, vence em breve** | 705 | R$ 20,91 |
+| **Renovação desligada, vence depois** | 1.550 | R$ 17,33 |
+| **Não acordar** | 722 | R$ 17,41 |
+| **Renovação ligada, em risco** | 2.071 | R$ 32,28 |
+| **Demais** | 9.705 | R$ 22,93 |
+| **Total** | 14.753 | |
+
+**A prevenção barata se paga com ganho pequeno; a recuperação ainda é aprendizado.** O desafio de treino para 1.564 pessoas em risco custa R$ 447 e empata com 0,3 ponto de permanência; com o ganho de 30 dias visto em agosto, rende R$ 3.037 no mês. O convite por WhatsApp a 1.395 anuais que desligaram rende R$ 1.552 se repetir o ganho de e-mail e push, que não é diferente de zero. O atendimento humano a 150 anuais custa R$ 3.103 e serve para medir o efeito. No pior caso, com o cupom resgatado por todos e o mês grátis dado a todos os atendidos, o mês custa R$ 19.068, 48% do orçamento de CRM. Os ganhos de agosto são hipóteses a confirmar com grupo de controle.
+
+## 7. O que fazer agora
 
 - **Acompanhar o uso como sinal de risco.** Quem treina menos sai mais, nos dois planos; o uso registrado é o sinal mais barato para agir cedo.
 - **Testar antes de escalar.** A campanha de agosto mudou pouco o uso e não teve efeito claro na saída. Uma nova ação de retenção precisa de grupo de controle e de uma medida de efeito, não só de risco.

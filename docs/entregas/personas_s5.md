@@ -122,41 +122,64 @@ As diferenças de cadastro são pequenas: idade mediana entre 46,4 e 47,5 anos e
 A exceção é a aquisição por influenciador nos Recém-chegados (26,7%, contra 14,2% a 15,1% nos demais).
 Por isso os segmentos se distinguem pelo comportamento de uso e pela motivação declarada, não por perfil demográfico.
 
-## Hipóteses e ações candidatas
+## Implicações por segmento
 
-Nada aqui foi testado; são pontos de partida para decidir o que fazer com cada segmento.
+Os retratos descrevem comportamento e o que foi declarado no cadastro. As mudanças abaixo são propostas a testar, não efeitos medidos.
 
-### Distantes
+**Privacidade e não discriminação.** As implicações partem do comportamento de treino e de percentuais por grupo, sem decidir nada por idade, sexo, região ou condição de saúde. Qualquer contato depende de consentimento e de uma forma de sair. Algumas pessoas podem reagir mal ao contato, por isso todo teste precisa de um grupo sem contato.
 
-**Hipóteses:** uma meta de desempenho ou evento pode ter passado; o período anual
-pode permitir que a baixa utilização persista antes de uma decisão de renovação.
+### Vale para os quatro
 
-**Ações candidatas:** avaliar pausa de até 60 dias e plano personalizado.
-Uma eventual prioridade exige risco, efeito incremental da ação, valor e capacidade do CRM.
-Algumas pessoas podem reagir negativamente ao contato; isso deve ser investigado no objetivo 6.
+- **Personalizar pelo uso, não pelo cadastro.** A idade mediana vai de 46,4 a 47,5 anos e as mulheres são de 49,1% a 50,9% em todos. O que separa os grupos é o que e quanto treinam.
+- **Mandar mensagem antes dos dois horários de treino.** Manhã e fim do dia concentram o uso; o almoço fica entre 7,3% e 9,6%.
 
-### Engajados em vídeo
+### Distantes (2.783)
 
-**Hipótese:** o vídeo pode apoiar uma rotina de bem-estar.
+**O que a Vitaliza aprende:** há um grupo que paga por ano (91,8%), usa muito pouco e, quando treina, prefere sair para a rua de manhã.
 
-**Ações candidatas:** testar conteúdo do app por push ou e-mail. A hipótese de que
-desconto custaria receita sem benefício adicional precisa de avaliação de efeito incremental.
+| Frente | O que muda | Dado do retrato |
+|---|---|---|
+| Produto | Um recomeço curto, de poucas semanas, a partir do zero, e um convite para marcar uma meta nova | 2 dias com treino em 90; 27,3% nenhum; 27,5% tinham meta com data |
+| Conteúdo | Planos de corrida e caminhada antes de aulas em vídeo | Corrida 46,5% e caminhada 16,3% dos treinos de quem treinou; mediana de 16,7% em vídeo |
+| Comunicação | Enviar de manhã, falar de desempenho e próximo objetivo, sem citar a ausência | 52,6% treinam de manhã; desempenho em 31,5% das respostas |
 
-### Engajados ao ar livre
+### Engajados em vídeo (4.315)
 
-**Hipótese:** desafios e metas de ritmo podem ser relevantes; os indicadores descritivos
-não demonstram que essas ofertas retenham mais assinantes.
+**O que a Vitaliza aprende:** é o único grupo em que bem-estar pesa muito e desempenho pouco.
 
-**Ações candidatas:** avaliar conteúdo pertinente e frequência de contato comedida,
-considerando efeito incremental e custo.
+| Frente | O que muda | Dado do retrato |
+|---|---|---|
+| Produto | Séries semanais que alternam força, HIIT e ioga, com duas sessões por semana e cerca de 40 minutos | 1,9 treino por semana; 41,5 min; força 29,5%, HIIT 27,0%, ioga 17,2% |
+| Conteúdo | Enquadrar como momento para si e constância, não como marca ou ritmo | Mente / bem-estar 25,0% (demais: 8,4% a 11,8%); desempenho 7,7% (demais: 24,0% a 31,5%) |
+| Comunicação | Priorizar o fim do dia, falar de rotina e constância, sem citar saúde | 50,2% treinam no fim do dia |
 
-### Recém-chegados
+### Engajados ao ar livre (4.793)
 
-**Hipóteses:** a rede pequena pode refletir uma fase inicial; uma aquisição associada
-a metas passageiras pode ter retenção diferente. Ambas precisam de avaliação longitudinal.
+**O que a Vitaliza aprende:** é o maior grupo, o de assinatura mais longa, e faz pouca força.
 
-**Ações candidatas:** avaliar mensagens de primeira meta, rotina e construção de rede.
-Não há efeito de retenção demonstrado para essas ações.
+| Frente | O que muda | Dado do retrato |
+|---|---|---|
+| Produto | Metas de distância e ritmo que funcionem sem relógio | Corrida 47,4%, caminhada 19,5%, pedal 13,8%; só 38,1% têm relógio conectado |
+| Conteúdo | Testar força curta como complemento da corrida | Força 6,7% dos treinos (vídeo: 29,5%) |
+| Comunicação | Priorizar o fim do dia, falar de metas de treino e reconhecer o tempo de casa | 51,1% no fim do dia; desempenho 26,4%; metade assina há 361 dias ou mais |
+
+### Recém-chegados (2.862)
+
+**O que a Vitaliza aprende:** começam com frequência alta, ainda misturam rua e vídeo, quase não têm conexões no app e chegam mais por influenciador.
+
+| Frente | O que muda | Dado do retrato |
+|---|---|---|
+| Produto | Entrada que mostre rua e vídeo, e sugira, entre quem aceitar aparecer, pessoas para seguir | Na média por pessoa, 57,6% dos treinos são corrida, caminhada ou pedal e 42,3% são em vídeo; 0,2 seguidor (demais: 1,9 a 2,1) |
+| Conteúdo | Primeiras semanas com uma meta que a própria pessoa escolhe, sem puxar assunto de peso ou aparência | 27,0% com meta com data |
+| Comunicação | Sequência de boas-vindas coerente com o que o influenciador mostrou; só para quem tem menos de 90 dias | Influenciador 26,7% (demais: 14,2% a 15,1%); 17,2% já assinam há 90 dias ou mais |
+
+### O que testar primeiro
+
+| Teste | Segmento | O que medir |
+|---|---|---|
+| Sugestão de pessoas para seguir na entrada | Recém-chegados | Treinos e conexões nas primeiras semanas, contra grupo sem a sugestão |
+| Força curta para corredores | Engajados ao ar livre | Quantos fazem a primeira sessão e repetem |
+| Recomeço ao ar livre de manhã | Distantes | Quantos voltam a treinar em 30 dias, contra controle |
 
 ## Campanha de agosto: descrição de cliques
 
@@ -231,10 +254,10 @@ motivo pessoal inferido, não cita saúde e não anuncia oferta sem elegibilidad
 
 | Segmento | Tema | Exemplo de mensagem a revisar | Condição |
 |---|---|---|---|
-| Distantes | Retomada sem pressão | “Quer ajustar sua rotina de treinos? Explore as opções do app e escolha um próximo passo que faça sentido para você.” | Não constranger pelo pouco uso; pausa só com elegibilidade validada e efeitos explicados |
-| Engajados em vídeo | Sessões guiadas e continuidade | “Que tal escolher uma sessão guiada para esta semana? Veja as opções de força, funcional e ioga no app.” | Não presumir local, objetivo de saúde ou frequência diária |
-| Engajados ao ar livre | Meta de treino ao ar livre | “Escolha uma meta para o próximo treino de caminhada, corrida ou pedal e acompanhe seu registro no app.” | Não inferir localização nem prometer melhora de desempenho |
-| Recém-chegados | Descoberta do app e primeiro objetivo | “Explore os recursos do app e escolha um objetivo de treino para começar sua rotina.” | Linguagem de entrada só com antiguidade verificada; não usar para os 492 assinantes antigos |
+| Distantes | Plano curto e meta nova | “Que tal um plano curto de caminhada ou corrida? Escolha sua próxima meta no app.” | Não constranger pelo pouco uso; pausa só com elegibilidade validada e efeitos explicados |
+| Engajados em vídeo | Sessões guiadas e constância | “Monte sua semana: duas sessões guiadas de força, HIIT ou ioga, no seu ritmo.” | Não presumir local, objetivo de saúde ou frequência diária |
+| Engajados ao ar livre | Meta de distância ou ritmo | “Escolha uma meta de distância ou ritmo para o próximo treino e acompanhe seu registro no app.” | Não inferir localização nem prometer melhora de desempenho |
+| Recém-chegados | Primeira meta, na rua ou em vídeo | “Escolha sua primeira meta e experimente um treino ao ar livre ou em vídeo.” | Linguagem de entrada só com antiguidade verificada; não usar para os 492 assinantes antigos |
 
 ## Limites e decisões pendentes
 

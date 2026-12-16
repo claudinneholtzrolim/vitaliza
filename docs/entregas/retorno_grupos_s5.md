@@ -22,7 +22,7 @@ Fórmulas:
 - **Custo** = preparação (R$ 400) + tratados × custo por pessoa do canal (e-mail R$ 0,01, WhatsApp R$ 0,40, atendimento R$ 18, IA R$ 0,02).
 - **Valor de quem fica** = contribuição mensal média do grupo × 3 meses (permanência) ou × 12 meses (religação do anual).
 - **Resultado** = tratados × ganho sobre o controle × (valor de quem fica − mês grátis, quando houver) − custo.
-- **Empate** = custo ÷ (tratados × valor de quem fica): o ganho mínimo, em pontos, para a ação se pagar.
+- **Empate** = custo ÷ (tratados × (valor de quem fica − mês grátis, quando houver)): o ganho mínimo, em pontos, para a ação se pagar. No atendimento, R$ 210,57 − R$ 25 = R$ 185,57 por anual que religa, por isso 11,2 pontos.
 
 | Ação | Grupo | Tratados | Custo | Empata com | Efeito zero | Efeito de 30 dias | Efeito de 52 dias |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -32,7 +32,7 @@ Fórmulas:
 | Cupom de 30%, resgate de 10% | Ligada, em risco | 300 | R$ 1.086 | — | −R$ 1.086 | +R$ 18 | +R$ 1.209 |
 | Cupom de 30%, resgate de 100% | Ligada, em risco | 300 | R$ 10.782 | — | −R$ 10.782 | −R$ 9.678 | −R$ 8.487 |
 
-Os ganhos são os da campanha de agosto, recortados por grupo de risco depois do sorteio: são hipóteses a testar. O WhatsApp usa o ganho de religação visto em e-mail e push (0,9 ponto), porque o canal não foi testado. O atendimento não tem efeito medido; por isso aparece só como custo.
+Os ganhos são os da campanha de agosto, com os grupos de risco montados em 01/08/2026, a mesma data do teste do modelo (decisão da #50): 2,3 pontos para o desafio e 3,8 para o cupom em 30 dias. Com os grupos de 10/08, só com informação anterior ao envio, seriam 3,7 e 5,1. São recortes feitos depois do sorteio: hipóteses a testar. O WhatsApp usa o ganho de religação visto em e-mail e push (0,9 ponto), porque o canal não foi testado. O atendimento não tem efeito medido; por isso aparece só como custo.
 
 ## Teto
 
@@ -65,8 +65,8 @@ O teto conta o mês grátis de todos os 150 atendidos (R$ 3.750), e não só de 
 
 O alerta fica entre 17,4% e 19,7% em todos os perfis, e o modelo captura parcela parecida das saídas em cada um. O modelo não usa sexo, idade nem região, e o alerta não se concentra em nenhum desses grupos. Não há pagantes da região Norte na base. A faixa até 29 anos e quem não informou a data são grupos pequenos; neles a diferença de saídas capturadas é ruído.
 
-## Pendente
+## Notas
 
-- **Atendimento:** o custo pelas premissas é R$ 3.103 (R$ 400 + 150 × R$ 18,02). A issue #50 mostra R$ 2.839; falta a conta que explica a diferença.
-- **Ganho do desafio e do cupom em "ligada, em risco":** recalculado com os grupos de 01/08/2026, o ganho de 30 dias do desafio fica em 2,4 pontos e o do cupom em 3,9, perto dos 2,3 e 3,8 da issue; com os grupos de 10/08, fica em 3,9 e 5,7. A data que vale precisa ser decidida com o passo 3. A tabela acima usa os números da issue.
+- **Atendimento:** o custo fixo é R$ 3.103 (R$ 400 + 150 × R$ 18,02), como corrigido na #50; o mês grátis entra por pessoa que religa e, no teto, para todos os atendidos.
+- Os ganhos de agosto ficam como hipóteses; o WhatsApp é cenário, porque o ganho de 0,9 ponto tem intervalo de −2,7 a 4,4.
 - Quando o arquivo de grupos do passo 4 existir, as contagens passam a vir dele.

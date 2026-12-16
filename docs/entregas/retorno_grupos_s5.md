@@ -38,8 +38,10 @@ Os ganhos são os da campanha de agosto, recortados por grupo de risco depois do
 
 | Item | Valor | Limite | Uso |
 |---|---:|---:|---:|
-| Custo do mês sem o cupom | R$ 4.536 | R$ 40.000 | 11% |
-| Custo do mês com o cupom no pior caso | R$ 15.318 | R$ 40.000 | 38% |
+| Custo do mês sem o cupom | R$ 8.286 | R$ 40.000 | 21% |
+| Custo do mês com o cupom no pior caso | R$ 19.068 | R$ 40.000 | 48% |
+
+O teto conta o mês grátis de todos os 150 atendidos (R$ 3.750), e não só de quem religar, como decidido na #50.
 | Mensagens de WhatsApp | 1.395 | 1.500 | 93% |
 | Atendimentos humanos | 150 | 300 | 50% |
 

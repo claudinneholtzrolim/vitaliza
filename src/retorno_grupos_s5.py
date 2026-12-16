@@ -233,11 +233,13 @@ def acoes(contagem, f, valor):
 
 def teto(tabela):
     p = PREMISSAS
-    sem_cupom = tabela.loc[~tabela.acao.str.startswith("cupom"), "custo_fixo"].sum()
+    # Decisão de 16/12 (decisoes.md, #50): o teto conta o mês grátis de todos os atendidos, não só o esperado.
+    mes_gratis = p["tratados_atendimento"] * p["mes_gratis"]
+    sem_cupom = tabela.loc[~tabela.acao.str.startswith("cupom"), "custo_fixo"].sum() + mes_gratis
     cupom_max = tabela.loc[tabela.acao == "cupom, resgate de 100%", "custo_fixo"].iloc[0]
     trat = tabela.set_index("acao").tratados
     return pd.DataFrame([
-        dict(item="custo do mês sem o cupom", valor=sem_cupom, limite=p["teto_crm_mes"], uso_pct=100 * sem_cupom / p["teto_crm_mes"]),
+        dict(item="custo do mês sem o cupom, com o mês grátis de todos os atendidos", valor=sem_cupom, limite=p["teto_crm_mes"], uso_pct=100 * sem_cupom / p["teto_crm_mes"]),
         dict(item="custo do mês com o cupom no pior caso", valor=sem_cupom + cupom_max, limite=p["teto_crm_mes"],
              uso_pct=100 * (sem_cupom + cupom_max) / p["teto_crm_mes"]),
         dict(item="mensagens de WhatsApp", valor=trat["whatsapp"], limite=p["teto_whatsapp_mes"], uso_pct=100 * trat["whatsapp"] / p["teto_whatsapp_mes"]),

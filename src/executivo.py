@@ -269,10 +269,50 @@ def retratos(d):
 
 
 def secao_implicacoes(d):
-    return [
+    r = d["retrato"]
+    v = lambda indicador, chave: float(r.loc[indicador, SEGMENTOS[chave][0]])
+    faixa = lambda indicador, chaves: (
+        f"{pct(min(v(indicador, k) for k in chaves))} a {pct(max(v(indicador, k) for k in chaves))}")
+    almoco = "período predominante: almoço (11h–13h59), %"
+    manha = "período predominante: manhã (5h–9h59), %"
+    fim = "período predominante: fim do dia (17h–21h59), %"
+    desemp = "tema: desempenho, % das respostas com conteúdo"
+    bem = "tema: mente / bem-estar, % das respostas com conteúdo"
+    meta = "meta com data, % das respostas com conteúdo"
+    infl = "aquisição: influenciador, %"
+    linhas = [
         "## 4. O que cada segmento muda para a Vitaliza",
-        pendente(24, "implicações para produto, conteúdo e comunicação em cada segmento, cada uma ligada a um número do retrato."),
+        "**Os segmentos pedem produto, conteúdo e comunicação diferentes, e a diferença está no uso, não no cadastro.** "
+        "Por isso a personalização parte do que e de quando cada grupo treina; as mensagens vão antes da manhã e do fim do dia, "
+        f"porque o almoço é o horário principal de só {faixa(almoco, SEGMENTOS)} das pessoas em cada grupo. São propostas a testar, não efeitos medidos, "
+        "e todo contato depende de consentimento, de uma forma de sair e de um grupo sem contato para comparar.",
     ]
+    tabela = [
+        "| Segmento | Produto | Conteúdo | Comunicação |",
+        "|---|---|---|---|",
+        f"| **{SEGMENTOS[0][0]}**: pagam por ano ({pct(v('plano: anual, %', 0))}) e quase não treinam "
+        f"| Recomeço curto, de poucas semanas, com convite para marcar uma meta nova: {br(v('dias com treino em 90 dias, mediana', 0))} dias com treino em 90 "
+        f"(mediana) e {pct(v(meta, 0))} tinham meta com data "
+        f"| Planos de corrida e caminhada antes de aulas em vídeo: são {pct(v('corrida, parcela média por pessoa, %', 0))} e "
+        f"{pct(v('caminhada, parcela média por pessoa, %', 0))} dos treinos "
+        f"| De manhã ({pct(v(manha, 0))}), falando de desempenho e do próximo objetivo ({pct(v(desemp, 0))}), sem citar a ausência |",
+        f"| **{SEGMENTOS[1][0]}**: o único grupo em que bem-estar pesa muito e desempenho pouco "
+        f"| Séries semanais de força, HIIT e ioga ({pct(v('forca, parcela média por pessoa, %', 1))}, {pct(v('hiit, parcela média por pessoa, %', 1))} e "
+        f"{pct(v('yoga, parcela média por pessoa, %', 1))} dos treinos), em cerca de duas sessões por semana "
+        f"| Momento para si e constância, não marca ou ritmo: bem-estar em {pct(v(bem, 1))} das respostas (demais: {faixa(bem, [0, 2, 3])}) "
+        f"| No fim do dia ({pct(v(fim, 1))}), falando de rotina, sem citar saúde |",
+        f"| **{SEGMENTOS[2][0]}**: o maior grupo, com a assinatura mais longa e pouca força "
+        f"| Metas de distância e ritmo: corrida, caminhada e pedal são {pct(v('corrida, parcela média por pessoa, %', 2) + v('caminhada, parcela média por pessoa, %', 2) + v('pedal, parcela média por pessoa, %', 2))} dos treinos "
+        f"| Força curta como complemento da corrida: força é {pct(v('forca, parcela média por pessoa, %', 2))} dos treinos (vídeo: {pct(v('forca, parcela média por pessoa, %', 1))}) "
+        f"| No fim do dia ({pct(v(fim, 2))}), com metas de treino ({pct(v(desemp, 2))}) e reconhecendo o tempo de casa ({br(v('dias de assinatura, mediana', 2))} dias de mediana) |",
+        f"| **{SEGMENTOS[3][0]}**: começam treinando bastante e chegam mais por influenciador "
+        f"| Entrada que mostre rua e vídeo, que ainda se misturam: {pct(sum(v(f'{t}, parcela média por pessoa, %', 3) for t in ['corrida', 'caminhada', 'pedal']))} dos treinos ao ar livre "
+        f"e {pct(sum(v(f'{t}, parcela média por pessoa, %', 3) for t in ['forca', 'funcional', 'hiit', 'yoga']))} em vídeo, na média por pessoa "
+        f"| Primeiras semanas com uma meta escolhida pela pessoa ({pct(v(meta, 3))} já citam meta com data), sem falar de peso ou aparência "
+        f"| Boas-vindas coerentes com o que o influenciador mostrou ({pct(v(infl, 3))}, contra {faixa(infl, [0, 1, 2])} nos demais), só para quem tem menos de 90 dias ({pct(v('menos de 90 dias, %', 3))}) |",
+    ]
+    linhas.append("\n".join(tabela))
+    return linhas
 
 
 def secao_churn_valor(d):
@@ -330,7 +370,12 @@ def secao_acao(d):
             "- **Acompanhar o uso como sinal de risco.** Quem treina menos sai mais, nos dois planos; o uso registrado é o sinal mais barato para agir cedo.",
             "- **Testar antes de escalar.** A campanha de agosto mudou pouco o uso e não teve efeito claro na saída. Uma nova ação de retenção precisa de grupo de controle e de uma medida de efeito, não só de risco.",
         ]),
-        pendente(24, "ações concretas por segmento, com o dado que sustenta cada uma."),
+        "**Três testes para começar, cada um com grupo de controle:**",
+        "\n".join([
+            f"- **{SEGMENTOS[3][0]}:** sugerir pessoas para seguir na entrada, entre quem aceitar aparecer, e medir treinos e conexões nas primeiras semanas.",
+            f"- **{SEGMENTOS[2][0]}:** oferecer força curta para corredores e medir quantos fazem a primeira sessão e quantos repetem.",
+            f"- **{SEGMENTOS[0][0]}:** propor um recomeço ao ar livre, de manhã, e medir quantos voltam a treinar em 30 dias.",
+        ]),
     ]
 
 

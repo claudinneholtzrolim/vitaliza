@@ -50,7 +50,14 @@ Os Recém-chegados vêm mais de influenciadores (26,7%, contra 14,2% a 15,1% nos
 
 ## 4. O que cada segmento muda para a Vitaliza
 
-> **Pendente (#24):** implicações para produto, conteúdo e comunicação em cada segmento, cada uma ligada a um número do retrato.
+**Os segmentos pedem produto, conteúdo e comunicação diferentes, e a diferença está no uso, não no cadastro.** Por isso a personalização parte do que e de quando cada grupo treina; as mensagens vão antes da manhã e do fim do dia, porque o almoço é o horário principal de só 7,3% a 9,6% das pessoas em cada grupo. São propostas a testar, não efeitos medidos, e todo contato depende de consentimento, de uma forma de sair e de um grupo sem contato para comparar.
+
+| Segmento | Produto | Conteúdo | Comunicação |
+|---|---|---|---|
+| **Distantes**: pagam por ano (91,8%) e quase não treinam | Recomeço curto, de poucas semanas, com convite para marcar uma meta nova: 2 dias com treino em 90 (mediana) e 27,5% tinham meta com data | Planos de corrida e caminhada antes de aulas em vídeo: são 46,5% e 16,3% dos treinos | De manhã (52,6%), falando de desempenho e do próximo objetivo (31,5%), sem citar a ausência |
+| **Engajados em vídeo**: o único grupo em que bem-estar pesa muito e desempenho pouco | Séries semanais de força, HIIT e ioga (29,5%, 27,0% e 17,2% dos treinos), em cerca de duas sessões por semana | Momento para si e constância, não marca ou ritmo: bem-estar em 25,0% das respostas (demais: 8,4% a 11,8%) | No fim do dia (50,2%), falando de rotina, sem citar saúde |
+| **Engajados ao ar livre**: o maior grupo, com a assinatura mais longa e pouca força | Metas de distância e ritmo: corrida, caminhada e pedal são 80,7% dos treinos | Força curta como complemento da corrida: força é 6,7% dos treinos (vídeo: 29,5%) | No fim do dia (51,1%), com metas de treino (26,4%) e reconhecendo o tempo de casa (361 dias de mediana) |
+| **Recém-chegados**: começam treinando bastante e chegam mais por influenciador | Entrada que mostre rua e vídeo, que ainda se misturam: 57,6% dos treinos ao ar livre e 42,3% em vídeo, na média por pessoa | Primeiras semanas com uma meta escolhida pela pessoa (27,0% já citam meta com data), sem falar de peso ou aparência | Boas-vindas coerentes com o que o influenciador mostrou (26,7%, contra 14,2% a 15,1% nos demais), só para quem tem menos de 90 dias (82,8%) |
 
 ## 5. Churn e valor por segmento
 
@@ -75,4 +82,8 @@ O segmento de setembro usa só o comportamento até 31/08, para não classificar
 - **Acompanhar o uso como sinal de risco.** Quem treina menos sai mais, nos dois planos; o uso registrado é o sinal mais barato para agir cedo.
 - **Testar antes de escalar.** A campanha de agosto mudou pouco o uso e não teve efeito claro na saída. Uma nova ação de retenção precisa de grupo de controle e de uma medida de efeito, não só de risco.
 
-> **Pendente (#24):** ações concretas por segmento, com o dado que sustenta cada uma.
+**Três testes para começar, cada um com grupo de controle:**
+
+- **Recém-chegados:** sugerir pessoas para seguir na entrada, entre quem aceitar aparecer, e medir treinos e conexões nas primeiras semanas.
+- **Engajados ao ar livre:** oferecer força curta para corredores e medir quantos fazem a primeira sessão e quantos repetem.
+- **Distantes:** propor um recomeço ao ar livre, de manhã, e medir quantos voltam a treinar em 30 dias.

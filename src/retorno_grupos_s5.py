@@ -136,7 +136,53 @@ def grupos_de_risco(eventos, periodos, uso):
     em_risco = ~f.desligada & ~nao_acordar & f.alerta
     f["grupo"] = np.select([vence_breve, vence_depois, nao_acordar, em_risco], GRUPOS[:4], GRUPOS[4])
     assert len(f) == PAGANTES and f.user_id.is_unique
-    return f, limiar
+    return f, limiar, pontuar
+
+
+REGIOES = {
+    "Norte": ["AC", "AM", "AP", "PA", "RO", "RR", "TO"],
+    "Nordeste": ["AL", "BA", "CE", "MA", "PB", "PE", "PI", "RN", "SE"],
+    "Centro-Oeste": ["DF", "GO", "MS", "MT"],
+    "Sudeste": ["ES", "MG", "RJ", "SP"],
+    "Sul": ["PR", "RS", "SC"],
+}
+FAIXAS = [0, 30, 40, 50, 60, 200]
+ROTULOS_FAIXAS = ["até 29", "30 a 39", "40 a 49", "50 a 59", "60 ou mais"]
+
+
+def perfil(f, usuarios, dia):
+    f = f.merge(usuarios, on="user_id", how="left", validate="one_to_one")
+    idade = (pd.Timestamp(dia) - pd.to_datetime(f.data_nascimento, errors="coerce")).dt.days / 365.25
+    f["faixa_idade"] = pd.cut(idade, FAIXAS, right=False, labels=ROTULOS_FAIXAS).astype(object).fillna("sem data")
+    f["regiao"] = f.uf.str.strip().str.upper().map({uf: r for r, ufs in REGIOES.items() for uf in ufs}).fillna("sem UF")
+    sexo = f.sexo.str.strip().str.lower().str[0].map({"f": "feminino", "m": "masculino"})
+    f["sexo"] = sexo.fillna("sem resposta")  # F, Fem e feminino são a mesma resposta
+    return f
+
+
+def alerta_por_perfil(f_corte, teste, usuarios):
+    """Taxa de alerta no corte e, no teste de 01/08, saída real, precisão e saídas capturadas por perfil."""
+    corte = perfil(f_corte, usuarios, CORTE)
+    teste = perfil(teste, usuarios, "2026-08-01")
+    linhas = []
+    ordens = {"sexo": ["feminino", "masculino", "sem resposta"], "faixa_idade": ROTULOS_FAIXAS + ["sem data"],
+              "regiao": list(REGIOES) + ["sem UF"]}
+    for dimensao, ordem in ordens.items():
+        for valor in ordem:
+            g = corte.loc[corte[dimensao] == valor]
+            if g.empty:
+                continue
+            t = teste.loc[teste[dimensao] == valor]
+            linhas.append(dict(
+                dimensao=dimensao, valor=valor, pagantes_corte=len(g), alerta_corte_pct=100 * g.alerta.mean(),
+                ativos_teste=len(t), alerta_teste_pct=100 * t.alerta.mean(), saida_60d_teste_pct=100 * t.saiu.mean(),
+                precisao_teste_pct=100 * (t.alerta & t.saiu).sum() / max(t.alerta.sum(), 1),
+                saidas_capturadas_teste_pct=100 * (t.alerta & t.saiu).sum() / max(t.saiu.sum(), 1),
+            ))
+    tabela = pd.DataFrame(linhas)
+    for dimensao, g in tabela.groupby("dimensao"):
+        assert g.pagantes_corte.sum() == PAGANTES, dimensao
+    return tabela
 
 
 def acoes(contagem, f, valor):
@@ -203,7 +249,7 @@ def teto(tabela):
 def main():
     SAIDA.mkdir(parents=True, exist_ok=True)
     usuarios, eventos, periodos, uso = carregar_base()
-    f, limiar = grupos_de_risco(eventos, periodos, uso)
+    f, limiar, pontuar = grupos_de_risco(eventos, periodos, uso)
     valor = f[["user_id"]].merge(pd.read_csv(VALOR, usecols=["user_id", "contribuicao_equivalente_mes"], encoding="utf-8"),
                                  on="user_id", how="left", validate="one_to_one").contribuicao_equivalente_mes
     valor.index = f.index
@@ -218,6 +264,11 @@ def main():
     teto(tabela).to_csv(SAIDA / "teto.csv", index=False, encoding="utf-8", float_format="%.2f")
     pd.DataFrame([{"premissa": k, "valor": v} for k, v in PREMISSAS.items()] + [{"premissa": "limiar_do_modelo", "valor": limiar}]
                  ).to_csv(SAIDA / "premissas.csv", index=False, encoding="utf-8")
+    teste = retrato("2026-08-01", eventos, periodos, uso)
+    teste["alerta"] = pontuar(teste) >= limiar
+    alerta = alerta_por_perfil(f, teste, usuarios)
+    alerta.to_csv(SAIDA / "alerta_por_perfil.csv", index=False, encoding="utf-8", float_format="%.1f")
+    print(alerta.round(1).to_string(index=False))
     print(grupos.to_string(index=False))
     print(tabela[["acao", "tratados", "custo_fixo", "empata_com_pp", "resultado_zero", "resultado_30 dias", "resultado_52 dias"]].round(2).to_string(index=False))
     print(teto(tabela).round(1).to_string(index=False))

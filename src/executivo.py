@@ -1,6 +1,10 @@
 """Gera o relatório executivo do grupo a partir das saídas agregadas das frentes.
 
-Uso: python src/executivo.py (depois de python src/reproduzir_entrega_s10.py).
+Uso, nesta ordem (cada script lê o que o anterior grava):
+    python src/reproduzir_entrega_s10.py
+    python src/pendencias_qualidade_s5.py
+    python src/retorno_grupos_s5.py
+    python src/executivo.py
 Saída: saidas/executivo/Executivo_Vitaliza.md, o PDF e os gráficos em saidas/executivo/graficos/.
 Todo número vem de um arquivo de origem; nenhum é digitado no texto.
 """
@@ -126,6 +130,8 @@ def carregar():
             "grupos": pd.read_csv(RETORNO / "grupos.csv", encoding="utf-8").set_index("grupo"),
             "acoes": pd.read_csv(RETORNO / "retorno_por_acao.csv", encoding="utf-8").set_index("acao"),
             "teto": pd.read_csv(RETORNO / "teto.csv", encoding="utf-8"),
+            "ganhos": pd.read_csv(RETORNO / "ganhos_agosto.csv", encoding="utf-8"),
+            "modelo": pd.read_csv(RETORNO / "modelo_teste.csv", encoding="utf-8").iloc[0],
         }
     d["campanha"] = None
     if (CAMPANHA / "efeito_uso_vs_controle.csv").exists():
@@ -138,8 +144,6 @@ def carregar():
 
 def secao_base(d):
     m = d["churn_mensal"]
-    p = d["pendencias"]
-    cb, ac, inf = p["chargebacks"], p["antes_do_cadastro"], p["anual_influenciador"]
     pico = m.churn_pct.idxmax()
     pico_nome = {"2026-04": "abril de 2026"}.get(pico, pico)
     linhas = [
@@ -153,24 +157,26 @@ def secao_base(d):
         f"Quem não treinou no mês anterior saiu mais: {pct(d['churn_sem_treino'])} contra {pct(d['churn_8_treinos'])} entre quem fez oito treinos ou mais (2026). "
         "É uma associação, não a causa da saída; mesmo assim, uso em queda é o sinal mais claro disponível para agir cedo.",
         "![Churn em 2026 pelo uso no mês anterior](graficos/02_churn_uso_anterior.svg)",
+    ]
+    return linhas
+
+
+def secao_anexo(d):
+    """Método e processo: fora do corpo do relatório, como pede o AGENTS.md."""
+    e, p, c = d["exploracao"], d["pendencias"], d["cluster"]
+    cb, ac, inf = p["chargebacks"], p["antes_do_cadastro"], p["anual_influenciador"]
+    linhas = [
+        "## Anexo: como os números foram obtidos",
         "**Os números resistem às três dúvidas de qualidade em aberto.** "
         f"Há {br(cb['chargebacks_pagamentos'])} chargebacks e {br(cb['assinaturas_fim_chargeback'])} assinaturas encerradas por chargeback: "
         f"{br(cb['divergentes_ativos_pagantes'])} pessoas seguem pagando depois da contestação. Encerrá-las levaria a base a {br(cb['pagantes_alternativa_B_encerrar'])}, sem mudar o faturamento histórico. "
         f"As {br(ac['assinaturas_antes_cadastro'])} assinaturas que começam antes do cadastro são todas de contas de teste, que já não contam. "
         f"E os {br(inf['selecionados'])} anuais vindos de influenciador renovam a preço cheio, o que soma {reais(inf['diferenca_bruta_ano_reais'])} brutos por ano "
-        f"({reais(inf['diferenca_liquida_ano_reais'], 2)} líquidos) à projeção.",
-    ]
-    return linhas
-
-
-def secao_exploracao(d):
-    e = d["exploracao"]
-    linhas = [
-        "## 2. O que a exploração mostrou",
+        f"({reais(inf['diferenca_liquida_ano_reais'], 2)} líquidos) à receita esperada.",
         f"**Antes de agrupar, foi preciso limpar o uso registrado.** {br(d['treinos_duplicados'])} treinos apareciam duas vezes (relógio e cópia no app) "
         f"e {br(d['cobrancas_duplicadas'])} cobranças aprovadas estavam duplicadas. "
         f"Entre os {br(e['pessoas'])} pagantes, {br(e['sem_treino_90d'])} não treinaram nos 90 dias anteriores ao corte e "
-        f"{br(e['exposicao_menor_90'])} assinavam havia menos de 90 dias; por isso a frequência é medida em relação ao tempo de assinatura dentro da janela.",
+        f"{br(e['exposicao_menor_90'])} tinham conta criada havia menos de 90 dias; por isso a frequência é medida em relação ao tempo de conta dentro da janela.",
     ]
     t, c = d["tratamentos"], d["chamados"]
     taxa = t[("taxa_dias_ativos_90d", "taxa pela exposição")]
@@ -195,13 +201,25 @@ def secao_exploracao(d):
         f"Incluídos, eles criariam um grupo só de quem abriu chamado ({br(grupo_chamado)} pessoas) e desmontariam os segmentos "
         f"(concordância de {br(c[('sensibilidade', 'ari_entre_cenarios')], 2)} com os atuais). Chamado continua servindo para descrever os segmentos."
     )
+    linhas.append(
+        f"**Os segmentos são estáveis, com fronteiras suaves.** Os grupos se repetem quase iguais quando os dados são reamostrados "
+        f"(concordância média de {br(d['cluster']['ari_medio'], 2)} em 1), mas a silhueta é de {br(d['cluster']['silhueta'], 2)}."
+    )
+    r = d["retorno"]
+    if r is not None:
+        linhas.append(
+            f"**Renovação desligada: {br(d['valor_seg'].renovacao_desligada.sum())} ou "
+            f"{br(r['grupos'].loc[['Renovação desligada, vence em breve', 'Renovação desligada, vence depois'], 'pessoas'].sum())}.** "
+            "O primeiro número, por segmento, vem do retrato de assinaturas.csv em 01/10; o segundo, dos grupos de risco, vem dos eventos até 30/09, "
+            "que não usam informação posterior ao corte."
+        )
     return linhas
 
 
 def secao_segmentos(d):
-    perfil, c = d["perfil"], d["cluster"]
+    perfil = d["perfil"]
     linhas = [
-        "## 3. Quatro segmentos",
+        "## 2. Quatro segmentos",
         "**A carteira se divide em quatro padrões de uso: dois engajados, que se distinguem pelo meio de treino, um de quem quase não treina e um de quem acabou de chegar.**",
     ]
     tabela = [
@@ -217,9 +235,7 @@ def secao_segmentos(d):
     linhas.append("\n".join(tabela))
     linhas.append("![Pagantes e dias ativos por segmento](graficos/03_segmentos.svg)")
     linhas.append(
-        f"Os grupos se repetem quase iguais quando os dados são reamostrados (concordância média de {br(c['ari_medio'], 2)} em 1), "
-        f"mas as fronteiras entre eles são suaves (silhueta de {br(c['silhueta'], 2)}). "
-        "Eles descrevem tendências da carteira, não tipos fechados de pessoa; vídeo indica o meio de treino, não que a pessoa treina em casa."
+        "Os segmentos descrevem tendências da carteira, não tipos fechados de pessoa; vídeo indica o meio de treino, não que a pessoa treina em casa."
     )
     linhas.extend(retratos(d))
 
@@ -289,7 +305,7 @@ def secao_implicacoes(d):
     meta = "meta com data, % das respostas com conteúdo"
     infl = "aquisição: influenciador, %"
     linhas = [
-        "## 4. O que cada segmento muda para a Vitaliza",
+        "## 3. O que cada segmento muda para a Vitaliza",
         "**Os segmentos pedem produto, conteúdo e comunicação diferentes, e a diferença está no uso, não no cadastro.** "
         "Por isso a personalização parte do que e de quando cada grupo treina; as mensagens vão antes da manhã e do fim do dia, "
         f"porque o almoço é o horário principal de só {faixa(almoco, SEGMENTOS)} das pessoas em cada grupo. São propostas a testar, não efeitos medidos, "
@@ -320,6 +336,7 @@ def secao_implicacoes(d):
         f"| Boas-vindas coerentes com o que o influenciador mostrou ({pct(v(infl, 3))}, contra {faixa(infl, [0, 1, 2])} nos demais), só para quem tem menos de 90 dias ({pct(v('menos de 90 dias, %', 3))}) |",
     ]
     linhas.append("\n".join(tabela))
+    linhas.append("![Horário principal de treino por segmento](graficos/05_horario_segmento.svg)")
     return linhas
 
 
@@ -327,9 +344,8 @@ def secao_churn_valor(d):
     s10 = d["s10"]
     camp = s10["campanha"]
     des, ctl = camp["desafio"], camp["controle"]
-    teste = s10["teste"]
     linhas = [
-        "## 5. Churn e valor por segmento",
+        "## 4. Churn e valor por segmento",
     ]
     churn, valor = d["churn_seg"], d["valor_seg"]
     dist = SEGMENTOS[0][0]
@@ -362,10 +378,14 @@ def secao_churn_valor(d):
         "O segmento de setembro usa só o comportamento até 31/08, para não classificar quem saiu pelo que fez depois. "
         "A contribuição desconta as taxas de canal e o custo de servir de R$ 4,20 por pessoa."
     )
+    r = d["retorno"]
+    if r is None:
+        return linhas + [pendente(51, "desempenho do modelo com a renovação no teste de 01/08/2026.")]
+    m = r["modelo"]
     linhas += [
         "**Prever quem vai sair já funciona; saber o que faz a pessoa ficar ainda não.** "
-        f"Um modelo simples identificou {br(teste['acertos'])} das {br(teste['saidas'])} saídas de agosto e setembro com {br(teste['alertas'])} alertas "
-        f"(AUC de {br(teste['auc'], 2)}). Mas, na campanha de agosto, a taxa de saída em 30 dias do desafio ({pct(100 * des['mean'], 2)}) "
+        f"O modelo com a renovação desligada identificou {br(m.saidas_capturadas)} das {br(m.saidas_60d)} saídas em 60 dias a partir de 01/08/2026 "
+        f"com {br(m.alertas)} alertas (AUC de {br(m.auc, 2)}). Mas, na campanha de agosto, a taxa de saída em 30 dias do desafio ({pct(100 * des['mean'], 2)}) "
         f"não se distinguiu da do controle ({pct(100 * ctl['mean'], 2)}). Prever o risco não mostra que um contato evita a saída.",
     ]
     return linhas
@@ -373,7 +393,7 @@ def secao_churn_valor(d):
 
 def secao_risco(d):
     r = d["retorno"]
-    linhas = ["## 6. Grupos de risco e retorno"]
+    linhas = ["## 5. Grupos de risco e retorno"]
     if r is None:
         return linhas + [pendente(51, "grupos de risco pela renovação, retorno de cada ação e teto do CRM.")]
     g, a, t = r["grupos"], r["acoes"], r["teto"]
@@ -382,18 +402,23 @@ def secao_risco(d):
     for nome, linha in g.iterrows():
         tabela.append(f"| **{nome}** | {br(linha.pessoas)} | {reais(linha.contribuicao_mensal_media, 2)} |")
     tabela.append(f"| **Total** | {br(g.pessoas.sum())} | |")
-    des, wpp, ate = a.loc["desafio"], a.loc["whatsapp"], a.loc["atendimento"]
+    des, wpp, ate, tot = a.loc["desafio"], a.loc["whatsapp"], a.loc["atendimento"], a.loc["total sem o cupom"]
     pior = t.loc[t.item.str.startswith("custo do mês com o cupom")].iloc[0]
+    ganho = r["ganhos"].set_index(["acao", "cenario"]).loc[("desafio", "30 dias")]
     return linhas + [
         "**A renovação desligada é a primeira divisão: quem desligou vai para recuperação; quem ainda renova, para prevenção.** "
         f"{br(desligada)} pagantes estavam com a renovação desligada em 30/09/2026. Entre quem renova, o modelo aponta "
-        f"{br(g.loc['Renovação ligada, em risco', 'pessoas'])} em risco, o grupo de maior contribuição.",
+        f"{br(g.loc['Renovação ligada, em risco', 'pessoas'])} em risco, o grupo de maior contribuição média por pessoa "
+        f"({reais(g.loc['Renovação ligada, em risco', 'contribuicao_mensal_media'], 2)} por mês).",
         "\n".join(tabela),
+        "![Pagantes por grupo de risco](graficos/06_grupos_risco.svg)",
         f"**A prevenção barata se paga com ganho pequeno; a recuperação ainda é aprendizado.** O desafio de treino para "
         f"{br(des.tratados)} pessoas em risco custa {reais(des.custo_fixo)} e empata com {br(des.empata_com_pp, 1)} ponto de permanência; "
-        f"com o ganho de 30 dias visto em agosto, rende {reais(des['resultado_30 dias'])} no mês. O convite por WhatsApp a "
+        f"com o ganho de 30 dias visto em agosto ({pp(ganho.ganho_pp)}, intervalo de 95% de {br(ganho.ic95_inf, 1)} a {br(ganho.ic95_sup, 1)}), "
+        f"rende {reais(des['resultado_30 dias'])} no mês e se paga em {br(des['payback_meses_30 dias'], 1)} mês. O convite por WhatsApp a "
         f"{br(wpp.tratados)} anuais que desligaram rende {reais(wpp['resultado_30 dias'])} se repetir o ganho de e-mail e push, que não é "
         f"diferente de zero. O atendimento humano a {br(ate.tratados)} anuais custa {reais(ate.custo_fixo)} e serve para medir o efeito. "
+        f"Juntas, as três ações custam {reais(tot.custo_fixo)} no mês e rendem {reais(tot['resultado_30 dias'])} com o ganho de 30 dias. "
         f"No pior caso, com o cupom resgatado por todos e o mês grátis dado a todos os atendidos, o mês custa {reais(pior.valor)}, "
         f"{pct(pior.uso_pct, 0)} do orçamento de CRM. Os ganhos de agosto são hipóteses a confirmar com grupo de controle.",
     ]
@@ -401,14 +426,24 @@ def secao_risco(d):
 
 def secao_acao(d):
     return [
-        "## 7. O que fazer agora",
+        "## 6. O que fazer agora",
         "\n".join([
             "- **Acompanhar o uso como sinal de risco.** Quem treina menos sai mais, nos dois planos; o uso registrado é o sinal mais barato para agir cedo.",
             "- **Testar antes de escalar.** A campanha de agosto mudou pouco o uso e não teve efeito claro na saída. Uma nova ação de retenção precisa de grupo de controle e de uma medida de efeito, não só de risco.",
         ]),
-        "**Três testes para começar, cada um com grupo de controle:**",
+        "**Uma ação por grupo de risco, cada uma com grupo de controle:**",
         "\n".join([
-            f"- **{SEGMENTOS[3][0]}:** sugerir pessoas para seguir na entrada, entre quem aceitar aparecer, e medir treinos e conexões nas primeiras semanas.",
+            "- **Renovação ligada, em risco:** desafio de treino por e-mail e push; cupom de 30% só numa amostra de 300.",
+            "- **Renovação desligada, vence em breve:** atendimento humano e 1 mês grátis para os anuais que religarem; pausa de até 60 dias para os mensais.",
+            "- **Renovação desligada, vence depois:** convite para voltar por WhatsApp.",
+            "- **Não acordar:** nenhum contato; acompanhar a saída.",
+            "- **Demais:** push, no máximo um por semana.",
+        ]),
+        "**Três testes por segmento, para o tom e o produto:**",
+        "\n".join([
+            f"- **{SEGMENTOS[3][0]}:** têm em média {br(d['perfil'].loc[3, 'seguidores_media'], 1)} seguidor, contra "
+            f"{br(min(d['perfil'].loc[k, 'seguidores_media'] for k in range(3)), 1)} a {br(max(d['perfil'].loc[k, 'seguidores_media'] for k in range(3)), 1)} nos demais. "
+            "Sugerir pessoas para seguir na entrada, entre quem aceitar aparecer, e medir treinos e conexões nas primeiras semanas.",
             f"- **{SEGMENTOS[2][0]}:** oferecer força curta para corredores e medir quantos fazem a primeira sessão e quantos repetem.",
             f"- **{SEGMENTOS[0][0]}:** propor um recomeço ao ar livre, de manhã, e medir quantos voltam a treinar em 30 dias.",
         ]),
@@ -503,11 +538,57 @@ def grafico_churn_segmento(d):
     return desenho
 
 
+def grafico_horario(d):
+    r = d["retrato"]
+    periodos = [("manhã", "período predominante: manhã (5h–9h59), %"), ("almoço", "período predominante: almoço (11h–13h59), %"),
+                ("fim do dia", "período predominante: fim do dia (17h–21h59), %")]
+    desenho = Drawing(500, 200)
+    desenho.add(String(10, 182, "Horário principal de treino (% das pessoas), por segmento", fontName="Vera", fontSize=11, fillColor=TEXTO))
+    barras = VerticalBarChart()
+    barras.x, barras.y, barras.width, barras.height = 40, 30, 440, 125
+    barras.data = [[float(r.loc[indicador, SEGMENTOS[k][0]]) for k in SEGMENTOS] for _, indicador in periodos]
+    for i, cor in enumerate([CINZA, colors.HexColor("#d9c27a"), VERDE]):
+        barras.bars[i].fillColor = cor
+    barras.categoryAxis.categoryNames = [SEGMENTOS[k][0] for k in SEGMENTOS]
+    barras.categoryAxis.labels.fontName = barras.valueAxis.labels.fontName = "Vera"
+    barras.categoryAxis.labels.fontSize = barras.valueAxis.labels.fontSize = 8
+    barras.valueAxis.valueMin = 0
+    barras.valueAxis.labelTextFormat = lambda v: br(v, 0)
+    desenho.add(barras)
+    for i, ((nome, _), cor) in enumerate(zip(periodos, [CINZA, colors.HexColor("#d9c27a"), VERDE])):
+        desenho.add(String(300 + 65 * i, 168, "■ " + nome, fontName="Vera", fontSize=8, fillColor=cor))
+    return desenho
+
+
+def grafico_grupos_risco(d):
+    g = d["retorno"]["grupos"]
+    desenho = Drawing(500, 170)
+    desenho.add(String(10, 152, "Pagantes por grupo de risco em 30/09/2026", fontName="Vera", fontSize=11, fillColor=TEXTO))
+    barras = HorizontalBarChart()
+    barras.x, barras.y, barras.width, barras.height = 190, 15, 260, 125
+    barras.data = [list(reversed(g.pessoas.astype(float).tolist()))]
+    barras.bars[0].fillColor = VERDE
+    barras.categoryAxis.categoryNames = list(reversed(g.index.tolist()))
+    barras.categoryAxis.labels.fontName = barras.valueAxis.labels.fontName = "Vera"
+    barras.categoryAxis.labels.fontSize = 8
+    barras.valueAxis.visible = False
+    barras.valueAxis.valueMin = 0
+    barras.barLabelFormat = lambda v: br(v, 0)
+    barras.barLabels.fontName = "Vera"
+    barras.barLabels.fontSize = 8
+    barras.barLabels.boxAnchor = "w"
+    barras.barLabels.dx = 3
+    desenho.add(barras)
+    return desenho
+
+
 GRAFICOS_POR_ARQUIVO = {
     "04_churn_segmento.svg": grafico_churn_segmento,
     "01_churn_mensal.svg": grafico_churn_mensal,
     "02_churn_uso_anterior.svg": grafico_uso_anterior,
     "03_segmentos.svg": grafico_segmentos,
+    "05_horario_segmento.svg": grafico_horario,
+    "06_grupos_risco.svg": grafico_grupos_risco,
 }
 
 
@@ -582,7 +663,7 @@ def montar(d):
         "# Vitaliza: quem são os assinantes e o que muda",
         "Dados até 30/09/2026.",
     ]
-    for secao in (secao_base, secao_exploracao, secao_segmentos, secao_implicacoes, secao_churn_valor, secao_risco, secao_acao):
+    for secao in (secao_base, secao_segmentos, secao_implicacoes, secao_churn_valor, secao_risco, secao_acao, secao_anexo):
         partes.extend(secao(d))
     return "\n\n".join(partes) + "\n"
 
@@ -590,7 +671,8 @@ def montar(d):
 def main():
     GRAFICOS.mkdir(parents=True, exist_ok=True)
     d = carregar()
-    desenhos = {arquivo: funcao(d) for arquivo, funcao in GRAFICOS_POR_ARQUIVO.items()}
+    desenhos = {arquivo: funcao(d) for arquivo, funcao in GRAFICOS_POR_ARQUIVO.items()
+                if d["retorno"] is not None or arquivo != "06_grupos_risco.svg"}
     for arquivo, desenho in desenhos.items():
         (GRAFICOS / arquivo).write_text(renderSVG.drawToString(desenho), encoding="utf-8")
     markdown = montar(d)

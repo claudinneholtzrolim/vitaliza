@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="500" height="200" preserveAspectRatio="xMinYMin meet" viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="500" height="200"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-200)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="10" y="182" style="font-family: Vera; font-size: 11px;fill: rgb(8%,21%,18%); stroke:none;" transform="translate(0,364) scale(1,-1)">Horário principal de treino (% das pessoas), por segmento</text>
+			<g transform="">
+				<g transform="">
+					<rect x="47.857142857142854" y="30.0" width="31.428571428571423" height="125.0" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(60%,66%,62%); fill-rule: evenodd;"/>
+					<rect x="157.85714285714286" y="30.0" width="31.428571428571416" height="94.106463878327" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(60%,66%,62%); fill-rule: evenodd;"/>
+					<rect x="267.85714285714283" y="30.0" width="31.428571428571445" height="91.96768060836503" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(60%,66%,62%); fill-rule: evenodd;"/>
+					<rect x="377.85714285714283" y="30.0" width="31.428571428571445" height="96.48288973384031" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(60%,66%,62%); fill-rule: evenodd;"/>
+					<rect x="79.28571428571428" y="30.0" width="31.42857142857143" height="17.347908745247146" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,76%,47%); fill-rule: evenodd;"/>
+					<rect x="189.28571428571428" y="30.0" width="31.428571428571416" height="21.863117870722434" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,76%,47%); fill-rule: evenodd;"/>
+					<rect x="299.2857142857143" y="30.0" width="31.428571428571445" height="22.813688212927758" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,76%,47%); fill-rule: evenodd;"/>
+					<rect x="409.2857142857143" y="30.0" width="31.428571428571445" height="20.91254752851711" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,76%,47%); fill-rule: evenodd;"/>
+					<rect x="110.71428571428571" y="30.0" width="31.42857142857143" height="78.89733840304183" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,40%,30%); fill-rule: evenodd;"/>
+					<rect x="220.71428571428572" y="30.0" width="31.428571428571416" height="119.29657794676808" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,40%,30%); fill-rule: evenodd;"/>
+					<rect x="330.7142857142857" y="30.0" width="31.428571428571445" height="121.43536121673003" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,40%,30%); fill-rule: evenodd;"/>
+					<rect x="440.7142857142857" y="30.0" width="31.428571428571445" height="114.78136882129277" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,40%,30%); fill-rule: evenodd;"/>
+					<g transform=""/>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 40,30 L 480,30 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 40,30 L 40,25 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 150,30 L 150,25 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 260,30 L 260,25 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 370,30 L 370,25 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 480,30 L 480,25 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,95,25)">
+							<text x="-18.943359375" y="-8.0" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-16) scale(1,-1)">Distantes</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,205,25)">
+							<text x="-40.51171875" y="-8.0" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-16) scale(1,-1)">Engajados em vídeo</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,315,25)">
+							<text x="-42.189453125" y="-8.0" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-16) scale(1,-1)">Engajados ao ar livre</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,425,25)">
+							<text x="-34.49609375" y="-8.0" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-16) scale(1,-1)">Recém-chegados</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 40,30 L 40,155 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 40,30 L 35,30 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 40,53.764259 L 35,53.764259 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 40,77.528517 L 35,77.528517 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 40,101.292776 L 35,101.292776 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 40,125.057034 L 35,125.057034 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 40,148.821293 L 35,148.821293 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,35,30)">
+							<text x="-5.08984375" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,35,53.764259)">
+							<text x="-10.1796875" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">10</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,35,77.528517)">
+							<text x="-10.1796875" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">20</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,35,101.292776)">
+							<text x="-10.1796875" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">30</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,35,125.057034)">
+							<text x="-10.1796875" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">40</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,35,148.821293)">
+							<text x="-10.1796875" y="-3.2" style="font-family: Vera; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-6) scale(1,-1)">50</text>
+						</g>
+					</g>
+				</g>
+			</g>
+			<text x="300" y="168" style="font-family: Vera; font-size: 8px;fill: rgb(60%,66%,62%); stroke:none;" transform="translate(0,336) scale(1,-1)">■ manhã</text>
+			<text x="365" y="168" style="font-family: Vera; font-size: 8px;fill: rgb(85%,76%,47%); stroke:none;" transform="translate(0,336) scale(1,-1)">■ almoço</text>
+			<text x="430" y="168" style="font-family: Vera; font-size: 8px;fill: rgb(7%,40%,30%); stroke:none;" transform="translate(0,336) scale(1,-1)">■ fim do dia</text>
+		</g>
+	</g>
+</svg>

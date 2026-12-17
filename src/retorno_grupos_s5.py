@@ -326,6 +326,17 @@ def teto(tabela, religacao_sem_contato):
     ])
 
 
+def resumo_teste(teste, limiar):
+    """Desempenho do modelo no teste de 01/08/2026: o que o executivo cita."""
+    postos = teste.score.rank()
+    positivos, negativos = int(teste.saiu.sum()), int((~teste.saiu).sum())
+    auc = (postos[teste.saiu].sum() - positivos * (positivos + 1) / 2) / (positivos * negativos)
+    capturadas = int((teste.alerta & teste.saiu).sum())
+    return pd.DataFrame([dict(data_teste="2026-08-01", ativos=len(teste), saidas_60d=positivos, alertas=int(teste.alerta.sum()),
+                              saidas_capturadas=capturadas, precisao=capturadas / teste.alerta.sum(), recall=capturadas / positivos,
+                              auc=auc, limiar=limiar)])
+
+
 def main():
     SAIDA.mkdir(parents=True, exist_ok=True)
     usuarios, eventos, periodos, uso = carregar_base()
@@ -350,7 +361,9 @@ def main():
     pd.DataFrame([{"premissa": k, "valor": v} for k, v in PREMISSAS.items()] + extras
                  ).to_csv(SAIDA / "premissas.csv", index=False, encoding="utf-8")
     teste = retrato("2026-08-01", eventos, periodos, uso)
-    teste["alerta"] = pontuar(teste) >= limiar
+    teste["score"] = pontuar(teste)
+    teste["alerta"] = teste.score >= limiar
+    resumo_teste(teste, limiar).to_csv(SAIDA / "modelo_teste.csv", index=False, encoding="utf-8", float_format="%.4f")
     alerta = alerta_por_perfil(f, teste, usuarios)
     alerta.to_csv(SAIDA / "alerta_por_perfil.csv", index=False, encoding="utf-8", float_format="%.1f")
     print(alerta.round(1).to_string(index=False))

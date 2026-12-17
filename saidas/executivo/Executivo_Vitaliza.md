@@ -90,7 +90,7 @@ O segmento de setembro usa só o comportamento até 31/08, para não classificar
 | **Demais** | 9.705 | R$ 22,93 |
 | **Total** | 14.753 | |
 
-**A prevenção barata se paga com ganho pequeno; a recuperação ainda é aprendizado.** O desafio de treino para 1.564 pessoas em risco custa R$ 447 e empata com 0,3 ponto de permanência; com o ganho de 30 dias visto em agosto, rende R$ 3.037 no mês. O convite por WhatsApp a 1.395 anuais que desligaram rende R$ 1.552 se repetir o ganho de e-mail e push, que não é diferente de zero. O atendimento humano a 150 anuais custa R$ 3.103 e serve para medir o efeito. No pior caso, com o cupom resgatado por todos e o mês grátis dado a todos os atendidos, o mês custa R$ 19.068, 48% do orçamento de CRM. Os ganhos de agosto são hipóteses a confirmar com grupo de controle.
+**A prevenção barata se paga com ganho pequeno; a recuperação ainda é aprendizado.** O desafio de treino para 1.564 pessoas em risco custa R$ 447 e empata com 0,3 ponto de permanência; com o ganho de 30 dias visto em agosto, rende R$ 3.037 no mês. O convite por WhatsApp a 1.395 anuais que desligaram rende R$ 1.552 se repetir o ganho de e-mail e push, que não é diferente de zero. O atendimento humano a 150 anuais custa R$ 3.242 e serve para medir o efeito. No pior caso, com o cupom resgatado por todos e o mês grátis dado a todos os atendidos, o mês custa R$ 19.068, 48% do orçamento de CRM. Os ganhos de agosto são hipóteses a confirmar com grupo de controle.
 
 ## 7. O que fazer agora
 

@@ -37,6 +37,7 @@ PREMISSAS = {
     "whatsapp_por_tratado": 0.40,
     "atendimento_por_tratado": 18.00,
     "mes_gratis": 25.00,
+    "religacao_sem_contato": 7 / 189,  # controle da campanha de agosto, anuais que vencem em breve
     "custo_por_resgate_cupom": 35.91,
     "meses_valor_quem_fica": 3,
     "meses_valor_quem_religa_anual": 12,
@@ -208,8 +209,9 @@ def acoes(contagem, f, valor):
              valor_por_quem_fica=p["meses_valor_quem_religa_anual"] * anual_depois_valor,
              formula_valor="12 × contribuição mensal média do grupo (religação do anual)", custo_por_quem_fica=0.0),
         dict(acao="atendimento", grupo=GRUPOS[0] + " (anual)", canal="atendimento humano", tratados=p["tratados_atendimento"],
-             custo_fixo=p["preparacao_por_acao"] + p["tratados_atendimento"] * (p["atendimento_por_tratado"] + p["ia_por_tratado"]),
-             formula_custo="preparação + tratados × (atendimento + IA); 1 mês grátis só para quem religa",
+             custo_fixo=p["preparacao_por_acao"] + p["tratados_atendimento"] * (
+                 p["atendimento_por_tratado"] + p["ia_por_tratado"] + p["religacao_sem_contato"] * p["mes_gratis"]),
+             formula_custo="preparação + tratados × (atendimento + IA + religação sem contato × mês grátis)",
              valor_por_quem_fica=p["meses_valor_quem_religa_anual"] * anual_breve_valor,
              formula_valor="12 × contribuição mensal média dos anuais do grupo", custo_por_quem_fica=p["mes_gratis"]),
     ]
@@ -234,7 +236,8 @@ def acoes(contagem, f, valor):
 def teto(tabela):
     p = PREMISSAS
     # Decisão de 16/12 (decisoes.md, #50): o teto conta o mês grátis de todos os atendidos, não só o esperado.
-    mes_gratis = p["tratados_atendimento"] * p["mes_gratis"]
+    # O custo do atendimento já conta o mês grátis esperado de quem religaria sem contato; aqui vai o restante.
+    mes_gratis = p["tratados_atendimento"] * p["mes_gratis"] * (1 - p["religacao_sem_contato"])
     sem_cupom = tabela.loc[~tabela.acao.str.startswith("cupom"), "custo_fixo"].sum() + mes_gratis
     cupom_max = tabela.loc[tabela.acao == "cupom, resgate de 100%", "custo_fixo"].iloc[0]
     trat = tabela.set_index("acao").tratados

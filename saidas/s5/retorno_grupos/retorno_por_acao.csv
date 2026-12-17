@@ -1,6 +1,6 @@
 acao,grupo,canal,tratados,custo_fixo,formula_custo,valor_por_quem_fica,formula_valor,custo_por_quem_fica,empata_com_pp,resultado_zero,resultado_30 dias,resultado_52 dias
 desafio,"Renovação ligada, em risco",e-mail e push,1564,446.92,preparação + tratados × (e-mail + IA),96.85,3 × contribuição mensal média do grupo,0.00,0.30,-446.92,3037.06,6824.00
 whatsapp,"Renovação desligada, vence depois",WhatsApp,1395,985.90,preparação + tratados × (WhatsApp + IA),207.92,12 × contribuição mensal média do grupo (religação do anual),0.00,0.34,-985.90,1551.98,1551.98
-atendimento,"Renovação desligada, vence em breve (anual)",atendimento humano,150,3103.00,preparação + tratados × (atendimento + IA); 1 mês grátis só para quem religa,210.57,12 × contribuição mensal média dos anuais do grupo,25.00,11.15,-3103.00,-3103.00,-3103.00
+atendimento,"Renovação desligada, vence em breve (anual)",atendimento humano,150,3241.89,preparação + tratados × (atendimento + IA + religação sem contato × mês grátis),210.57,12 × contribuição mensal média dos anuais do grupo,25.00,11.65,-3241.89,-3241.89,-3241.89
 "cupom, resgate de 10%","Renovação ligada, em risco",e-mail e push,300,1086.30,tratados × (e-mail + IA + resgate × custo por resgate); preparação no desafio,96.85,3 × contribuição mensal média do grupo,0.00,,-1086.30,17.82,1209.11
 "cupom, resgate de 100%","Renovação ligada, em risco",e-mail e push,300,10782.00,tratados × (e-mail + IA + resgate × custo por resgate); preparação no desafio,96.85,3 × contribuição mensal média do grupo,0.00,,-10782.00,-9677.88,-8486.59

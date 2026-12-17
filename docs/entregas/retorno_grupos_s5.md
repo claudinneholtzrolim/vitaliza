@@ -22,13 +22,13 @@ Fórmulas:
 - **Custo** = preparação (R$ 400) + tratados × custo por pessoa do canal (e-mail R$ 0,01, WhatsApp R$ 0,40, atendimento R$ 18, IA R$ 0,02).
 - **Valor de quem fica** = contribuição mensal média do grupo × 3 meses (permanência) ou × 12 meses (religação do anual).
 - **Resultado** = tratados × ganho sobre o controle × (valor de quem fica − mês grátis, quando houver) − custo.
-- **Empate** = custo ÷ (tratados × (valor de quem fica − mês grátis, quando houver)): o ganho mínimo, em pontos, para a ação se pagar. No atendimento, R$ 210,57 − R$ 25 = R$ 185,57 por anual que religa, por isso 11,2 pontos.
+- **Empate** = custo ÷ (tratados × (valor de quem fica − mês grátis, quando houver)): o ganho mínimo, em pontos, para a ação se pagar. No atendimento, R$ 210,57 − R$ 25 = R$ 185,57 por anual que religa, por isso 11,6 pontos.
 
 | Ação | Grupo | Tratados | Custo | Empata com | Efeito zero | Efeito de 30 dias | Efeito de 52 dias |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Desafio, e-mail e push | Ligada, em risco | 1.564 | R$ 447 | 0,3 p.p. | −R$ 447 | +R$ 3.037 | +R$ 6.824 |
 | Convite para voltar, WhatsApp | Desligada, vence depois | 1.395 | R$ 986 | 0,3 p.p. | −R$ 986 | +R$ 1.552 | +R$ 1.552 |
-| Atendimento e 1 mês grátis | Desligada, vence em breve (anual) | 150 | R$ 3.103 | 11,2 p.p. | −R$ 3.103 | −R$ 3.103 | −R$ 3.103 |
+| Atendimento e 1 mês grátis | Desligada, vence em breve (anual) | 150 | R$ 3.242 | 11,6 p.p. | −R$ 3.242 | −R$ 3.242 | −R$ 3.242 |
 | Cupom de 30%, resgate de 10% | Ligada, em risco | 300 | R$ 1.086 | — | −R$ 1.086 | +R$ 18 | +R$ 1.209 |
 | Cupom de 30%, resgate de 100% | Ligada, em risco | 300 | R$ 10.782 | — | −R$ 10.782 | −R$ 9.678 | −R$ 8.487 |
 
@@ -67,6 +67,6 @@ O alerta fica entre 17,4% e 19,7% em todos os perfis, e o modelo captura parcela
 
 ## Notas
 
-- **Atendimento:** o custo fixo é R$ 3.103 (R$ 400 + 150 × R$ 18,02), como corrigido na #50; o mês grátis entra por pessoa que religa e, no teto, para todos os atendidos.
+- **Atendimento:** o custo é R$ 3.242: R$ 400 + 150 × R$ 18,02, mais o mês grátis esperado de quem religaria sem contato (150 × 3,7% × R$ 25 ≈ R$ 139; 7 de 189 no controle de agosto). No teto, o mês grátis conta para todos os atendidos.
 - Os ganhos de agosto ficam como hipóteses; o WhatsApp é cenário, porque o ganho de 0,9 ponto tem intervalo de −2,7 a 4,4.
 - Quando o arquivo de grupos do passo 4 existir, as contagens passam a vir dele.

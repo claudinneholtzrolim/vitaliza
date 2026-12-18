@@ -42,6 +42,7 @@ EVIDENCIA = ROOT / "saidas" / "s10" / "anexos" / "exploracao"
 RETRATO = ROOT / "dados" / "saidas" / "s5_kiril" / "retrato_segmentos.csv"
 CHURN_VALOR = ROOT / "dados" / "saidas" / "s5_churn_valor"
 RETORNO = ROOT / "saidas" / "s5" / "retorno_grupos"
+MODELO_S10 = ROOT / "dados" / "saidas" / "s10" / "modelo_renovacao.json"
 GRAFICOS = SAIDA / "graficos"
 rl_config.invariant = 1  # PDF igual a cada execução, sem data de criação
 
@@ -133,6 +134,7 @@ def carregar():
             "teto": pd.read_csv(RETORNO / "teto.csv", encoding="utf-8"),
             "ganhos": pd.read_csv(RETORNO / "ganhos_agosto.csv", encoding="utf-8"),
             "modelo": pd.read_csv(RETORNO / "modelo_teste.csv", encoding="utf-8").iloc[0],
+            "auc_renovam": ler_json(MODELO_S10)["logistica_renovacao"]["renovam"]["auc"],
         }
     d["campanha"] = None
     if (CAMPANHA / "efeito_uso_vs_controle.csv").exists():
@@ -251,8 +253,8 @@ def secao_segmentos(d):
         linhas.append(
             "**A campanha de agosto mexeu pouco nesse retrato.** "
             f"O grupo do desafio passou a treinar {br(dias.efeito_vs_controle, 2)} dia a mais a cada 30 dias que o controle "
-            f"(IC 95%: {br(dias.ic95_inf, 2)} a {br(dias.ic95_sup, 2)}) e terminou com {pp(s0.dif_pp)} entre os {SEGMENTOS[0][0]} "
-            f"({br(s0.ic95_inf, 1)} a {br(s0.ic95_sup, 1)}). O cupom teve {pp(saida.dif_pp)} de saídas até o corte "
+            f"(IC 95%: {br(dias.ic95_inf, 2)} a {br(dias.ic95_sup, 2)}), e a parcela de {SEGMENTOS[0][0]} no grupo ficou em {pct(s0.pct_grupo)}, "
+            f"contra {pct(s0.pct_controle)} no controle ({pp(s0.dif_pp)}, de {br(s0.ic95_inf, 1)} a {br(s0.ic95_sup, 1)}). O cupom teve {pp(saida.dif_pp)} de saídas até o corte "
             f"({br(saida.ic95_inf, 1)} a {br(saida.ic95_sup, 1)}). São efeitos pequenos perto das diferenças entre segmentos, então os segmentos continuam valendo."
         )
     return linhas
@@ -386,7 +388,7 @@ def secao_churn_valor(d):
     linhas += [
         "**Prever quem vai sair já funciona; saber o que faz a pessoa ficar ainda não.** "
         f"O modelo com a renovação desligada identificou {br(m.saidas_capturadas)} das {br(m.saidas_60d)} saídas em 60 dias a partir de 01/08/2026 "
-        f"com {br(m.alertas)} alertas (AUC de {br(m.auc, 2)}). Mas, na campanha de agosto, a taxa de saída em 30 dias do desafio ({pct(100 * des['mean'], 2)}) "
+        f"com {br(m.alertas)} alertas (AUC de {br(m.auc, 2)}; {br(r['auc_renovam'], 2)} entre quem ainda renova). Mas, na campanha de agosto, a taxa de saída em 30 dias do desafio ({pct(100 * des['mean'], 2)}) "
         f"não se distinguiu da do controle ({pct(100 * ctl['mean'], 2)}). Prever o risco não mostra que um contato evita a saída.",
     ]
     return linhas
@@ -416,22 +418,29 @@ def secao_risco(d):
         f"**A prevenção barata se paga com ganho pequeno; a recuperação ainda é aprendizado.** O desafio de treino para "
         f"{br(des.tratados)} pessoas em risco custa {reais(des.custo_fixo)} e empata com {br(des.empata_com_pp, 1)} ponto de permanência; "
         f"com o ganho de 30 dias visto em agosto ({pp(ganho.ganho_pp)}, intervalo de 95% de {br(ganho.ic95_inf, 1)} a {br(ganho.ic95_sup, 1)}), "
-        f"rende {reais(des['resultado_30 dias'])} no mês e se paga em {br(des['payback_meses_30 dias'], 1)} mês. O convite por WhatsApp a "
+        f"rende {reais(des['resultado_30 dias'])} somando os três meses seguintes e se paga em {br(des['payback_meses_30 dias'], 1)} mês. O convite por WhatsApp a "
         f"{br(wpp.tratados)} anuais que desligaram rende {reais(wpp['resultado_30 dias'])} se repetir o ganho de e-mail e push, que não é "
         f"diferente de zero. O atendimento humano a {br(ate.tratados)} anuais custa {reais(ate.custo_fixo)} e serve para medir o efeito. "
         f"Juntas, as três ações custam {reais(tot.custo_fixo)} em uma rodada e deixam um saldo estimado de {reais(tot['resultado_30 dias'])}, "
-        "somando a contribuição de quem fica por 3 meses (permanência) ou 12 (religação do anual), com o ganho visto em 30 dias. "
+        "somando a contribuição de quem fica por 3 meses (permanência) ou 12 (religação do anual), com o ganho visto em 30 dias; "
+        f"o conjunto se paga em {br(tot['payback_meses_30 dias'], 1)} meses. "
         f"No pior caso, com o cupom resgatado por todos e o mês grátis dado a todos os atendidos, o mês custa {reais(pior.valor)}, "
         f"{pct(pior.uso_pct, 0)} do orçamento de CRM. Os ganhos de agosto são hipóteses a confirmar com grupo de controle.",
     ]
 
 
 def secao_acao(d):
+    camp = d["campanha"]
+    cupom = camp["segmentos"].loc[("sem segmento", "cupom")] if camp is not None else None
+    efeito = (
+        f"Em 30 dias, nenhuma mensagem reduziu a saída de forma clara; até o corte, só o cupom ({pp(cupom.dif_pp)}), que custa mais."
+        if cupom is not None else "A campanha de agosto mudou pouco o uso."
+    )
     return [
         "## 6. O que fazer agora",
         "\n".join([
             "- **Acompanhar o uso como sinal de risco.** Quem treina menos sai mais, nos dois planos; o uso registrado é o sinal mais barato para agir cedo.",
-            "- **Testar antes de escalar.** A campanha de agosto mudou pouco o uso e não teve efeito claro na saída. Uma nova ação de retenção precisa de grupo de controle e de uma medida de efeito, não só de risco.",
+            f"- **Testar antes de escalar.** {efeito} Uma nova ação de retenção precisa de grupo de controle e de uma medida de efeito, não só de risco.",
         ]),
         "**Uma ação por grupo de risco; as que têm contato são testadas contra um grupo de controle:**",
         "\n".join([

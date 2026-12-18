@@ -36,7 +36,7 @@ Os segmentos descrevem tendências da carteira, não tipos fechados de pessoa; v
 
 Os Recém-chegados vêm mais de influenciadores (26,7%, contra 14,2% a 15,1% nos demais), e 82,8% deles assinam há menos de 90 dias.
 
-**A campanha de agosto mexeu pouco nesse retrato.** O grupo do desafio passou a treinar 0,31 dia a mais a cada 30 dias que o controle (IC 95%: 0,14 a 0,48) e terminou com −2,5 p.p. entre os Distantes (−4,3 a −0,6). O cupom teve −1,9 p.p. de saídas até o corte (−3,2 a −0,6). São efeitos pequenos perto das diferenças entre segmentos, então os segmentos continuam valendo.
+**A campanha de agosto mexeu pouco nesse retrato.** O grupo do desafio passou a treinar 0,31 dia a mais a cada 30 dias que o controle (IC 95%: 0,14 a 0,48), e a parcela de Distantes no grupo ficou em 18,3%, contra 20,8% no controle (−2,5 p.p., de −4,3 a −0,6). O cupom teve −1,9 p.p. de saídas até o corte (−3,2 a −0,6). São efeitos pequenos perto das diferenças entre segmentos, então os segmentos continuam valendo.
 
 ## 3. O que cada segmento muda para a Vitaliza
 
@@ -67,7 +67,7 @@ Os Recém-chegados vêm mais de influenciadores (26,7%, contra 14,2% a 15,1% nos
 
 O segmento de setembro usa só o comportamento até 31/08, para não classificar quem saiu pelo que fez depois. A contribuição desconta as taxas de canal e o custo de servir de R$ 4,20 por pessoa.
 
-**Prever quem vai sair já funciona; saber o que faz a pessoa ficar ainda não.** O modelo com a renovação desligada identificou 1.046 das 1.469 saídas em 60 dias a partir de 01/08/2026 com 2.640 alertas (AUC de 0,91). Mas, na campanha de agosto, a taxa de saída em 30 dias do desafio (5,15%) não se distinguiu da do controle (5,45%). Prever o risco não mostra que um contato evita a saída.
+**Prever quem vai sair já funciona; saber o que faz a pessoa ficar ainda não.** O modelo com a renovação desligada identificou 1.046 das 1.469 saídas em 60 dias a partir de 01/08/2026 com 2.640 alertas (AUC de 0,91; 0,79 entre quem ainda renova). Mas, na campanha de agosto, a taxa de saída em 30 dias do desafio (5,15%) não se distinguiu da do controle (5,45%). Prever o risco não mostra que um contato evita a saída.
 
 ## 5. Grupos de risco e retorno
 
@@ -84,12 +84,12 @@ O segmento de setembro usa só o comportamento até 31/08, para não classificar
 
 ![Pagantes por grupo de risco](graficos/06_grupos_risco.svg)
 
-**A prevenção barata se paga com ganho pequeno; a recuperação ainda é aprendizado.** O desafio de treino para 1.564 pessoas em risco custa R$ 447 e empata com 0,3 ponto de permanência; com o ganho de 30 dias visto em agosto (+2,1 p.p., intervalo de 95% de −1,7 a 6,0), rende R$ 2.795 no mês e se paga em 0,4 mês. O convite por WhatsApp a 1.395 anuais que desligaram rende R$ 1.552 se repetir o ganho de e-mail e push, que não é diferente de zero. O atendimento humano a 150 anuais custa R$ 3.288 e serve para medir o efeito. Juntas, as três ações custam R$ 4.721 em uma rodada e deixam um saldo estimado de R$ 1.060, somando a contribuição de quem fica por 3 meses (permanência) ou 12 (religação do anual), com o ganho visto em 30 dias. No pior caso, com o cupom resgatado por todos e o mês grátis dado a todos os atendidos, o mês custa R$ 19.068, 48% do orçamento de CRM. Os ganhos de agosto são hipóteses a confirmar com grupo de controle.
+**A prevenção barata se paga com ganho pequeno; a recuperação ainda é aprendizado.** O desafio de treino para 1.564 pessoas em risco custa R$ 447 e empata com 0,3 ponto de permanência; com o ganho de 30 dias visto em agosto (+2,1 p.p., intervalo de 95% de −1,7 a 6,0), rende R$ 2.795 somando os três meses seguintes e se paga em 0,4 mês. O convite por WhatsApp a 1.395 anuais que desligaram rende R$ 1.552 se repetir o ganho de e-mail e push, que não é diferente de zero. O atendimento humano a 150 anuais custa R$ 3.288 e serve para medir o efeito. Juntas, as três ações custam R$ 4.721 em uma rodada e deixam um saldo estimado de R$ 1.060, somando a contribuição de quem fica por 3 meses (permanência) ou 12 (religação do anual), com o ganho visto em 30 dias; o conjunto se paga em 7,0 meses. No pior caso, com o cupom resgatado por todos e o mês grátis dado a todos os atendidos, o mês custa R$ 19.068, 48% do orçamento de CRM. Os ganhos de agosto são hipóteses a confirmar com grupo de controle.
 
 ## 6. O que fazer agora
 
 - **Acompanhar o uso como sinal de risco.** Quem treina menos sai mais, nos dois planos; o uso registrado é o sinal mais barato para agir cedo.
-- **Testar antes de escalar.** A campanha de agosto mudou pouco o uso e não teve efeito claro na saída. Uma nova ação de retenção precisa de grupo de controle e de uma medida de efeito, não só de risco.
+- **Testar antes de escalar.** Em 30 dias, nenhuma mensagem reduziu a saída de forma clara; até o corte, só o cupom (−1,9 p.p.), que custa mais. Uma nova ação de retenção precisa de grupo de controle e de uma medida de efeito, não só de risco.
 
 **Uma ação por grupo de risco; as que têm contato são testadas contra um grupo de controle:**
 

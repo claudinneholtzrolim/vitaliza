@@ -2,7 +2,7 @@
 Execute primeiro src/reproduzir_entrega_s5.py. Não publica dados individuais.
 """
 from pathlib import Path
-import os, sys, json
+import json
 import numpy as np
 import pandas as pd
 from math import sqrt
@@ -13,6 +13,10 @@ out.mkdir(parents=True,exist_ok=True)
 perfis_out.mkdir(parents=True,exist_ok=True)
 repo = ROOT
 from preparar_diagnostico_s5 import build_intervals, timestamps, money_cents, FEES
+from modelo_renovacao_s10 import (
+    FEATURES_BASE, FEATURES_RENOVACAO, ajustar_logistica, comparar_modelos,
+    pontuar_logistica, renovacao_desligada,
+)
 raw = ROOT/'dados/brutos'
 def read(name, **kw):
     return pd.read_csv(raw/(name+'.csv'), low_memory=False, **kw)
@@ -27,7 +31,7 @@ usage = read('uso_mensal',usecols=['user_id','mes','atividades'])
 def snapshot(day):
     t = pd.Timestamp(day)
     f = periods.loc[(periods.inicio_ts<t) & (periods.fim_ts.isna() | (periods.fim_ts>=t))].copy()
-    f = f.merge(usage.loc[usage.mes==(t-pd.Timedelta(days=1)).strftime('%Y-%m'),['user_id','atividades']],how='left',validate='one_to_one')
+    f = f.merge(usage.loc[usage.mes==str(t.to_period('M') - 1),['user_id','atividades']],how='left',validate='one_to_one')
     f['atividades'] = f.atividades.fillna(0)
     age = (t-f.inicio_ts).dt.days
     # Proxy de proximidade do aniversário anual; não é a data contratual.
@@ -36,22 +40,19 @@ def snapshot(day):
     f['uso_log'] = np.log1p(f.atividades)
     f['mensal'] = f.plano=='mensal'
     f['loja'] = f.canal_cobranca.isin(['app_store','google_play'])
+    f['desligada'] = renovacao_desligada(f, events, t)
+    f['desligada_mensal'] = f.desligada & f.mensal
+    f['desligada_anual_perto'] = f.desligada & f.anual_perto
+    f['desligada_anual_longe'] = f.desligada & f.plano.eq('anual') & ~f.anual_perto
     f['saiu'] = f.fim_ts.lt(t+pd.Timedelta(days=60))
     return f
-features = ['mensal','loja','idade_log','uso_log','anual_perto']
-def design(f):
-    return np.column_stack([np.ones(len(f)), f[features].to_numpy(float)])
 train = pd.concat([snapshot(t) for t in pd.date_range('2025-03-01','2026-03-01',freq='2MS')])
-x=design(train)
-y=train.saiu.to_numpy(float)
-w=np.zeros(x.shape[1])
-for _ in range(24):
-    p=1/(1+np.exp(-x@w))
-    step=np.linalg.solve(x.T@((p*(1-p))[:,None]*x)+np.eye(len(w)),x.T@(y-p)-w)
-    w+=step
-    if np.max(abs(step))<1e-8: break
+w = ajustar_logistica(train, FEATURES_BASE)
+w_renovacao = ajustar_logistica(train, FEATURES_RENOVACAO)
+
 def score(f):
-    return 1/(1+np.exp(-design(f)@w))
+    return pontuar_logistica(f, FEATURES_BASE, w)
+
 val=snapshot('2026-05-01')
 cut=float(np.quantile(score(val),.80))
 def evaluate(f, scores, flag):
@@ -101,6 +102,11 @@ test = evaluate_logistic(test_population)
 renewal_rule = (test_population.mensal | test_population.anual_perto).to_numpy()
 renewal_test = evaluate(test_population, renewal_rule.astype(int), renewal_rule)
 f=snapshot('2026-10-01')
+modelo = comparar_modelos(train, val, test_population, w, w_renovacao)
+risco = f[['user_id', 'desligada', 'mensal', 'plano', 'anual_perto', 'atividades']].copy()
+risco['score'] = pontuar_logistica(f, FEATURES_RENOVACAO, w_renovacao)
+assert len(risco) == 14753 and risco.user_id.is_unique
+# O piloto da versão anterior continua reproduzível até a integração da #57.
 f['score']=score(f)
 personas=pd.read_csv(repo/'dados/processados/s5_integracao_personas/base_valor_personas_corte.csv',usecols=['user_id','persona','liquido_equivalente_mes','contribuicao_equivalente_mes'])
 f=f.merge(personas,validate='one_to_one',on='user_id')
@@ -133,7 +139,7 @@ last=(payments.loc[payments.ts<payments.fim_ts].sort_values(['ts','pagamento_id'
       .drop_duplicates(['user_id','ts','centavos']).drop_duplicates('user_id',keep='last'))
 assert len(last)==len(loss)==714 and last.metodo.map(FEES).notna().all()
 lost_net=(last.centavos/100/np.where(last.plano=='anual',12,1)*(1-last.metodo.map(FEES))).sum()
-report=dict(status='Proposta técnica sobre case V1; revisão humana e deliberação conjunta pendentes',novatos_elegiveis_90_dias_ou_mais=int(target.tempo_assinatura_dias.ge(90).sum()),novatos_elegiveis_menos_90_dias=int(target.tempo_assinatura_dias.lt(90).sum()),corte=cut,validacao=evaluate_logistic(val),teste=test,treino=len(train),campanha=arms,personas=people,elegiveis=len(target),liquido=target.liquido_equivalente_mes.mean(),contrib=target.contribuicao_equivalente_mes.mean(),coeficientes=dict(zip(['intercepto']+features,w)),perda_set=len(loss), liquido_perdido_set=float(lost_net))
+report=dict(status='Proposta técnica sobre case V1; revisão humana e deliberação conjunta pendentes',novatos_elegiveis_90_dias_ou_mais=int(target.tempo_assinatura_dias.ge(90).sum()),novatos_elegiveis_menos_90_dias=int(target.tempo_assinatura_dias.lt(90).sum()),corte=cut,validacao=evaluate_logistic(val),teste=test,treino=len(train),campanha=arms,personas=people,elegiveis=len(target),liquido=target.liquido_equivalente_mes.mean(),contrib=target.contribuicao_equivalente_mes.mean(),coeficientes=dict(zip(('intercepto', *FEATURES_BASE),w)),perda_set=len(loss), liquido_perdido_set=float(lost_net))
 report['teste_regra_vencimento'] = dict(
     data_corte='2026-08-01',
     horizonte_dias=60,
@@ -149,6 +155,9 @@ idx=f.index[f.elegivel].to_numpy()
 f.loc[idx,'grupo']='Controle'
 f.loc[np.random.default_rng(20260930).permutation(idx)[:len(idx)//2],'grupo']='Convite'
 report['comparacao_ofertas'] = comparar_ofertas(f.loc[f.grupo.eq('Convite')], report['contrib'], arms)
+(out / 'modelo_renovacao.json').write_text(
+    json.dumps(modelo, indent=2, ensure_ascii=False, allow_nan=False) + '\n', encoding='utf-8')
+risco.to_csv(perfis_out / 'risco_modelo.csv', index=False, encoding='utf-8')
 (out/'resultados.json').write_text(json.dumps(report,indent=2,ensure_ascii=False), encoding="utf-8")
 f[['grupo','perfil_id','persona','plano','score','atividades','tempo_assinatura_dias','elegivel']].to_csv(perfis_out/'perfis.csv',index=False,float_format='%.9f')
 (perfis_out/'mapeamento_ids_RESTRITO.csv').write_text(f[['perfil_id','user_id']].to_csv(index=False), encoding="utf-8")

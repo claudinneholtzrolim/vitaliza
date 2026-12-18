@@ -1,0 +1,2 @@
+data_teste,ativos,saidas_60d,alertas,saidas_capturadas,precisao,recall,auc,limiar
+2026-08-01,14032,1469,2640,1046,0.3962,0.7120,0.9095,0.1548

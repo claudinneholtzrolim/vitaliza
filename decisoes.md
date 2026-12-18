@@ -293,5 +293,6 @@ John confirmou os grupos, as ações e o retorno no [PR #52](https://github.com/
 
 **Pendente:**
 
-- Data dos grupos na leitura da campanha: proposta de usar 01/08.
-- Levar para o código os valores de quem fica (R$ 96,85) e de quem religa (R$ 208 e R$ 211), hoje médias de contribuição por grupo sem script versionado.
+- Data dos grupos na leitura da campanha. **Proposta (#51):** "em risco" usa os grupos de 01/08, a data do teste do modelo; os grupos de renovação desligada, que não dependem do modelo, usam a situação no envio (10/08, 10h). Permanência de 30 dias = ativo em 09/09; de 52 dias = ativo no corte. Ganhos calculados em `src/retorno_grupos_s5.py`: desafio +2,1 e +4,8 pontos, cupom +3,7 e +7,8, religação +0,875.
+- Religação sem contato no custo do atendimento. **Proposta (#51), sugerida por Kiril:** só anuais, porque o atendimento é só para anuais: 7 de 142 (4,9%) no controle de agosto, no lugar de 7 de 189. Atendimento R$ 3.288, empate em 11,8 pontos, total sem o cupom R$ 4.721; o teto não muda.
+- Valores de quem fica (R$ 96,85) e de quem religa (R$ 208 e R$ 211). **Proposta (#51):** calculados em `src/retorno_grupos_s5.py`, como médias de contribuição por grupo.

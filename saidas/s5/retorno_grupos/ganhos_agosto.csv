@@ -1,0 +1,7 @@
+acao,grupo,data_grupos,metrica,cenario,tratados,controle,ganho_pp,ic95_inf,ic95_sup
+desafio,"Renovação ligada, em risco",01/08/2026,"permanência, 30 dias",30 dias,463,436,2.14,-1.74,6.02
+cupom,"Renovação ligada, em risco",01/08/2026,"permanência, 30 dias",30 dias,435,436,3.65,-0.13,7.44
+desafio,"Renovação ligada, em risco",01/08/2026,"permanência, 52 dias",52 dias,463,436,4.76,-0.06,9.57
+cupom,"Renovação ligada, em risco",01/08/2026,"permanência, 52 dias",52 dias,435,436,7.77,3.10,12.45
+whatsapp,"Renovação desligada, vence depois","10/08/2026, 10h",religação até 30/09 (desafio por e-mail e push),30 dias,383,404,0.88,-2.66,4.41
+whatsapp,"Renovação desligada, vence depois","10/08/2026, 10h",religação até 30/09 (desafio por e-mail e push),52 dias,383,404,0.88,-2.66,4.41

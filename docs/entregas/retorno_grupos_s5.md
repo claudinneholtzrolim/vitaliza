@@ -23,7 +23,7 @@ Fórmulas:
 - **Valor de quem fica** = contribuição mensal média do grupo × 3 meses (permanência) ou × 12 meses (religação do anual).
 - **Resultado** = tratados × ganho sobre o controle × (valor de quem fica − mês grátis, quando houver) − custo.
 - **Empate** = custo ÷ (tratados × (valor de quem fica − mês grátis, quando houver)): o ganho mínimo, em pontos, para a ação se pagar.
-- **Payback** = custo ÷ contribuição mensal de quem fica por causa da ação, em meses.
+- **Payback** = meses até a contribuição acumulada de quem fica por causa da ação cobrir o custo, numa única rodada. Cada ação rende só no seu horizonte: 3 meses na permanência, 12 na religação do anual.
 
 | Ação | Grupo | Tratados | Custo | Empata com | Efeito zero | Efeito de 30 dias | Efeito de 52 dias |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -34,7 +34,7 @@ Fórmulas:
 | Cupom de 30%, resgate de 10% | Ligada, em risco | 300 | R$ 1.086 | — | −R$ 1.086 | −R$ 25 | +R$ 1.172 |
 | Cupom de 30%, resgate de 100% | Ligada, em risco | 300 | R$ 10.782 | — | −R$ 10.782 | −R$ 9.720 | −R$ 8.523 |
 
-**Payback.** O desafio se paga em 0,4 mês com o efeito de 30 dias: R$ 447 de custo contra R$ 1.080 por mês de quem fica. O WhatsApp leva 4,7 meses, porque o valor da religação vem ao longo de 12 meses. O atendimento não se paga sem efeito medido. O total sem o cupom se paga em 3,7 meses com o efeito de 30 dias e em 1,8 mês com o de 52 dias.
+**Payback.** O desafio se paga em 0,4 mês com o efeito de 30 dias: R$ 447 de custo contra R$ 1.081 por mês de quem fica. O WhatsApp leva 4,7 meses, porque o valor da religação vem ao longo de 12 meses. O atendimento não se paga sem efeito medido. O total sem o cupom se paga em 7,0 meses com o efeito de 30 dias: nos 3 primeiros meses entram R$ 1.292 por mês (desafio e WhatsApp); depois, só os R$ 212 do WhatsApp. Com o efeito de 52 dias, se paga em 1,8 mês. Os resultados da tabela somam a contribuição de quem fica nesses mesmos horizontes, com o ganho observado em 30 ou 52 dias.
 
 **Ganhos de agosto.** Saem do código (`saidas/s5/retorno_grupos/ganhos_agosto.csv`), sobre o controle da campanha de 10/08:
 

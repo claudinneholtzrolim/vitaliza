@@ -250,6 +250,21 @@ def alerta_por_perfil(f_corte, teste, usuarios):
     return tabela
 
 
+def payback(custo, fluxos):
+    """Meses até a soma das contribuições mensais cobrir o custo; cada fluxo dura o seu horizonte.
+
+    `fluxos` é uma lista de (contribuição por mês, meses). Sem cobrir o custo no horizonte, devolve NaN.
+    """
+    acumulado, mes = 0.0, 0.0
+    for fim in sorted({m for _, m in fluxos}):
+        por_mes = sum(r for r, m in fluxos if m >= fim and r > 0)
+        if por_mes > 0 and acumulado + por_mes * (fim - mes) >= custo:
+            return mes + (custo - acumulado) / por_mes
+        acumulado += por_mes * (fim - mes)
+        mes = fim
+    return np.nan
+
+
 def acoes(contagem, f, valor, efeito, religacao_sem_contato):
     """Uma linha por ação, com o público, o custo e o valor de cada pessoa que fica, em fórmula aberta."""
     p = PREMISSAS
@@ -290,11 +305,13 @@ def acoes(contagem, f, valor, efeito, religacao_sem_contato):
     for cenario in CENARIOS:
         total[f"resultado_{cenario}"] = tabela[f"resultado_{cenario}"].sum()
         total[f"contribuicao_mensal_retida_{cenario}"] = tabela[f"contribuicao_mensal_retida_{cenario}"].sum()
+    fluxos = {cenario: list(zip(tabela[f"contribuicao_mensal_retida_{cenario}"], meses)) for cenario in ["30 dias", "52 dias"]}
     tabela = pd.concat([tabela, pd.DataFrame([total])], ignore_index=True)
     for cenario in ["30 dias", "52 dias"]:
-        retida = tabela[f"contribuicao_mensal_retida_{cenario}"]
-        # Payback = custo ÷ contribuição mensal de quem fica; sem efeito, a ação não se paga.
-        tabela[f"payback_meses_{cenario}"] = (tabela.custo_fixo / retida).where(retida > 0)
+        # Payback de uma rodada: meses até a contribuição acumulada cobrir o custo, com cada ação
+        # rendendo só no seu horizonte (3 meses na permanência, 12 na religação do anual).
+        acao = [payback(c, [(r, m)]) for c, (r, m) in zip(tabela.custo_fixo[:-1], fluxos[cenario])]
+        tabela[f"payback_meses_{cenario}"] = acao + [payback(tabela.custo_fixo.iloc[-1], fluxos[cenario])]
     cupom = []
     for resgate in [0.10, 1.00]:
         custo = p["amostra_cupom"] * (p["email_por_tratado"] + p["ia_por_tratado"] + resgate * p["custo_por_resgate_cupom"])

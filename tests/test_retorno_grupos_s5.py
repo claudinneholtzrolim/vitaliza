@@ -32,6 +32,13 @@ class RetornoTest(unittest.TestCase):
         total = t.set_index("acao").loc["total sem o cupom", "custo_fixo"]
         self.assertAlmostEqual(teto.iloc[0], total + 150 * 25 * (1 - 7 / 142))
 
+    def test_payback_respeita_o_horizonte_de_cada_acao(self):
+        # 1.292,30 por mês nos 3 primeiros meses e 211,50 do 4º ao 12º (revisão de John no #51).
+        fluxos = [(1080.80, 3), (211.50, 12)]
+        self.assertAlmostEqual(r.payback(4720.68, fluxos), 3 + (4720.68 - 3 * 1292.30) / 211.50, places=6)
+        self.assertAlmostEqual(r.payback(446.92, [(1080.80, 3)]), 446.92 / 1080.80)
+        self.assertTrue(np.isnan(r.payback(5000, [(100, 3)])))
+
     def test_wilson(self):
         inf, sup = r.wilson(50, 100)
         self.assertAlmostEqual(inf, 40.38, places=2)

@@ -2,6 +2,7 @@
 
 Uso, nesta ordem (cada script lê o que o anterior grava):
     python src/reproduzir_entrega_s10.py
+    python src/churn_valor_segmentos_s10.py
     python src/pendencias_qualidade_s5.py
     python src/retorno_grupos_s5.py
     python src/executivo.py
@@ -418,7 +419,8 @@ def secao_risco(d):
         f"rende {reais(des['resultado_30 dias'])} no mês e se paga em {br(des['payback_meses_30 dias'], 1)} mês. O convite por WhatsApp a "
         f"{br(wpp.tratados)} anuais que desligaram rende {reais(wpp['resultado_30 dias'])} se repetir o ganho de e-mail e push, que não é "
         f"diferente de zero. O atendimento humano a {br(ate.tratados)} anuais custa {reais(ate.custo_fixo)} e serve para medir o efeito. "
-        f"Juntas, as três ações custam {reais(tot.custo_fixo)} no mês e rendem {reais(tot['resultado_30 dias'])} com o ganho de 30 dias. "
+        f"Juntas, as três ações custam {reais(tot.custo_fixo)} em uma rodada e deixam um saldo estimado de {reais(tot['resultado_30 dias'])}, "
+        "somando a contribuição de quem fica por 3 meses (permanência) ou 12 (religação do anual), com o ganho visto em 30 dias. "
         f"No pior caso, com o cupom resgatado por todos e o mês grátis dado a todos os atendidos, o mês custa {reais(pior.valor)}, "
         f"{pct(pior.uso_pct, 0)} do orçamento de CRM. Os ganhos de agosto são hipóteses a confirmar com grupo de controle.",
     ]
@@ -431,13 +433,13 @@ def secao_acao(d):
             "- **Acompanhar o uso como sinal de risco.** Quem treina menos sai mais, nos dois planos; o uso registrado é o sinal mais barato para agir cedo.",
             "- **Testar antes de escalar.** A campanha de agosto mudou pouco o uso e não teve efeito claro na saída. Uma nova ação de retenção precisa de grupo de controle e de uma medida de efeito, não só de risco.",
         ]),
-        "**Uma ação por grupo de risco, cada uma com grupo de controle:**",
+        "**Uma ação por grupo de risco; as que têm contato são testadas contra um grupo de controle:**",
         "\n".join([
             "- **Renovação ligada, em risco:** desafio de treino por e-mail e push; cupom de 30% só numa amostra de 300.",
             "- **Renovação desligada, vence em breve:** atendimento humano e 1 mês grátis para os anuais que religarem; pausa de até 60 dias para os mensais.",
             "- **Renovação desligada, vence depois:** convite para voltar por WhatsApp.",
             "- **Não acordar:** nenhum contato; acompanhar a saída.",
-            "- **Demais:** push, no máximo um por semana.",
+            "- **Demais:** push, no máximo um por semana, acompanhando a saída sem grupo sorteado.",
         ]),
         "**Três testes por segmento, para o tom e o produto:**",
         "\n".join([

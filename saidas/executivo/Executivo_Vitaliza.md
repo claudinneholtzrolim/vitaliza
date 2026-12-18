@@ -84,20 +84,20 @@ O segmento de setembro usa só o comportamento até 31/08, para não classificar
 
 ![Pagantes por grupo de risco](graficos/06_grupos_risco.svg)
 
-**A prevenção barata se paga com ganho pequeno; a recuperação ainda é aprendizado.** O desafio de treino para 1.564 pessoas em risco custa R$ 447 e empata com 0,3 ponto de permanência; com o ganho de 30 dias visto em agosto (+2,1 p.p., intervalo de 95% de −1,7 a 6,0), rende R$ 2.795 no mês e se paga em 0,4 mês. O convite por WhatsApp a 1.395 anuais que desligaram rende R$ 1.552 se repetir o ganho de e-mail e push, que não é diferente de zero. O atendimento humano a 150 anuais custa R$ 3.288 e serve para medir o efeito. Juntas, as três ações custam R$ 4.721 no mês e rendem R$ 1.060 com o ganho de 30 dias. No pior caso, com o cupom resgatado por todos e o mês grátis dado a todos os atendidos, o mês custa R$ 19.068, 48% do orçamento de CRM. Os ganhos de agosto são hipóteses a confirmar com grupo de controle.
+**A prevenção barata se paga com ganho pequeno; a recuperação ainda é aprendizado.** O desafio de treino para 1.564 pessoas em risco custa R$ 447 e empata com 0,3 ponto de permanência; com o ganho de 30 dias visto em agosto (+2,1 p.p., intervalo de 95% de −1,7 a 6,0), rende R$ 2.795 no mês e se paga em 0,4 mês. O convite por WhatsApp a 1.395 anuais que desligaram rende R$ 1.552 se repetir o ganho de e-mail e push, que não é diferente de zero. O atendimento humano a 150 anuais custa R$ 3.288 e serve para medir o efeito. Juntas, as três ações custam R$ 4.721 em uma rodada e deixam um saldo estimado de R$ 1.060, somando a contribuição de quem fica por 3 meses (permanência) ou 12 (religação do anual), com o ganho visto em 30 dias. No pior caso, com o cupom resgatado por todos e o mês grátis dado a todos os atendidos, o mês custa R$ 19.068, 48% do orçamento de CRM. Os ganhos de agosto são hipóteses a confirmar com grupo de controle.
 
 ## 6. O que fazer agora
 
 - **Acompanhar o uso como sinal de risco.** Quem treina menos sai mais, nos dois planos; o uso registrado é o sinal mais barato para agir cedo.
 - **Testar antes de escalar.** A campanha de agosto mudou pouco o uso e não teve efeito claro na saída. Uma nova ação de retenção precisa de grupo de controle e de uma medida de efeito, não só de risco.
 
-**Uma ação por grupo de risco, cada uma com grupo de controle:**
+**Uma ação por grupo de risco; as que têm contato são testadas contra um grupo de controle:**
 
 - **Renovação ligada, em risco:** desafio de treino por e-mail e push; cupom de 30% só numa amostra de 300.
 - **Renovação desligada, vence em breve:** atendimento humano e 1 mês grátis para os anuais que religarem; pausa de até 60 dias para os mensais.
 - **Renovação desligada, vence depois:** convite para voltar por WhatsApp.
 - **Não acordar:** nenhum contato; acompanhar a saída.
-- **Demais:** push, no máximo um por semana.
+- **Demais:** push, no máximo um por semana, acompanhando a saída sem grupo sorteado.
 
 **Três testes por segmento, para o tom e o produto:**
 

@@ -5,7 +5,7 @@ Todo problema de qualidade ou regra de cálculo entra na tabela: uma linha por d
 | Data | Arquivo | Dimensão | Problema | Decisão | Critério | Linhas afetadas | Quem |
 |---|---|---|---|---|---|---|---|
 | 2026-12-16 | `eventos_assinatura.csv` × `assinaturas.csv` | Temporalidade | O modelo não usava a renovação automática, e a coluna do retrato de 01/10 revelaria o futuro (#50) | Reconstruir a situação pelos eventos anteriores a cada data de previsão | Desde o início do período vigente: último evento `renovacao_automatica_desligada` ou `cancelamento_web` = desligada | 2.255 pagantes desligados em 30/09 (o retrato mostra 2.250; 5 divergências já registradas). Em 232 o último evento é `cancelamento_web`, todos com o desligamento registrado antes | Kiril + Claude |
-| 2026-12-16 | `eventos_assinatura.csv` | Completude | Assinaturas anteriores a 07/2024 sem nenhum evento de renovação não têm estado inicial (#50) | Contar como "renova" | Nenhum evento de renovação no período vigente | 1.112 pagantes, todos com a renovação ligada no retrato | Kiril + Claude |
+| 2026-12-16 | `eventos_assinatura.csv` | Completude | Assinaturas anteriores a 07/2024 sem nenhum evento de renovação não têm estado inicial (#50) | Contar como "renova" no modelo e nos grupos de risco. Completa a linha de 27/10 (eventos × retrato), em que o estado inicial fica marcado como não informado | Nenhum evento de renovação no período vigente | 1.112 pagantes, todos com a renovação ligada no retrato | Kiril + Claude |
 | 2026-12-16 | `uso_mensal.csv` | Completude | Assinante sem linha no mês anterior à data de previsão (#50) | Tratar como sem treino (zero) | Ausência de `user_id` × `mes` | 113 dos 722 do grupo "Não acordar" em 09/2026 | Kiril + Claude |
 | 2026-12-15 | Painel mensal × treinos, posts e seguidores | Temporalidade | O segmento do corte depende de setembro e omite pagantes que saíram | Recalcular os oito atributos e ajustar o K-means na coorte de 01/09 (#27) | Usar comportamento anterior a 01/09 em Brasília. Converter horário Garmin antes do corte e procurar duplicatas só no período disponível. Contar expirações depois do agrupamento | 14.319 pagantes; 130.852 treinos fora do corte, 6.337 cópias e 2.408 durações inválidas excluídas em etapas sucessivas | John + Codex |
 | 2026-12-15 | Recência, intensidade e modalidade históricas | Completude | Sem treino na janela, intensidade e proporção de vídeo ficam indefinidas; sem treino observado desde janeiro, a recência exata é desconhecida | Usar as medianas da coorte inicial para intensidade e vídeo ausentes e o limite de 243 dias para recência sem treino observado (#27) | Cobertura de 01/01 a 31/08; valores recalculados antes da transformação e escala | 791 sem treino em 90 dias; 235 sem treino observado em 2026 até 31/08 | John + Codex |
@@ -275,19 +275,21 @@ Decisão na [issue 50](https://github.com/leonardomoraesmendes/vitaliza/issues/5
 | Demais | Os outros que renovam | 9.705 |
 | **Total** | | **14.753** |
 
+**Anual nos últimos 60 dias:** dias completos do início da assinatura até o fim de 30/09, módulo 365, de 305 em diante. É uma aproximação do aniversário, não a data contratual; pelo aniversário no calendário, os dois grupos de renovação desligada ficariam com 703 e 1.552.
+
 A divisão entre "em risco" e "demais" depende do modelo; os números finais saem do código dos grupos.
 
 | Assunto | Decisão | Alternativa descartada | Quem defendeu | Quem decidiu |
 |---|---|---|---|---|
 | Modelo | Regressão logística atual, com a renovação desligada; a AUC entre quem ainda renova aparece ao lado da geral | Manter sem a renovação (precisão 31,2%, recall 66,1%); boosting (AUC 0,923), mais difícil de explicar | Kiril | Kiril, Claudinne, John e Leonardo |
 | Limiar | Percentil 80 da validação: 15,5% | 20,7%, do modelo sem renovação | Kiril | Kiril, Claudinne, John e Leonardo |
-| Grupos de risco | Os cinco acima, com a renovação como primeira divisão | Dividir os mensais em com e sem alerta, que separava pouco (13,4% × 10,1% de saída) | Kiril | Kiril, Claudinne e Leonardo |
-| Prevenção | Desafio de treino; cupom só numa amostra de 300. Os ganhos de agosto são hipóteses | Cupom para todos: com resgate total, passaria do teto de R$ 40 mil | Kiril | Kiril, Claudinne e Leonardo |
-| Recuperação | Atendimento e 1 mês grátis (150), pausa e WhatsApp, todos em teste | Desafio ou cupom: em agosto, sem efeito distinguível de zero em quem tinha desligado | Kiril | Kiril, Claudinne e Leonardo |
-| Retorno | 3 meses de contribuição; 12 meses na religação do anual; efeito zero, de 30 e de 52 dias; WhatsApp como cenário | Valor por toda a permanência | Kiril; Leonardo (WhatsApp) | Kiril, Claudinne e Leonardo |
+| Grupos de risco | Os cinco acima, com a renovação como primeira divisão | Dividir os mensais em com e sem alerta, que separava pouco (13,4% × 10,1% de saída) | Kiril | Kiril, Claudinne, John e Leonardo |
+| Prevenção | Desafio de treino; cupom só numa amostra de 300. Os ganhos de agosto são hipóteses | Cupom para todos: com resgate total, passaria do teto de R$ 40 mil | Kiril | Kiril, Claudinne, John e Leonardo |
+| Recuperação | Atendimento e 1 mês grátis (150), pausa e WhatsApp, todos em teste | Desafio ou cupom: em agosto, sem efeito distinguível de zero em quem tinha desligado | Kiril | Kiril, Claudinne, John e Leonardo |
+| Retorno | 3 meses de contribuição; 12 meses na religação do anual; efeito zero, de 30 e de 52 dias; WhatsApp como cenário | Valor por toda a permanência | Kiril; Leonardo (WhatsApp) | Kiril, Claudinne, John e Leonardo |
 | Teto | Conta o mês grátis de todos os atendidos: máximo de R$ 19.068, 48% dos R$ 40 mil | Contar só o mês grátis esperado | John | Kiril e John |
 
-John respondeu sobre o modelo, o piloto e o teto, sem comentar os cinco grupos.
+John confirmou os grupos, as ações e o retorno no [PR #52](https://github.com/leonardomoraesmendes/vitaliza/pull/52).
 
 **Pendente:**
 
